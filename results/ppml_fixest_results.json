@@ -1,0 +1,175 @@
+{
+  "fixest_version": "0.14.2",
+  "panel_window": "2010-2025 complete calendar years",
+  "offset": "log(cancer_deaths)",
+  "fixed_effects": "tumor_code (25 GLOBOCAN 2024 tumor types)",
+  "clustering": "country (iso3)",
+  "all_sites": {
+    "outcome": "sites_all",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2638,
+    "pseudo_r2": 0.9624,
+    "coefs": {
+      "log_che_z": {
+        "beta": 0.9256,
+        "se_cluster_iso3": 0.208,
+        "irr": 2.523,
+        "irr_ci_low": 1.679,
+        "irr_ci_high": 3.793,
+        "p": 8.5551e-06
+      },
+      "log1p_mv_1k_z": {
+        "beta": 0.7788,
+        "se_cluster_iso3": 0.1622,
+        "irr": 2.179,
+        "irr_ci_low": 1.585,
+        "irr_ci_high": 2.995,
+        "p": 1.5846e-06
+      },
+      "log1p_phys_z": {
+        "beta": 0.2097,
+        "se_cluster_iso3": 0.2152,
+        "irr": 1.233,
+        "irr_ci_low": 0.809,
+        "irr_ci_high": 1.88,
+        "p": 0.3299
+      },
+      "uhc_index_z": {
+        "beta": 0.1492,
+        "se_cluster_iso3": 0.2219,
+        "irr": 1.161,
+        "irr_ci_low": 0.751,
+        "irr_ci_high": 1.794,
+        "p": 0.5014
+      }
+    }
+  },
+  "industry_sites": {
+    "outcome": "sites_ind",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2843,
+    "pseudo_r2": 0.9354,
+    "coefs": {
+      "log_che_z": {
+        "beta": 0.8355,
+        "se_cluster_iso3": 0.2174,
+        "irr": 2.306,
+        "irr_ci_low": 1.506,
+        "irr_ci_high": 3.531,
+        "p": 0.0001
+      },
+      "log1p_mv_1k_z": {
+        "beta": 0.3354,
+        "se_cluster_iso3": 0.1576,
+        "irr": 1.398,
+        "irr_ci_low": 1.027,
+        "irr_ci_high": 1.905,
+        "p": 0.0334
+      },
+      "log1p_phys_z": {
+        "beta": 0.6419,
+        "se_cluster_iso3": 0.2176,
+        "irr": 1.9,
+        "irr_ci_low": 1.24,
+        "irr_ci_high": 2.911,
+        "p": 0.0032
+      },
+      "uhc_index_z": {
+        "beta": 0.0495,
+        "se_cluster_iso3": 0.2286,
+        "irr": 1.051,
+        "irr_ci_low": 0.671,
+        "irr_ci_high": 1.645,
+        "p": 0.8285
+      }
+    }
+  },
+  "academic_sites": {
+    "outcome": "sites_acad",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 3053,
+    "pseudo_r2": 0.9702,
+    "coefs": {
+      "log_che_z": {
+        "beta": 1.4361,
+        "se_cluster_iso3": 0.6314,
+        "irr": 4.204,
+        "irr_ci_low": 1.22,
+        "irr_ci_high": 14.493,
+        "p": 0.0229
+      },
+      "log1p_mv_1k_z": {
+        "beta": 1.1599,
+        "se_cluster_iso3": 0.3282,
+        "irr": 3.19,
+        "irr_ci_low": 1.677,
+        "irr_ci_high": 6.068,
+        "p": 0.0004
+      },
+      "log1p_phys_z": {
+        "beta": -0.2153,
+        "se_cluster_iso3": 0.3841,
+        "irr": 0.806,
+        "irr_ci_low": 0.38,
+        "irr_ci_high": 1.712,
+        "p": 0.575
+      },
+      "uhc_index_z": {
+        "beta": -0.0698,
+        "se_cluster_iso3": 0.8858,
+        "irr": 0.933,
+        "irr_ci_low": 0.164,
+        "irr_ci_high": 5.293,
+        "p": 0.9372
+      }
+    }
+  },
+  "phase3_sites": {
+    "outcome": "sites_p3",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2928,
+    "pseudo_r2": 0.9525,
+    "coefs": {
+      "log_che_z": {
+        "beta": 0.8578,
+        "se_cluster_iso3": 0.1751,
+        "irr": 2.358,
+        "irr_ci_low": 1.673,
+        "irr_ci_high": 3.323,
+        "p": 9.6163e-07
+      },
+      "log1p_mv_1k_z": {
+        "beta": 0.7258,
+        "se_cluster_iso3": 0.1373,
+        "irr": 2.066,
+        "irr_ci_low": 1.579,
+        "irr_ci_high": 2.704,
+        "p": 1.2401e-07
+      },
+      "log1p_phys_z": {
+        "beta": 0.2675,
+        "se_cluster_iso3": 0.1733,
+        "irr": 1.307,
+        "irr_ci_low": 0.93,
+        "irr_ci_high": 1.835,
+        "p": 0.1226
+      },
+      "uhc_index_z": {
+        "beta": 0.0783,
+        "se_cluster_iso3": 0.1648,
+        "irr": 1.081,
+        "irr_ci_low": 0.783,
+        "irr_ci_high": 1.494,
+        "p": 0.6347
+      }
+    }
+  }
+}

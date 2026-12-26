@@ -1,0 +1,97 @@
+{
+  "total_files": 18,
+  "code_files": 6,
+  "results_files": 12,
+  "files": [
+    {
+      "path": "code/01a_download_ctgov_oncology_2010_2026.py",
+      "bytes": 11989,
+      "sha256": "feb2a4fb8277257bb62eb00b7f09433713e51022484fb2489403afde7373b3b9"
+    },
+    {
+      "path": "code/01b_download_global_burden_dirac_wb_gho_registries.py",
+      "bytes": 10974,
+      "sha256": "3c04050515d0cecf67a6356c8b36c3f768bbff7e5571bfcea5a6f7ba414df1bb"
+    },
+    {
+      "path": "code/01c_seal_raw_sha256.py",
+      "bytes": 1437,
+      "sha256": "bb429f3d15e49ee21b0672c90f34f312a23c8a086044d89295601942e74b5cb5"
+    },
+    {
+      "path": "code/02_analyze_p25.py",
+      "bytes": 105852,
+      "sha256": "92c4292d16256266a013a387ba967e0cb01440976818672c7be73bb4ebaf821f"
+    },
+    {
+      "path": "code/02b_r_crosscheck_p25.R",
+      "bytes": 11160,
+      "sha256": "2c0348efc00854e4275838b00b118fa8882e8783c7b8a528c92d5f7c58f6a7a7"
+    },
+    {
+      "path": "code/04_make_figures.py",
+      "bytes": 24136,
+      "sha256": "778ec3d054dff0dcca8e0f37d246e1a8f177d46f8079852cfb6e572abcce14f3"
+    },
+    {
+      "path": "results/annual_inequality.csv",
+      "bytes": 5082,
+      "sha256": "0711d17343d73040f0231705b7a8acf6d3b07e202ebb5ec80dd6570bd70f8730"
+    },
+    {
+      "path": "results/calibration_pairs.csv",
+      "bytes": 55748,
+      "sha256": "5732e05486d024d11e9054a1216d49697c97273044a62d526c1610b74e0e846c"
+    },
+    {
+      "path": "results/calibration_per_trial_29.csv",
+      "bytes": 4178,
+      "sha256": "db60a80c66ed3ee39751bac906cd7aed03a2f0cbabef7087d6888807f67cef57"
+    },
+    {
+      "path": "results/country_master.csv",
+      "bytes": 109535,
+      "sha256": "e3d3c1b897ca640aa7a7e1156158226ed7257d37f24845e74ca2adf8699cb64b"
+    },
+    {
+      "path": "results/country_regression_complete.csv",
+      "bytes": 127709,
+      "sha256": "0b1c380a16cdbcb7b40eec0f6b0ea5d2c2068e704b07f893415c68a1cf9ec0a9"
+    },
+    {
+      "path": "results/country_regression_mvpos.csv",
+      "bytes": 117474,
+      "sha256": "ee945c23f80e67be62e91ae97f5d15125d37757b9a2b6b771386997aca681612"
+    },
+    {
+      "path": "results/country_tumor_panel_2010_2025.csv",
+      "bytes": 549267,
+      "sha256": "1d0bd783ac44bac65c6ef35ed28f7fa245a47718092c9f430c51903dd987b9e4"
+    },
+    {
+      "path": "results/master_results.json",
+      "bytes": 138420,
+      "sha256": "c2c941504779da5e3682353401ec8b3262e449f8dff0efec69ce6dc34ac5a8be"
+    },
+    {
+      "path": "results/multiverse_20_specs.csv",
+      "bytes": 2979,
+      "sha256": "84c193a17ed4a6ba97b0f49459c15b9507323e949e74d5c6392ada9401faf2bc"
+    },
+    {
+      "path": "results/ppml_fixest_results.json",
+      "bytes": 4130,
+      "sha256": "c8b814160cf0577716d92f97dd37129963ea1959175124780b4614653df7cc40"
+    },
+    {
+      "path": "results/r_crosscheck_results.json",
+      "bytes": 8483,
+      "sha256": "72878917f565109cccba49a982d95e5e48677cb5f7265a693f7500a6eb9970a8"
+    },
+    {
+      "path": "results/tumor_25_matrix.csv",
+      "bytes": 12132,
+      "sha256": "8bf0b948f30e7369eb6cfd06966849e7f88229530d1583aa108ad23f009825aa"
+    }
+  ]
+}

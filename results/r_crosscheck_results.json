@@ -1,0 +1,369 @@
+{
+  "r_version": "R version 4.5.3 (2026-03-11)",
+  "fixest_version": "0.14.2",
+  "ppml_fixest": {
+    "fixest_version": "0.14.2",
+    "panel_window": "2010-2025 complete calendar years",
+    "offset": "log(cancer_deaths)",
+    "fixed_effects": "tumor_code (25 GLOBOCAN 2024 tumor types)",
+    "clustering": "country (iso3)",
+    "all_sites": {
+      "outcome": "sites_all",
+      "n_cells": 4192,
+      "n_countries_clusters": 173,
+      "n_tumors_fe": 25,
+      "n_zero_site_cells": 2638,
+      "pseudo_r2": 0.9624,
+      "coefs": {
+        "log_che_z": {
+          "beta": 0.9256,
+          "se_cluster_iso3": 0.208,
+          "irr": 2.523,
+          "irr_ci_low": 1.679,
+          "irr_ci_high": 3.793,
+          "p": 8.5551e-06
+        },
+        "log1p_mv_1k_z": {
+          "beta": 0.7788,
+          "se_cluster_iso3": 0.1622,
+          "irr": 2.179,
+          "irr_ci_low": 1.585,
+          "irr_ci_high": 2.995,
+          "p": 1.5846e-06
+        },
+        "log1p_phys_z": {
+          "beta": 0.2097,
+          "se_cluster_iso3": 0.2152,
+          "irr": 1.233,
+          "irr_ci_low": 0.809,
+          "irr_ci_high": 1.88,
+          "p": 0.3299
+        },
+        "uhc_index_z": {
+          "beta": 0.1492,
+          "se_cluster_iso3": 0.2219,
+          "irr": 1.161,
+          "irr_ci_low": 0.751,
+          "irr_ci_high": 1.794,
+          "p": 0.5014
+        }
+      }
+    },
+    "industry_sites": {
+      "outcome": "sites_ind",
+      "n_cells": 4192,
+      "n_countries_clusters": 173,
+      "n_tumors_fe": 25,
+      "n_zero_site_cells": 2843,
+      "pseudo_r2": 0.9354,
+      "coefs": {
+        "log_che_z": {
+          "beta": 0.8355,
+          "se_cluster_iso3": 0.2174,
+          "irr": 2.306,
+          "irr_ci_low": 1.506,
+          "irr_ci_high": 3.531,
+          "p": 0.0001
+        },
+        "log1p_mv_1k_z": {
+          "beta": 0.3354,
+          "se_cluster_iso3": 0.1576,
+          "irr": 1.398,
+          "irr_ci_low": 1.027,
+          "irr_ci_high": 1.905,
+          "p": 0.0334
+        },
+        "log1p_phys_z": {
+          "beta": 0.6419,
+          "se_cluster_iso3": 0.2176,
+          "irr": 1.9,
+          "irr_ci_low": 1.24,
+          "irr_ci_high": 2.911,
+          "p": 0.0032
+        },
+        "uhc_index_z": {
+          "beta": 0.0495,
+          "se_cluster_iso3": 0.2286,
+          "irr": 1.051,
+          "irr_ci_low": 0.671,
+          "irr_ci_high": 1.645,
+          "p": 0.8285
+        }
+      }
+    },
+    "academic_sites": {
+      "outcome": "sites_acad",
+      "n_cells": 4192,
+      "n_countries_clusters": 173,
+      "n_tumors_fe": 25,
+      "n_zero_site_cells": 3053,
+      "pseudo_r2": 0.9702,
+      "coefs": {
+        "log_che_z": {
+          "beta": 1.4361,
+          "se_cluster_iso3": 0.6314,
+          "irr": 4.204,
+          "irr_ci_low": 1.22,
+          "irr_ci_high": 14.493,
+          "p": 0.0229
+        },
+        "log1p_mv_1k_z": {
+          "beta": 1.1599,
+          "se_cluster_iso3": 0.3282,
+          "irr": 3.19,
+          "irr_ci_low": 1.677,
+          "irr_ci_high": 6.068,
+          "p": 0.0004
+        },
+        "log1p_phys_z": {
+          "beta": -0.2153,
+          "se_cluster_iso3": 0.3841,
+          "irr": 0.806,
+          "irr_ci_low": 0.38,
+          "irr_ci_high": 1.712,
+          "p": 0.575
+        },
+        "uhc_index_z": {
+          "beta": -0.0698,
+          "se_cluster_iso3": 0.8858,
+          "irr": 0.933,
+          "irr_ci_low": 0.164,
+          "irr_ci_high": 5.293,
+          "p": 0.9372
+        }
+      }
+    },
+    "phase3_sites": {
+      "outcome": "sites_p3",
+      "n_cells": 4192,
+      "n_countries_clusters": 173,
+      "n_tumors_fe": 25,
+      "n_zero_site_cells": 2928,
+      "pseudo_r2": 0.9525,
+      "coefs": {
+        "log_che_z": {
+          "beta": 0.8578,
+          "se_cluster_iso3": 0.1751,
+          "irr": 2.358,
+          "irr_ci_low": 1.673,
+          "irr_ci_high": 3.323,
+          "p": 9.6163e-07
+        },
+        "log1p_mv_1k_z": {
+          "beta": 0.7258,
+          "se_cluster_iso3": 0.1373,
+          "irr": 2.066,
+          "irr_ci_low": 1.579,
+          "irr_ci_high": 2.704,
+          "p": 1.2401e-07
+        },
+        "log1p_phys_z": {
+          "beta": 0.2675,
+          "se_cluster_iso3": 0.1733,
+          "irr": 1.307,
+          "irr_ci_low": 0.93,
+          "irr_ci_high": 1.835,
+          "p": 0.1226
+        },
+        "uhc_index_z": {
+          "beta": 0.0783,
+          "se_cluster_iso3": 0.1648,
+          "irr": 1.081,
+          "irr_ci_low": 0.783,
+          "irr_ci_high": 1.494,
+          "p": 0.6347
+        }
+      }
+    }
+  },
+  "total_checks": 23,
+  "passed": 23,
+  "failed": 0,
+  "max_abs_diff": 0.005,
+  "checks": [
+    {
+      "metric": "cal29_per_trial_share_mae_sw_pp",
+      "python": 3.667,
+      "r": 3.6671,
+      "abs_diff": 0.0001,
+      "tol": 0.002,
+      "status": "PASS"
+    },
+    {
+      "metric": "cal29_per_trial_share_mae_eq_pp",
+      "python": 6.733,
+      "r": 6.7329,
+      "abs_diff": 0.0001,
+      "tol": 0.002,
+      "status": "PASS"
+    },
+    {
+      "metric": "cal29_per_trial_share_red_pct",
+      "python": 45.53,
+      "r": 45.535,
+      "abs_diff": 0.005,
+      "tol": 0.02,
+      "status": "PASS"
+    },
+    {
+      "metric": "cal29_per_trial_pt_mae_sw",
+      "python": 19.61,
+      "r": 19.608,
+      "abs_diff": 0.002,
+      "tol": 0.02,
+      "status": "PASS"
+    },
+    {
+      "metric": "cal29_per_trial_pt_mae_eq",
+      "python": 38.03,
+      "r": 38.0337,
+      "abs_diff": 0.0037,
+      "tol": 0.02,
+      "status": "PASS"
+    },
+    {
+      "metric": "cal29_median_within_trial_r",
+      "python": 0.79,
+      "r": 0.7902,
+      "abs_diff": 0.0002,
+      "tol": 0.002,
+      "status": "PASS"
+    },
+    {
+      "metric": "tumor_spearman_all",
+      "python": -0.6262,
+      "r": -0.6262,
+      "abs_diff": 0,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "tumor_spearman_ind",
+      "python": -0.61,
+      "r": -0.61,
+      "abs_diff": 0,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "tumor_spearman_acad",
+      "python": -0.5954,
+      "r": -0.5954,
+      "abs_diff": 0,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "ineq_all_ci",
+      "python": 0.706,
+      "r": 0.706,
+      "abs_diff": 2.2204e-16,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "ineq_all_gini",
+      "python": 0.7311,
+      "r": 0.7311,
+      "abs_diff": 0,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "ineq_excl_china_ci",
+      "python": 0.6987,
+      "r": 0.6987,
+      "abs_diff": 1.1102e-16,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "ineq_industry_ci",
+      "python": 0.6046,
+      "r": 0.6046,
+      "abs_diff": 0,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "ineq_phase3_ci",
+      "python": 0.6789,
+      "r": 0.6789,
+      "abs_diff": 4.4409e-16,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "trend25_ci_all_slope",
+      "python": -0.0109,
+      "r": -0.0109,
+      "abs_diff": 0,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "trend25_ci_all_se_hc3",
+      "python": 0.0011,
+      "r": 0.0011,
+      "abs_diff": 9.3241e-18,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "trend25_ci_excl_china_slope",
+      "python": -0.0049,
+      "r": -0.0049,
+      "abs_diff": 1.4745e-17,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "trend25_ci_excl_china_se_hc3",
+      "python": 0.0007,
+      "r": 0.0007,
+      "abs_diff": 1.2902e-17,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "hurdle_p3_fisher_log10p",
+      "python": -15.2638,
+      "r": -15.2638,
+      "abs_diff": 1.7764e-15,
+      "tol": 1e-05,
+      "status": "PASS"
+    },
+    {
+      "metric": "ob_all_pct_market",
+      "python": 64.2653,
+      "r": 64.2653,
+      "abs_diff": 2.4158e-13,
+      "tol": 1e-05,
+      "status": "PASS"
+    },
+    {
+      "metric": "ob_p3_pct_unexpl",
+      "python": 30.4361,
+      "r": 30.4361,
+      "abs_diff": 6.4482e-12,
+      "tol": 1e-05,
+      "status": "PASS"
+    },
+    {
+      "metric": "multiverse_ci_min",
+      "python": 0.4064,
+      "r": 0.4064,
+      "abs_diff": 0,
+      "tol": 1e-06,
+      "status": "PASS"
+    },
+    {
+      "metric": "multiverse_ci_max",
+      "python": 0.706,
+      "r": 0.706,
+      "abs_diff": 0,
+      "tol": 1e-06,
+      "status": "PASS"
+    }
+  ]
+}
