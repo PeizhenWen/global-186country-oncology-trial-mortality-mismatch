@@ -1,5 +1,5 @@
 #!/usr/bin/env Rscript
-# Article 71 (P25) — final Independent R 4.5.3 + fixest 0.14.2 Cross-Verification & Country-Clustered Poisson PPML Engine
+# Article 71 (P25) — v3.2 Independent R 4.5.3 + fixest 0.14.2 Cross-Verification & Country-Clustered Poisson PPML Engine
 # 1. Country-Clustered Poisson PPML (fixest::fepois with 25-tumor FE & log(deaths) offset, cluster=~iso3) on complete-year 2010-2025 panel
 # 2. NCT-Cluster-Bootstrapped Per-Trial Accrual-Share & Patient MAE Validation across 29 Phase III trials (zero unclustered 493-row Pearson P!)
 # 3. Complete-Year 2010-2025 Longitudinal Trend & Multi-Country Leave-One-Out Cross-Check
@@ -12,13 +12,9 @@ suppressPackageStartupMessages({
   library(jsonlite)
 })
 
-args <- commandArgs(trailingOnly = TRUE)
-cmd_args <- commandArgs(trailingOnly = FALSE)
-file_arg <- grep("^--file=", cmd_args, value = TRUE)
-script_dir <- if (length(file_arg) > 0) dirname(normalizePath(sub("^--file=", "", file_arg[1]))) else getwd()
-base_dir <- if (length(args) >= 1) args[1] else normalizePath(file.path(script_dir, ".."))
-an_dir <- file.path(base_dir, "results")
-ver_dir <- file.path(base_dir, "results")
+base_dir <- str(Path(__file__).resolve().parents[1])
+an_dir <- file.path(base_dir, "_WORK", "03_analysis")
+ver_dir <- file.path(base_dir, "_WORK", "06_verification")
 
 py <- fromJSON(file.path(an_dir, "master_results.json"), simplifyVector = TRUE)
 df_c <- read.csv(file.path(an_dir, "country_master.csv"), stringsAsFactors = FALSE)
@@ -162,6 +158,35 @@ add_check("ob_all_pct_market", py$oaxaca_blinder$all_sites$pct_expl_econ, ob_all
 add_check("ob_p3_pct_unexpl", py$oaxaca_blinder$phase3_sites$pct_unexplained, ob_p3_r$pct_unexpl, 1e-5)
 add_check("multiverse_ci_min", py$multiverse_20$ci_min, min(df_mv$ci), 1e-6)
 add_check("multiverse_ci_max", py$multiverse_20$ci_max, max(df_mv$ci), 1e-6)
+
+# 6. Extended Primary Checks (v4.2): Complete-Year 2010-2025 C, Patient MAE Reduction, China LOO Attenuation, & PPML Parity
+py_ext <- fromJSON(file.path(ver_dir, "py_extended_crosscheck.json"), simplifyVector = TRUE)
+r_pt_red <- 100 * (r_pt_eq - r_pt_sw) / r_pt_eq
+add_check("cal29_per_trial_pt_red_pct", py_ext$cal29_patient_red_pct_exact, r_pt_red, 1e-4)
+
+add_check("ineq25_all_ci", py_ext$complete_2010_2025_c$ci_all,
+          calc_ci(1000 * df_gdp$sites_all_2010_2025 / df_gdp$cancer_deaths, df_gdp$gdp_pc, df_gdp$cancer_deaths), 1e-6)
+add_check("ineq25_ind_ci", py_ext$complete_2010_2025_c$ci_ind,
+          calc_ci(1000 * df_gdp$sites_ind_2010_2025 / df_gdp$cancer_deaths, df_gdp$gdp_pc, df_gdp$cancer_deaths), 1e-6)
+add_check("ineq25_p3_ci", py_ext$complete_2010_2025_c$ci_p3,
+          calc_ci(1000 * df_gdp$sites_p3_2010_2025 / df_gdp$cancer_deaths, df_gdp$gdp_pc, df_gdp$cancer_deaths), 1e-6)
+add_check("ineq25_nonind_ci", py_ext$complete_2010_2025_c$ci_nonind,
+          calc_ci(1000 * (df_gdp$sites_all_2010_2025 - df_gdp$sites_ind_2010_2025) / df_gdp$cancer_deaths, df_gdp$gdp_pc, df_gdp$cancer_deaths), 1e-6)
+
+r_chn_att <- 100 * (1 - abs(ct25_nc["t_yr", "Estimate"]) / abs(ct25_all["t_yr", "Estimate"]))
+add_check("loo25_china_attenuation_pct", py_ext$loo25_china_attenuation_pct_exact, r_chn_att, 1e-4)
+
+# Independent Python statsmodels Poisson GLM vs R fixest::fepois PPML (IRRs and country-clustered SEs)
+add_check("ppml_all_che_irr", py_ext$ppml_statsmodels$all_sites$log_che_z$irr, ppml_res$all_sites$coefs$log_che_z$irr, 2e-3)
+add_check("ppml_all_che_se", py_ext$ppml_statsmodels$all_sites$log_che_z$se_cluster_iso3, ppml_res$all_sites$coefs$log_che_z$se_cluster_iso3, 1e-3)
+add_check("ppml_all_mv_irr", py_ext$ppml_statsmodels$all_sites$log1p_mv_1k_z$irr, ppml_res$all_sites$coefs$log1p_mv_1k_z$irr, 2e-3)
+add_check("ppml_all_mv_se", py_ext$ppml_statsmodels$all_sites$log1p_mv_1k_z$se_cluster_iso3, ppml_res$all_sites$coefs$log1p_mv_1k_z$se_cluster_iso3, 1e-3)
+add_check("ppml_ind_che_irr", py_ext$ppml_statsmodels$industry_sites$log_che_z$irr, ppml_res$industry_sites$coefs$log_che_z$irr, 2e-3)
+add_check("ppml_ind_mv_irr", py_ext$ppml_statsmodels$industry_sites$log1p_mv_1k_z$irr, ppml_res$industry_sites$coefs$log1p_mv_1k_z$irr, 2e-3)
+add_check("ppml_p3_che_irr", py_ext$ppml_statsmodels$phase3_sites$log_che_z$irr, ppml_res$phase3_sites$coefs$log_che_z$irr, 2e-3)
+add_check("ppml_p3_mv_irr", py_ext$ppml_statsmodels$phase3_sites$log1p_mv_1k_z$irr, ppml_res$phase3_sites$coefs$log1p_mv_1k_z$irr, 2e-3)
+add_check("ppml_nonind_che_irr", py_ext$ppml_statsmodels$academic_sites$log_che_z$irr, ppml_res$academic_sites$coefs$log_che_z$irr, 2e-3)
+add_check("ppml_nonind_mv_irr", py_ext$ppml_statsmodels$academic_sites$log1p_mv_1k_z$irr, ppml_res$academic_sites$coefs$log1p_mv_1k_z$irr, 2e-3)
 
 n_tot <- length(checks)
 n_pass <- sum(vapply(checks, function(x) x$status == "PASS", logical(1)))

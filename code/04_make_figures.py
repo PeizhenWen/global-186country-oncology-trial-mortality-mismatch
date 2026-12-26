@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Article 71 (A71) — Publication-Grade Vector PDF Figure Generator
+Article 71 (A71) — JAMA Network Open Publication-Grade Vector PDF Figure Generator (v4.1)
 Strict 3F+2T main layout (Figure_1..Figure_3) + 2 Supplement 1 eFigures (Figure_S1..Figure_S2).
 170.00 mm width, TrueType vector PDF (Type 3 = 0), zero background gridlines, <2.5 MB, min font >= 6.0 pt.
 Closes R_A71 findings:
@@ -25,11 +25,11 @@ from matplotlib.ticker import NullFormatter
 import numpy as np
 import pandas as pd
 
-BASE = Path(__file__).resolve().parent.parent
-AN_DIR = BASE / "results"
-FIG_DIR = BASE / "figures"
+BASE = Path(__file__).resolve().parents[2]
+AN_DIR = BASE / "_WORK" / "03_analysis"
+FIG_DIR = BASE / "_WORK" / "04_figures"
 PREV_DIR = FIG_DIR / "previews"
-SUB_FIG = FIG_DIR / "main"
+SUB_FIG = BASE / "SUBMISSION" / "00_" / "Figure"
 for d in (FIG_DIR, PREV_DIR, SUB_FIG):
     d.mkdir(parents=True, exist_ok=True)
 
@@ -81,7 +81,7 @@ def save_fig(fig, stem, is_main=True):
     fig.savefig(pdf_p, format="pdf", dpi=300)
     plt.close(fig)
     subprocess.run(
-        [(shutil.which("pdftoppm") or "pdftoppm"), "-png", "-r", "300", "-singlefile", str(pdf_p), str(PREV_DIR / stem)],
+        ["/opt/homebrew/bin/pdftoppm", "-png", "-r", "300", "-singlefile", str(pdf_p), str(PREV_DIR / stem)],
         check=True,
     )
     if is_main:
@@ -120,14 +120,14 @@ def make_figure_1():
         ax_a.plot(cum_d, cum_s, color=clr, lw=1.8, ls=ls, label=lbl)
     ax_a.plot([0, 100], [0, 100], color="#666666", lw=0.9, ls=":", label="Line of equity")
     ax_a.text(
-        4.5,
+        3.5,
         66.5,
-        f"{c25['zero_any_trial_countries']}/186: 0 ClinicalTrials.gov trials\n"
-        f"{c25['zero_p3_countries']}/186: 0 phase 3 trial sites\n"
+        f"{c25['zero_any_trial_countries']}/186: 0 ClinicalTrials.gov sites\n"
+        f"{c25['zero_p3_countries']}/186: 0 phase 3 sites\n"
         f"HICs: {c25['hic_site_share_pct']:.1f}% sites / 33.4% deaths",
         fontsize=6.0,
         color="#222222",
-        bbox=dict(boxstyle="round,pad=0.3", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.6),
+        bbox=dict(boxstyle="round,pad=0.28", facecolor="#F8FAFC", edgecolor="#CBD5E1", lw=0.6),
     )
     ax_a.set_xlim(0, 100)
     ax_a.set_ylim(0, 100)
@@ -150,8 +150,8 @@ def make_figure_1():
     rho = RES["tumor_25_summary"]["spearman_lmic_death_vs_log2mm_all"]["rho"]
     rho_str = f"−{abs(rho):.2f}" if rho < 0 else f"{rho:.2f}"
     ax_b.set_title(f"25-Tumor Mismatch (LMIC Share ρ = {rho_str})", fontsize=7.6, fontweight="bold", pad=12)
-    ax_b.text(-1.85, len(dt) + 0.15, "← LMIC-Burden Neglected", ha="center", va="center", fontsize=6.0, color=C_RED, fontweight="bold")
-    ax_b.text(1.4, len(dt) + 0.15, "Higher-Income Focus →", ha="center", va="center", fontsize=6.0, color=C_NAVY, fontweight="bold")
+    ax_b.text(-0.18, len(dt) + 0.15, "← Site Share < Death Share", ha="right", va="center", fontsize=6.0, color=C_RED, fontweight="bold")
+    ax_b.text(0.18, len(dt) + 0.15, "Site Share > Death Share →", ha="left", va="center", fontsize=6.0, color=C_NAVY, fontweight="bold")
 
     save_fig(fig, "Figure_1", is_main=True)
 
@@ -195,7 +195,7 @@ def make_figure_2():
         lw=1.9,
         marker="s",
         ms=3.2,
-        label=f"Excluding China ({fmt_slope(tr25['ci_excl_china']['slope_per_yr'])}; −55.1%)",
+        label=f"Excluding China ({fmt_slope(tr25['ci_excl_china']['slope_per_yr'])}; 55.1% attenuation)",
     )
     ax_a.plot(
         ann25["year"],
@@ -258,7 +258,7 @@ def make_figure_2():
     ax_b.set_yticklabels([lbl_loo[k] for k in order_loo], fontsize=6.5)
     ax_b.set_xlim(-38, 74)
     ax_b.set_xlabel("Attenuation of 2010–2025 C Decline Slope (%)", fontsize=6.9)
-    ax_b.set_title("All-179-Country Leave-One-Out (2010–2025)", fontsize=7.7, fontweight="bold", pad=16)
+    ax_b.set_title("Selected Exclusions From 179 LOO Runs", fontsize=7.5, fontweight="bold", pad=16)
 
     save_fig(fig, "Figure_2", is_main=True)
 
@@ -269,24 +269,24 @@ def make_figure_2():
 def make_figure_3():
     H_IN = 124.0 * MM
     fig = plt.figure(figsize=(W_IN, H_IN))
-    gs = fig.add_gridspec(1, 2, left=0.17, right=0.975, top=0.79, bottom=0.15, wspace=0.35)
+    gs = fig.add_gridspec(1, 2, left=0.225, right=0.975, top=0.79, bottom=0.15, wspace=0.33)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
     panel_tag(fig, 0.015, 0.975, "A")
-    panel_tag(fig, 0.535, 0.975, "B")
+    panel_tag(fig, 0.565, 0.975, "B")
 
-    # Panel A: Unclipped true 95% CIs (A71-R2-04 fix: removed max(0.18)/min(14.8) clamps)
+    # Panel A: Unclipped true 95% CIs with explicit predictor transformations & nonindustry label
     covs = [
         ("log_che_z", "Health expenditure\n(+1 SD log CHE)"),
-        ("log1p_mv_1k_z", "Radiotherapy\n(+1 SD MV/1000 deaths)"),
-        ("log1p_phys_z", "Physicians\n(+1 SD per 10,000)"),
+        ("log1p_mv_1k_z", "Radiotherapy\n(+1 SD log[1 + MV/1,000])"),
+        ("log1p_phys_z", "Physicians\n(+1 SD log[1 + per 10,000])"),
         ("uhc_index_z", "UHC index\n(+1 SD)"),
     ]
     models = [
-        ("all_sites", "All sites", C_NAVY, "o", +0.20),
+        ("all_sites", "All 25-cancer sites", C_NAVY, "o", +0.20),
         ("industry_sites", "Industry", C_RED, "s", +0.07),
         ("phase3_sites", "Phase 3", C_TEAL, "D", -0.07),
-        ("academic_sites", "Academic", C_ORANGE, "^", -0.20),
+        ("academic_sites", "Nonindustry", C_ORANGE, "^", -0.20),
     ]
     yc = np.arange(len(covs))[::-1]
     ax_a.axvline(1.0, color="#222222", lw=0.8, ls="--", zorder=1)
@@ -303,9 +303,9 @@ def make_figure_3():
     ax_a.set_xticklabels(["0.2", "0.5", "1.0", "2.0", "4.0", "10.0"], fontsize=6.7)
     ax_a.set_xlim(0.14, 17.5)
     ax_a.set_yticks(yc)
-    ax_a.set_yticklabels([c[1] for c in covs], fontsize=6.4)
-    ax_a.set_xlabel("Poisson PPML IRR (Country-Clustered 95% CI)", fontsize=6.8)
-    ax_a.set_title("Country-Clustered Poisson PPML (4,192 Cells)", fontsize=7.5, fontweight="bold", pad=32)
+    ax_a.set_yticklabels([c[1] for c in covs], fontsize=6.1)
+    ax_a.set_xlabel("PPML IRR (Country-Clustered 95% CI)", fontsize=6.8)
+    ax_a.set_title("Country-Clustered PPML (4,192 Cells)", fontsize=7.5, fontweight="bold", pad=32)
     ax_a.legend(loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, fontsize=6.0, frameon=False)
 
     # Panel B: Zero callout overlap (ylim 0-26.5, box top-right completely clear of 21.6->10.7 line)
@@ -348,7 +348,7 @@ def make_figure_3():
     ax_b.text(
         1.30,
         25.6,
-        f"−{cal['per_trial_share_mae_reduction_pct']:.1f}% error reduction\n"
+        f"{cal['per_trial_share_mae_reduction_pct']:.1f}% error reduction\n"
         f"(95% CI, {cal['per_trial_share_mae_reduction_ci95'][0]:.1f}%–{cal['per_trial_share_mae_reduction_ci95'][1]:.1f}%)\n"
         f"26 of 29 trials improved\n"
         f"Wilcoxon P < .001",
@@ -417,7 +417,7 @@ def make_efigure_1():
     ax_a.set_title("Unit-Separated Registry Triangulation", fontsize=7.5, fontweight="bold", pad=10)
 
     rh = RES["radiotherapy_prerequisite_hurdle"]
-    cats = ["Any trial", "Industry", "Academic", "Phase 3"]
+    cats = ["Any trial", "Industry", "Nonindustry", "Phase 3"]
     ks = ["all_sites", "industry_sites", "academic_sites", "phase3_sites"]
     mv0 = [rh[k]["mv0_pct"] for k in ks]
     mv1 = [rh[k]["mvpos_pct"] for k in ks]
@@ -520,7 +520,7 @@ def make_efigure_2():
 
 
 def audit_vector_pdfs():
-    print("\n=== VECTOR PDF AUDIT (Vector Figure Audit) ===")
+    print("\n=== VECTOR PDF AUDIT (A71 JAMA Network Open v4.1) ===")
     for stale in ("Figure_4.pdf", "Figure_5.pdf"):
         sp = SUB_FIG / stale
         if sp.exists():
