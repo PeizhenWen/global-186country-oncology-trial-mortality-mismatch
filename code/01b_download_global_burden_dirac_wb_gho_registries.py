@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Article 71 (P25) — Part 1B Real Public Data Acquisition:
+Global Oncology Trial Footprint Study — Part 1B Real Public Data Acquisition:
 1. Official IARC GLOBOCAN 2024 v3 complete 185-country x 41-cancer Incidence + Mortality + Population + ASR + 95% UIs
 2. Official IAEA DIRAC 2026 global radiotherapy centers & megavoltage machine census
 3. Official World Bank Open Data API v2 (Income Group, GDP/capita, Health Expenditure/capita, OOP%, Population)
@@ -16,8 +16,8 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-RAW_DIR = BASE_DIR / "_WORK" / "01_raw_data"
+BASE_DIR = Path(__file__).resolve().parent.parent
+RAW_DIR = BASE_DIR / "raw_data"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 

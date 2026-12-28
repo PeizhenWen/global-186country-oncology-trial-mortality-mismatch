@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Article 71 (P25) — Part 1A Real Public Data Acquisition:
+Global Oncology Trial Footprint Study — Part 1A Real Public Data Acquisition:
 1. Complete unsampled ClinicalTrials.gov API v2 census of ALL interventional oncology trials
    started >= 2010-01-01 (~77,309 trials, zero subsampling, zero cap truncation).
 2. External Geographic Accrual Calibration cohort: Phase III multinational oncology trials
@@ -14,8 +14,8 @@ import urllib.request
 from collections import Counter
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-RAW_DIR = BASE_DIR / "_WORK" / "01_raw_data"
+BASE_DIR = Path(__file__).resolve().parent.parent
+RAW_DIR = BASE_DIR / "raw_data"
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 
 

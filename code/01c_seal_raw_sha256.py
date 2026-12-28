@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Seal all real public raw data files in _WORK/01_raw_data/ into SHA256SUMS.txt == raw_data_sha256.json (1:1 exact)."""
+"""Seal all real public raw data files in raw_data/ into SHA256SUMS.txt == raw_data_sha256.json (1:1 exact)."""
 import hashlib
 import json
 import time
 from pathlib import Path
 
-BASE_DIR = Path(__file__).resolve().parents[2]
-RAW_DIR = BASE_DIR / "_WORK" / "01_raw_data"
-VER_DIR = BASE_DIR / "_WORK" / "06_verification"
+BASE_DIR = Path(__file__).resolve().parent.parent
+RAW_DIR = BASE_DIR / "raw_data"
+VER_DIR = BASE_DIR / "results"
 VER_DIR.mkdir(parents=True, exist_ok=True)
 
 

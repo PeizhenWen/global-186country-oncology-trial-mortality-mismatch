@@ -1,97 +1,118 @@
 {
-  "total_files": 18,
-  "code_files": 6,
-  "results_files": 12,
+  "total_files": 22,
+  "code_files": 7,
+  "results_files": 15,
+  "verification_summary": "52/52 independent Python 3.10 vs R 4.5.3 (fixest 0.14.2) cross-checks PASS (tolerance <= 1e-4; max abs diff 5.41e-06)",
   "files": [
     {
       "path": "code/01a_download_ctgov_oncology_2010_2026.py",
-      "bytes": 11989,
-      "sha256": "feb2a4fb8277257bb62eb00b7f09433713e51022484fb2489403afde7373b3b9"
+      "bytes": 12000,
+      "sha256": "2d4f5af7d273981a730ec99f924d9be922b155203680c15e487593dea4d30b17"
     },
     {
       "path": "code/01b_download_global_burden_dirac_wb_gho_registries.py",
-      "bytes": 10974,
-      "sha256": "3c04050515d0cecf67a6356c8b36c3f768bbff7e5571bfcea5a6f7ba414df1bb"
+      "bytes": 10985,
+      "sha256": "37939302bd52fa0e96a09d4bd025974aa3fec41cf7cb6d7ec108d0d36be711c0"
     },
     {
       "path": "code/01c_seal_raw_sha256.py",
-      "bytes": 1437,
-      "sha256": "bb429f3d15e49ee21b0672c90f34f312a23c8a086044d89295601942e74b5cb5"
+      "bytes": 1400,
+      "sha256": "8a84694e14f274f5fa76ddbd91e33209b033dabce40046430bbd9a2abaa2864b"
     },
     {
       "path": "code/02_analyze_p25.py",
-      "bytes": 105852,
-      "sha256": "92c4292d16256266a013a387ba967e0cb01440976818672c7be73bb4ebaf821f"
+      "bytes": 148668,
+      "sha256": "9ef76de72830fbb18eaea0d5a3a64de65be97840eaf338e3f47e506a3c1e27ca"
     },
     {
       "path": "code/02b_r_crosscheck_p25.R",
-      "bytes": 11160,
-      "sha256": "2c0348efc00854e4275838b00b118fa8882e8783c7b8a528c92d5f7c58f6a7a7"
+      "bytes": 18852,
+      "sha256": "d228566e63c2ae29b6846f08151f1844509601f68061e43c39ec4abf284c7763"
+    },
+    {
+      "path": "code/02c_ppml_py_r_crosscheck.py",
+      "bytes": 6193,
+      "sha256": "7d4ed9cd92533e0abef989aaea129b30a085b87a667b23e0f0e4ed3f0fc9372a"
     },
     {
       "path": "code/04_make_figures.py",
-      "bytes": 24136,
-      "sha256": "778ec3d054dff0dcca8e0f37d246e1a8f177d46f8079852cfb6e572abcce14f3"
+      "bytes": 24125,
+      "sha256": "f2bb67b4316a688d8d51c2f6dfbd9a652b7f4f6cba277be5028d74408301294e"
     },
     {
       "path": "results/annual_inequality.csv",
-      "bytes": 5082,
-      "sha256": "0711d17343d73040f0231705b7a8acf6d3b07e202ebb5ec80dd6570bd70f8730"
+      "bytes": 5760,
+      "sha256": "14c734f3a58cb37dfd0e1378b7a1c568c2e6b35a216f1567f9aaab669b1c6cdd"
     },
     {
       "path": "results/calibration_pairs.csv",
-      "bytes": 55748,
-      "sha256": "5732e05486d024d11e9054a1216d49697c97273044a62d526c1610b74e0e846c"
+      "bytes": 75071,
+      "sha256": "d47f0cd0d58b16b59d58f727edb76682782aef923328f6f3df2c668a216e6c9c"
     },
     {
       "path": "results/calibration_per_trial_29.csv",
-      "bytes": 4178,
-      "sha256": "db60a80c66ed3ee39751bac906cd7aed03a2f0cbabef7087d6888807f67cef57"
+      "bytes": 5703,
+      "sha256": "62bce9541712b1366b0e48da2c46acf8a045fe25450c2ec74d214c8f3ff1711a"
     },
     {
       "path": "results/country_master.csv",
-      "bytes": 109535,
-      "sha256": "e3d3c1b897ca640aa7a7e1156158226ed7257d37f24845e74ca2adf8699cb64b"
+      "bytes": 171408,
+      "sha256": "82e796af2519a58ad07f7600b878511f9c5b8fcf4cf3cccbe5b8321de3d9aa58"
     },
     {
       "path": "results/country_regression_complete.csv",
-      "bytes": 127709,
-      "sha256": "0b1c380a16cdbcb7b40eec0f6b0ea5d2c2068e704b07f893415c68a1cf9ec0a9"
+      "bytes": 193088,
+      "sha256": "db7ba0e4b41f77ceb3a0aa98998edc866cfacf1d01aaa58a75f6288c8983d613"
     },
     {
       "path": "results/country_regression_mvpos.csv",
-      "bytes": 117474,
-      "sha256": "ee945c23f80e67be62e91ae97f5d15125d37757b9a2b6b771386997aca681612"
+      "bytes": 177385,
+      "sha256": "e4f56b2056938026b8cf3de0ef2de1e5dc9fcb0a518f78dab0d00d8befbb213b"
     },
     {
       "path": "results/country_tumor_panel_2010_2025.csv",
-      "bytes": 549267,
-      "sha256": "1d0bd783ac44bac65c6ef35ed28f7fa245a47718092c9f430c51903dd987b9e4"
+      "bytes": 856788,
+      "sha256": "03396ebb3bc273419f3ba49bf1d3c6d022af1f73ca8d59d0fc318efce7b79d1b"
+    },
+    {
+      "path": "results/country_tumor_panel_2016_2025.csv",
+      "bytes": 793059,
+      "sha256": "e25f0801ff0a7152ca46b90a717cb9a531814265ecc124fac69a45ccbbe029e6"
+    },
+    {
+      "path": "results/country_tumor_panel_2020_2025.csv",
+      "bytes": 788153,
+      "sha256": "97354bb2356c7659440eb2d77a74269764f4f7139a6496900e1e51ca8adb60f8"
     },
     {
       "path": "results/master_results.json",
-      "bytes": 138420,
-      "sha256": "c2c941504779da5e3682353401ec8b3262e449f8dff0efec69ce6dc34ac5a8be"
+      "bytes": 192479,
+      "sha256": "06c462fc3e4c39ad8f69ff4ca4cb738aec8a01919315fca638ddc885caca2957"
     },
     {
       "path": "results/multiverse_20_specs.csv",
-      "bytes": 2979,
-      "sha256": "84c193a17ed4a6ba97b0f49459c15b9507323e949e74d5c6392ada9401faf2bc"
+      "bytes": 3016,
+      "sha256": "ae7bf26188138bc0633a371cb2003e620ce50b0b93de37a7ff101f3c5cf8da6a"
     },
     {
       "path": "results/ppml_fixest_results.json",
-      "bytes": 4130,
-      "sha256": "c8b814160cf0577716d92f97dd37129963ea1959175124780b4614653df7cc40"
+      "bytes": 13198,
+      "sha256": "2b8abd23007b9ece312a13c9ba428ee76a06083105c1e7c21ef77c51f08d4ddd"
+    },
+    {
+      "path": "results/py_extended_crosscheck.json",
+      "bytes": 11199,
+      "sha256": "07f819e0e7bcb7fc135a1377b873f6c4869e9bd33471c1980a7da07ddc1ecb87"
     },
     {
       "path": "results/r_crosscheck_results.json",
-      "bytes": 8483,
-      "sha256": "72878917f565109cccba49a982d95e5e48677cb5f7265a693f7500a6eb9970a8"
+      "bytes": 23173,
+      "sha256": "62f36111ce1d12fb0bb778fa9ffe1d1e8214ec1d27ffc43186f2fa035f3ce3d4"
     },
     {
       "path": "results/tumor_25_matrix.csv",
-      "bytes": 12132,
-      "sha256": "8bf0b948f30e7369eb6cfd06966849e7f88229530d1583aa108ad23f009825aa"
+      "bytes": 12122,
+      "sha256": "0a45e1a483617020b1c63e25c948f9980de0f73bb4218780cdd51df33229b748"
     }
   ]
 }

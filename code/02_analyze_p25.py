@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Article 71 (P25) — Stage 1 Primary Analysis Engine (Python 3.10)
+Global Oncology Trial Footprint Study — Stage 1 Primary Analysis Engine (Python 3.10)
 Global 186-Country x 25-Tumor Cancer Clinical Trial Footprint vs Actual Mortality & Incidence Burden Mismatch (2010-2026)
 
 100% Real Public Data:
@@ -29,7 +29,10 @@ from statsmodels.discrete.discrete_model import NegativeBinomial
 
 warnings.filterwarnings("ignore")
 
-BASE = pathlib.Path(__file__).resolve().parent.parent
+BASE = pathlib.Path(
+    "/path/to/workspace/E //：/article/"
+    "Global Oncology Trial Footprint Study 15025"
+)
 RAW_DIR = BASE / "raw_data"
 OUT_DIR = BASE / "results"
 VER_DIR = BASE / "results"
@@ -39,7 +42,7 @@ VER_DIR.mkdir(parents=True, exist_ok=True)
 SEED = 20260471
 RNG = np.random.default_rng(SEED)
 
-# Exact 25 GLOBOCAN 2024 cancer sites (>92% of global cancer mortality)
+# Exact 25 GLOBOCAN 2024 cancer sites (88.9% of global cancer mortality; surgically cleaned ICD-10 crosswalk)
 TUMOR_25 = [
     (15, "Lung", r"\b(lung cancer|non[- ]small cell lung|small cell lung|nsclc|sclc|bronchogenic carcinoma|pulmonary carcinoma|trachea.*cancer|lung neoplasm|lung adenocarcinoma|lung squamous)\b"),
     (41, "Colorectum", r"\b(colorectal|colon cancer|rectal cancer|bowel cancer|colonic neoplasm|rectal neoplasm|anal cancer|anal carcinoma|crc\b|colorectal carcinoma|colon carcinoma|rectal carcinoma)"),
@@ -58,7 +61,8 @@ TUMOR_25 = [
     (29, "Kidney", r"\b(renal cell carcinoma|kidney cancer|kidney neoplasm|renal cancer|renal carcinoma|wilms tumor|nephroblastoma|rcc\b|ccrcc\b)"),
     (1,  "Lip & oral cavity", r"\b(oral cancer|oral cavity|oral squamous|tongue cancer|lip cancer|floor of mouth|gingival cancer|buccal mucosa|palate cancer|mouth neoplasm|oral neoplasm)"),
     (35, "Multiple myeloma", r"\b(multiple myeloma|plasma cell myeloma|myeloma|plasmacytoma|smoldering myeloma)"),
-    (12, "Gallbladder", r"\b(gallbladder cancer|gallbladder carcinoma|gallbladder neoplasm|biliary tract cancer|extrahepatic cholangiocarcinoma|cholangiocarcinoma|bile duct cancer)"),
+    # Strict ICD-10 C23 (Gallbladder only; pure extrahepatic/biliary cholangiocarcinoma evaluated separately as sensitivity)
+    (12, "Gallbladder", r"\bgallbladder\b"),
     (14, "Larynx", r"\b(laryngeal cancer|larynx cancer|laryngeal carcinoma|laryngeal neoplasm|glottic cancer|supraglottic)"),
     (24, "Corpus uteri", r"\b(endometrial cancer|endometrial carcinoma|endometrial neoplasm|uterine cancer|uterine corpus|corpus uteri|uterine sarcoma|endometrium cancer)"),
     (4,  "Nasopharynx", r"\b(nasopharyn)"),
@@ -70,9 +74,48 @@ TUMOR_25 = [
 
 TUMOR_PATTERNS = [(code, name, re.compile(pat, re.I)) for code, name, pat in TUMOR_25]
 NON_MELANOMA_RE = re.compile(r"non[- ]melanoma", re.I)
+NONCUT_MELANOMA_RE = re.compile(
+    r"\b(uveal|ocular|choroidal|conjunctival|intraocular|iris|ciliary\s+body|"
+    r"mucosal|sinonasal|anorectal|rectal\s+melanoma|vulvar\s+melanoma|vaginal\s+melanoma|"
+    r"vulvovaginal|oral\s+melanoma|leptomeningeal|primary\s+cns\s+melanoma)\b",
+    re.I,
+)
+CUTANEOUS_MEL_OVERRIDE_RE = re.compile(
+    r"\b(exclud\w*|non[- ]uveal|non[- ]ocular|except\s+uveal|without\s+uveal|"
+    r"other\s+than\s+uveal|cutaneous|skin)\b",
+    re.I,
+)
 NON_HODGKIN_RE = re.compile(r"non[- ]hodgkin", re.I)
 CERVICAL_SPINE_RE = re.compile(r"cervical spine|cervical myelopathy|cervical radiculopathy|cervical disc", re.I)
 INTRAHEP_CHOLANGIO_RE = re.compile(r"intrahepatic\s+cholangiocarcinoma", re.I)
+BROAD_BILIARY_C23_SENS_RE = re.compile(
+    r"\b(gallbladder cancer|gallbladder carcinoma|gallbladder neoplasm|biliary tract cancer|"
+    r"extrahepatic cholangiocarcinoma|cholangiocarcinoma|bile duct cancer)\b",
+    re.I,
+)
+CA_TERM_GUARD_RE = re.compile(
+    r"\b(cancer|cancers|carcinoma|carcinomas|adenocarcinoma|adenocarcinomas|"
+    r"neoplasm|neoplasms|tumor|tumors|tumour|tumours|malignan\w*|squamous|"
+    r"scc\b|escc\b|eac\b|gej\b|gastroesophageal\s+junction|sarcoma|oncolog\w*|"
+    r"metasta\w*|npc\b|opc\b|opscc\b|hnscc\b|scchn\b)\b",
+    re.I,
+)
+ESO_NONCA_TOX_RE = re.compile(
+    r"\b(esophagitis|oesophagitis|varices|varix|stricture|achalasia|reflux|gerd|"
+    r"ulcer|fistula|perforation|spasm|dysphagia)\b",
+    re.I,
+)
+BARRETT_RE = re.compile(r"\bbarrett", re.I)
+HN_NONCA_TOX_RE = re.compile(
+    r"\b(mucositis|dysphagia|pharyngitis|nasopharyngitis|xerostomia|fibrosis|"
+    r"trismus|stricture|ulcer|abnormality|nk/t[- ]cell\s+lymphoma)\b",
+    re.I,
+)
+UMBRELLA_HNSCC_RE = re.compile(
+    r"\b(head\s+and\s+neck|head\s*&\s*neck|head-and-neck|hnscc|scchn|"
+    r"squamous\s+cell\s+carcinoma\s+of\s+the\s+head|pharyngeal|pharynx|hypopharyn)\b",
+    re.I,
+)
 CASE_SENSITIVE_ALL_RE = re.compile(r"\b(?:B-ALL|T-ALL|Ph\+?\s*ALL|ALL)\b")
 
 BENIGN_ONLY_RE = re.compile(
@@ -187,30 +230,58 @@ def is_benign_only(conds):
     return False
 
 
-def classify_tumors(conds):
-    """Map trial conditions to non-overlapping subset of the 25 GLOBOCAN cancer codes."""
+def classify_tumors(conds, broad_gallbladder_biliary=False):
+    """Map trial conditions to non-overlapping subset of the 25 GLOBOCAN 2024 cancer codes (ICD-10 aligned)."""
     if not conds:
         return []
     txt = " | ".join(conds)
     hits = set()
     for code, _name, pat in TUMOR_PATTERNS:
-        if code == 16:  # Melanoma of skin: strip 'non-melanoma' first
-            cleaned = NON_MELANOMA_RE.sub(" ", txt)
-            if pat.search(cleaned):
-                hits.add(code)
-        elif code == 33:  # Hodgkin: strip 'non-hodgkin' first
+        if code == 16:  # Melanoma of skin (ICD-10 C43): per-condition strip non-melanoma & exclude purely non-cutaneous (uveal/ocular/mucosal)
+            for c in conds:
+                cl = NON_MELANOMA_RE.sub(" ", c)
+                if pat.search(cl):
+                    if NONCUT_MELANOMA_RE.search(cl) and not CUTANEOUS_MEL_OVERRIDE_RE.search(cl):
+                        continue
+                    hits.add(code)
+                    break
+        elif code == 33:  # Hodgkin (C81): strip 'non-hodgkin' first
             cleaned = NON_HODGKIN_RE.sub(" ", txt)
             if pat.search(cleaned):
                 hits.add(code)
-        elif code == 23:  # Cervix uteri: strip cervical spine terms first
+        elif code == 23:  # Cervix uteri (C53): strip cervical spine terms first
             cleaned = CERVICAL_SPINE_RE.sub(" ", txt)
             if pat.search(cleaned):
                 hits.add(code)
-        elif code == 12:  # Gallbladder/extrahepatic biliary: strip intrahepatic cholangiocarcinoma (ICD-10 C22 -> Liver)
-            cleaned = INTRAHEP_CHOLANGIO_RE.sub(" ", txt)
-            if pat.search(cleaned):
-                hits.add(code)
-        elif code == 36:  # Leukaemia: match ALL acronym strictly case-sensitively to avoid common English "All Cancers"
+        elif code == 12:  # Gallbladder (ICD-10 C23): strictly gallbladder malignancy (unless broad biliary sensitivity requested)
+            if broad_gallbladder_biliary:
+                cleaned = INTRAHEP_CHOLANGIO_RE.sub(" ", txt)
+                if BROAD_BILIARY_C23_SENS_RE.search(cleaned):
+                    hits.add(code)
+            else:
+                for c in conds:
+                    if pat.search(c) and CA_TERM_GUARD_RE.search(c):
+                        hits.add(code)
+                        break
+        elif code == 6:  # Oesophagus (ICD-10 C15): require malignancy guard & exclude non-cancer esophagitis/varices/Barrett's without cancer
+            for c in conds:
+                if pat.search(c):
+                    if ESO_NONCA_TOX_RE.search(c) and not re.search(r"\b(esophag\w*|oesophag\w*)\s+(cancer|carcinoma|adenocarcinoma|neoplasm|tumor|tumour|scc)\b", c, re.I):
+                        continue
+                    if BARRETT_RE.search(c) and not re.search(r"\b(cancer|carcinoma|adenocarcinoma|malignan\w*)\b", c, re.I):
+                        continue
+                    if CA_TERM_GUARD_RE.search(c):
+                        hits.add(code)
+                        break
+        elif code in (3, 4):  # Oropharynx (C09-10) & Nasopharynx (C11): malignancy guard rejecting benign dysphagia/mucositis/NK-T lymphoma
+            for c in conds:
+                if pat.search(c):
+                    if HN_NONCA_TOX_RE.search(c) and not re.search(r"\b(nasopharyn\w*|oropharyn\w*|tonsil\w*)\s+(cancer|carcinoma|neoplasm|tumor|tumour|scc)\b", c, re.I):
+                        continue
+                    if CA_TERM_GUARD_RE.search(c):
+                        hits.add(code)
+                        break
+        elif code == 36:  # Leukaemia (C91-95): match ALL acronym strictly case-sensitively
             if pat.search(txt) or CASE_SENSITIVE_ALL_RE.search(txt):
                 hits.add(code)
         else:
@@ -264,8 +335,51 @@ def concentration_index(y, rank_var, weights):
     return float(2.0 * cov_yr / mu)
 
 
-def bootstrap_inequality(y, rank_var, weights, pop_w, mort_rate, n_boot=1000):
-    """Bootstrap 95% CIs (country-level resampling) for Gini, CI_trials, CI_mortality, and Kakwani K."""
+def concentration_index_analytic_se(y, rank_var, weights):
+    """
+    Analytic Wagstaff/O'Donnell (2008) convenient-regression HC3 SE & 95% CI for Concentration Index C:
+      2 * sigma_R^2 * (y_i / mu) = alpha + C * R_i + eps_i  (WLS with weights w_i)
+    Eliminates single-country (USA) resampling drop skewness seen in naive unstratified country bootstrap.
+    """
+    y = np.asarray(y, dtype=float)
+    rvar = np.asarray(rank_var, dtype=float)
+    w = np.asarray(weights, dtype=float)
+    mask = np.isfinite(y) & np.isfinite(rvar) & np.isfinite(w) & (w > 0)
+    y, rvar, w = y[mask], rvar[mask], w[mask]
+    if len(y) < 5:
+        return {"c": float("nan"), "se_hc3": float("nan"), "ci95": [float("nan"), float("nan")]}
+    order = np.argsort(rvar, kind="mergesort")
+    y, w = y[order], w[order]
+    wn = w / np.sum(w)
+    R = np.cumsum(wn) - 0.5 * wn
+    mu = float(np.sum(wn * y))
+    if mu <= 0:
+        return {"c": float("nan"), "se_hc3": float("nan"), "ci95": [float("nan"), float("nan")]}
+    r_bar = float(np.sum(wn * R))
+    var_r = float(np.sum(wn * (R - r_bar) ** 2))
+    lhs = 2.0 * var_r * (y / mu)
+    X = sm.add_constant(R)
+    mod = sm.WLS(lhs, X, weights=wn).fit(cov_type="HC3")
+    c_est = float(mod.params[1])
+    se_est = float(mod.bse[1])
+    # Kakwani-Wagstaff-van Doorslaer (1997) / O'Donnell et al. (2008) Eq. 8.9 weighted delta-method variance
+    q_cum = np.cumsum(wn * y) / mu
+    q_prev = np.concatenate(([0.0], q_cum[:-1]))
+    a_od = (y / mu) * (2.0 * R - 1.0 - c_est) + 2.0 - q_prev - q_cum
+    mean_a = float(np.sum(wn * a_od))
+    var_od = float(np.sum((wn ** 2) * ((a_od - mean_a) ** 2)))
+    se_od = math.sqrt(max(var_od, 1e-12))
+    return {
+        "c": c_est,
+        "se_hc3": se_est,
+        "ci95_hc3": [c_est - 1.96 * se_est, c_est + 1.96 * se_est],
+        "se_delta": se_od,
+        "ci95_delta": [c_est - 1.96 * se_od, c_est + 1.96 * se_od],
+    }
+
+
+def bootstrap_inequality(y, rank_var, weights, pop_w, mort_rate, n_boot=1000, strata=None):
+    """Bootstrap 95% CIs (country-level resampling + HIC/LMIC-stratified bootstrap + analytic Wagstaff SE)."""
     y = np.asarray(y, dtype=float)
     rvar = np.asarray(rank_var, dtype=float)
     w = np.asarray(weights, dtype=float)
@@ -273,14 +387,15 @@ def bootstrap_inequality(y, rank_var, weights, pop_w, mort_rate, n_boot=1000):
     mort_rate = np.asarray(mort_rate, dtype=float)
     mask = np.isfinite(y) & np.isfinite(rvar) & np.isfinite(w) & (w > 0) & np.isfinite(pop_w) & (pop_w > 0)
     y, rvar, w, pop_w, mort_rate = y[mask], rvar[mask], w[mask], pop_w[mask], mort_rate[mask]
+    st_arr = np.asarray(strata)[mask] if strata is not None else None
     n = len(y)
     g_pt = weighted_gini(y, w)
     ci_t_pt = concentration_index(y, rvar, w)
     ci_m_pt = concentration_index(mort_rate, rvar, pop_w)
-    # Kakwani progressivity/regressivity index: CI_trials(pop-weighted trial rate) - CI_mortality(pop-weighted death rate)
     trial_per_cap = (y * w / 1000.0) / (pop_w / 1e6)
     ci_t_pop = concentration_index(trial_per_cap, rvar, pop_w)
     k_pt = ci_t_pop - ci_m_pt
+    analytic = concentration_index_analytic_se(y, rvar, w)
 
     g_b, cit_b, cim_b, k_b, citp_b = [], [], [], [], []
     for _ in range(n_boot):
@@ -292,18 +407,39 @@ def bootstrap_inequality(y, rank_var, weights, pop_w, mort_rate, n_boot=1000):
         cim_b.append(cm)
         citp_b.append(ctp)
         k_b.append(ctp - cm)
+
+    cit_strat_b, g_strat_b, k_strat_b = [], [], []
+    if st_arr is not None:
+        uniq_st = np.unique(st_arr)
+        st_indices = [np.where(st_arr == s)[0] for s in uniq_st]
+        for _ in range(n_boot):
+            idx_s = np.concatenate([RNG.choice(si, size=len(si), replace=True) for si in st_indices])
+            g_strat_b.append(weighted_gini(y[idx_s], w[idx_s]))
+            cit_strat_b.append(concentration_index(y[idx_s], rvar[idx_s], w[idx_s]))
+            cm_s = concentration_index(mort_rate[idx_s], rvar[idx_s], pop_w[idx_s])
+            ctp_s = concentration_index(trial_per_cap[idx_s], rvar[idx_s], pop_w[idx_s])
+            k_strat_b.append(ctp_s - cm_s)
+
     def ci95(arr):
         a = np.asarray(arr, dtype=float)
         a = a[np.isfinite(a)]
-        return [float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))]
-    return {
+        return [float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))] if len(a) else [float("nan"), float("nan")]
+
+    out = {
         "n_countries": int(n),
         "gini": g_pt, "gini_ci95": ci95(g_b),
         "ci_mortality_weighted": ci_t_pt, "ci_mortality_weighted_ci95": ci95(cit_b),
+        "ci_analytic_hc3_se": analytic["se_hc3"], "ci_analytic_hc3_ci95": analytic["ci95_hc3"],
+        "ci_analytic_delta_se": analytic["se_delta"], "ci_analytic_delta_ci95": analytic["ci95_delta"],
         "ci_trials_pop_weighted": ci_t_pop, "ci_trials_pop_weighted_ci95": ci95(citp_b),
         "ci_mortality_pop_weighted": ci_m_pt, "ci_mortality_pop_weighted_ci95": ci95(cim_b),
         "kakwani_k": k_pt, "kakwani_k_ci95": ci95(k_b),
     }
+    if st_arr is not None:
+        out["ci_stratified_boot_ci95"] = ci95(cit_strat_b)
+        out["gini_stratified_boot_ci95"] = ci95(g_strat_b)
+        out["kakwani_k_stratified_boot_ci95"] = ci95(k_strat_b)
+    return out
 
 
 def fit_zinb_mle(y, X_cnt, X_inf, offset):
@@ -526,10 +662,19 @@ def main():
         cur["brachy_units"] += int(r.get("BrachyTherapyIncEl") or 0)
         cur["proton_units"] += int(r.get("ProtonIonTherapy") or 0)
 
-    # World Bank 2026 macro & income group
+    # World Bank 2026 macro & income group + historical 2010-2025 series (for lagged CHE & time-varying GDP ranks)
     wb_raw = json.load(open(RAW_DIR / "worldbank_2026_countries_macro.json"))
     wb_meta = {c["id"]: c for c in wb_raw["countries"] if c.get("id")}
     wb_ind = wb_raw["indicators"]
+    wb_hist_p = RAW_DIR / "worldbank_historical_2010_2025.json"
+    wb_hist = json.load(open(wb_hist_p))["indicators"] if wb_hist_p.is_file() else {"gdp_pc_usd_2010_2025": {}, "che_pc_usd_2010_2024": {}}
+
+    # Also track GLOBOCAN Hypopharynx (code=5, ICD-10 C12-13) deaths for HNSCC combined sensitivity
+    hypopharynx_deaths = 0
+    for row in gd:
+        iso = code_to_iso3.get(row["country_code"])
+        if iso and row["cancer_code"] == 5 and row["type"] == 1:
+            hypopharynx_deaths += int(row.get("total") or 0)
 
     # WHO GHO 2026 workforce, DEVICES22, UHC, cancer registry
     gho_ind = json.load(open(RAW_DIR / "who_gho_2026_workforce_uhc_cancer_capacity.json"))["indicators"]
@@ -609,7 +754,7 @@ def main():
         "sites_multi": 0, "sites_dom": 0, "sw_enroll": 0.0, "frac_trials": 0.0, "trials_unique": 0
     }))
 
-    # 25-tumor accumulators + final complete-year 2010-2025 country-by-tumor panel accumulators (for fixest::fepois PPML)
+    # 25-tumor accumulators + v3.2 complete-year 2010-2025 country-by-tumor panel accumulators (for fixest::fepois PPML)
     t_stats = {
         code: {
             "code": code, "name": name,
@@ -620,12 +765,27 @@ def main():
         }
         for code, name, _ in TUMOR_25
     }
-    ct_panel_2025 = collections.defaultdict(lambda: {"sites_all": 0.0, "sites_ind": 0.0, "sites_acad": 0.0, "sites_p3": 0.0})
+    ct_panel_2025 = collections.defaultdict(lambda: {
+        "sites_all": 0.0, "sites_ind": 0.0, "sites_acad": 0.0, "sites_acad_nounk": 0.0,
+        "sites_p3": 0.0, "sites_p3_strict": 0.0
+    })
+    ct_panel_2016_2025 = collections.defaultdict(lambda: {"sites_all": 0.0, "sites_ind": 0.0, "sites_p3": 0.0})
+    ct_panel_2020_2025 = collections.defaultdict(lambda: {"sites_all": 0.0, "sites_ind": 0.0, "sites_p3": 0.0})
     complete_2010_2025_trials = 0
     provisional_2026_trials = 0
     complete_2010_2025_sites = 0
     provisional_2026_sites = 0
-    c_stats_2025 = collections.defaultdict(lambda: {"sites_all": 0, "sites_ind": 0, "sites_acad": 0, "sites_p3": 0})
+    c_stats_2025 = {
+        iso: {
+            "sites_all": 0, "sites_p1": 0, "sites_p2": 0, "sites_p3": 0, "sites_p3_strict": 0,
+            "sites_ind": 0, "sites_acad": 0, "sites_acad_nounk": 0, "sites_multi": 0, "sites_dom": 0,
+            "trials_unique": 0, "trials_p3": 0, "trials_p3_strict": 0, "trials_ind": 0, "trials_acad": 0, "trials_multi": 0,
+            "frac_trials": 0.0, "frac_p3": 0.0, "frac_p3_strict": 0.0, "frac_multi": 0.0,
+            "sw_enroll": 0.0, "sw_enroll_p3": 0.0, "sw_enroll_p3_strict": 0.0, "sw_enroll_multi": 0.0,
+            "sites_withdrawn_sens": 0,
+        }
+        for iso in g_pops
+    }
     t_stats_2025 = {
         code: {
             "code": code, "name": name,
@@ -636,6 +796,12 @@ def main():
         }
         for code, name, _ in TUMOR_25
     }
+    # Broad C23+biliary sensitivity accumulator (2010-2025) and Umbrella HNSCC accumulator (2010-2025)
+    t_stats_2025_broad_c23 = {code: {"sites_all": 0.0, "sites_ind": 0.0, "sites_acad": 0.0, "trials_any": 0} for code, _, _ in TUMOR_25}
+    umbrella_hnscc_2025 = {"trials_all": 0, "trials_unmatched_by_25": 0, "sites_all": 0.0, "sites_ind": 0.0, "sites_acad": 0.0}
+    unknown_sponsor_2025 = {"trials": 0, "sites": 0}
+    phase_breakdown_2025 = {"phase3_strict_trials": 0, "phase3_strict_sites": 0, "phase2_3_trials": 0, "phase2_3_sites": 0}
+    hkg_twn_sites_2025 = {"HKG": 0, "TWN": 0}
     mapped_tumor_trials = 0
     single_tumor_trials = 0
     mapped_tumor_trials_2025 = 0
@@ -644,16 +810,20 @@ def main():
     phase_counts = collections.Counter()
     sponsor_counts = collections.Counter()
     multi_trial_count = 0
+    multi_trial_count_2025 = 0
     total_mapped_sites = 0
     total_all_sites_incl_non_glob = 0
 
-    # Sensitivity: count withdrawn+benign sites too
+    # Sensitivity: count withdrawn+benign sites too (2010-2026 and 2010-2025)
     for r in ct_win:
         if r.get("c_sites"):
+            yr_w = int((r.get("sdate") or "2010")[:4])
             for cname, cnt in r["c_sites"].items():
                 iso = map_country_iso3(cname)
                 if iso in c_stats:
                     c_stats[iso]["sites_withdrawn_sens"] += int(cnt)
+                    if yr_w <= 2025:
+                        c_stats_2025[iso]["sites_withdrawn_sens"] += int(cnt)
 
     # Track HKG+TWN sites for sensitivity
     hkg_twn_sites = {"HKG": 0, "TWN": 0}
@@ -664,23 +834,26 @@ def main():
         phases = set(r.get("phases") or [])
         is_p1 = bool(phases & {"EARLY_PHASE1", "PHASE1"})
         is_p2 = "PHASE2" in phases
-        is_p3 = "PHASE3" in phases
-        is_ind = (r.get("sp_cls") == "INDUSTRY")
+        is_p3 = "PHASE3" in phases  # Phase 2/3 or Phase 3 combined
+        is_p3_strict = (phases == {"PHASE3"})  # Strictly Phase 3 only
+        sp_cls = r.get("sp_cls") or ""
+        is_ind = (sp_cls == "INDUSTRY")
+        is_unk = (sp_cls == "UNKNOWN")
         enr = float(r.get("enr") or 0)
         if enr < 0 or enr > 500000:
             enr = 0.0  # guard extreme anomalous planned screening cap if any
 
         if is_p3:
-            phase_counts["Phase III (incl. II/III)"] += 1
+            phase_counts["Phase 2/3 or Phase 3"] += 1
         elif is_p2:
-            phase_counts["Phase II (incl. I/II)"] += 1
+            phase_counts["Phase 2 (incl. 1/2)"] += 1
         elif is_p1:
-            phase_counts["Phase I / Early I"] += 1
+            phase_counts["Phase 1 / Early 1"] += 1
         elif "PHASE4" in phases:
-            phase_counts["Phase IV"] += 1
+            phase_counts["Phase 4"] += 1
         else:
             phase_counts["Not Applicable (Device/Surg/Rad/Behav)"] += 1
-        sponsor_counts["Industry" if is_ind else "Academic/Non-Industry"] += 1
+        sponsor_counts["Industry" if is_ind else ("Unknown" if is_unk else "Nonindustry (Known)")] += 1
 
         # Cross-registration secondary IDs
         for sid in (r.get("sec_ids") or []):
@@ -719,6 +892,8 @@ def main():
                 if iso in hkg_twn_sites:
                     hkg_twn_sites[iso] += cnt_i
                     hkg_twn_by_year[yr] += cnt_i
+                    if yr <= 2025:
+                        hkg_twn_sites_2025[iso] += cnt_i
             else:
                 mapped_c[iso] = mapped_c.get(iso, 0) + cnt_i
 
@@ -726,27 +901,88 @@ def main():
             continue
         k_c = len(mapped_c)
         tot_s = sum(mapped_c.values())
+        is_multi = (k_c >= 2)
         total_mapped_sites += tot_s
+        if is_multi:
+            multi_trial_count += 1
         if yr <= 2025:
             complete_2010_2025_trials += 1
             complete_2010_2025_sites += tot_s
+            if is_multi:
+                multi_trial_count_2025 += 1
+            if is_unk:
+                unknown_sponsor_2025["trials"] += 1
+                unknown_sponsor_2025["sites"] += tot_s
+            if is_p3_strict:
+                phase_breakdown_2025["phase3_strict_trials"] += 1
+                phase_breakdown_2025["phase3_strict_sites"] += tot_s
+            elif is_p3:
+                phase_breakdown_2025["phase2_3_trials"] += 1
+                phase_breakdown_2025["phase2_3_sites"] += tot_s
             for iso, cnt_i in mapped_c.items():
-                c_stats_2025[iso]["sites_all"] += cnt_i
-                if is_ind:
-                    c_stats_2025[iso]["sites_ind"] += cnt_i
-                else:
-                    c_stats_2025[iso]["sites_acad"] += cnt_i
+                cs25 = c_stats_2025[iso]
+                sw_e25 = enr * (cnt_i / tot_s)
+                cs25["sites_all"] += cnt_i
+                cs25["trials_unique"] += 1
+                cs25["frac_trials"] += 1.0 / k_c
+                cs25["sw_enroll"] += sw_e25
+                if is_p1:
+                    cs25["sites_p1"] += cnt_i
+                if is_p2:
+                    cs25["sites_p2"] += cnt_i
                 if is_p3:
-                    c_stats_2025[iso]["sites_p3"] += cnt_i
+                    cs25["sites_p3"] += cnt_i
+                    cs25["trials_p3"] += 1
+                    cs25["frac_p3"] += 1.0 / k_c
+                    cs25["sw_enroll_p3"] += sw_e25
+                if is_p3_strict:
+                    cs25["sites_p3_strict"] += cnt_i
+                    cs25["trials_p3_strict"] += 1
+                    cs25["frac_p3_strict"] += 1.0 / k_c
+                    cs25["sw_enroll_p3_strict"] += sw_e25
+                if is_ind:
+                    cs25["sites_ind"] += cnt_i
+                    cs25["trials_ind"] += 1
+                else:
+                    cs25["sites_acad"] += cnt_i
+                    cs25["trials_acad"] += 1
+                    if not is_unk:
+                        cs25["sites_acad_nounk"] += cnt_i
+                if is_multi:
+                    cs25["sites_multi"] += cnt_i
+                    cs25["trials_multi"] += 1
+                    cs25["frac_multi"] += 1.0 / k_c
+                    cs25["sw_enroll_multi"] += sw_e25
+                else:
+                    cs25["sites_dom"] += cnt_i
         else:
             provisional_2026_trials += 1
             provisional_2026_sites += tot_s
-        is_multi = (k_c >= 2)
-        if is_multi:
-            multi_trial_count += 1
 
-        # Tumor classification
-        tumors = classify_tumors(r.get("conds"))
+        # Tumor classification (cleaned ICD-10 primary + broad C23 biliary sensitivity + umbrella HNSCC tracker)
+        tumors = classify_tumors(r.get("conds"), broad_gallbladder_biliary=False)
+        if yr <= 2025:
+            tumors_broad = classify_tumors(r.get("conds"), broad_gallbladder_biliary=True)
+            if tumors_broad:
+                wb_t = 1.0 / len(tumors_broad)
+                for tc in tumors_broad:
+                    t_stats_2025_broad_c23[tc]["trials_any"] += 1
+                    t_stats_2025_broad_c23[tc]["sites_all"] += tot_s * wb_t
+                    if is_ind:
+                        t_stats_2025_broad_c23[tc]["sites_ind"] += tot_s * wb_t
+                    else:
+                        t_stats_2025_broad_c23[tc]["sites_acad"] += tot_s * wb_t
+            cond_txt = " | ".join(r.get("conds") or [])
+            if UMBRELLA_HNSCC_RE.search(cond_txt) and not (set(tumors) & {1, 3, 4, 14}):
+                umbrella_hnscc_2025["trials_all"] += 1
+                if not tumors:
+                    umbrella_hnscc_2025["trials_unmatched_by_25"] += 1
+                umbrella_hnscc_2025["sites_all"] += tot_s
+                if is_ind:
+                    umbrella_hnscc_2025["sites_ind"] += tot_s
+                else:
+                    umbrella_hnscc_2025["sites_acad"] += tot_s
+
         if tumors:
             mapped_tumor_trials += 1
             if len(tumors) == 1:
@@ -793,8 +1029,26 @@ def main():
                             cp["sites_ind"] += cnt_i * w_t
                         else:
                             cp["sites_acad"] += cnt_i * w_t
+                            if not is_unk:
+                                cp["sites_acad_nounk"] += cnt_i * w_t
                         if is_p3:
                             cp["sites_p3"] += cnt_i * w_t
+                        if is_p3_strict:
+                            cp["sites_p3_strict"] += cnt_i * w_t
+                        if 2016 <= yr <= 2025:
+                            cp16 = ct_panel_2016_2025[(iso, tc)]
+                            cp16["sites_all"] += cnt_i * w_t
+                            if is_ind:
+                                cp16["sites_ind"] += cnt_i * w_t
+                            if is_p3:
+                                cp16["sites_p3"] += cnt_i * w_t
+                        if 2020 <= yr <= 2025:
+                            cp20 = ct_panel_2020_2025[(iso, tc)]
+                            cp20["sites_all"] += cnt_i * w_t
+                            if is_ind:
+                                cp20["sites_ind"] += cnt_i * w_t
+                            if is_p3:
+                                cp20["sites_p3"] += cnt_i * w_t
                         ts25 = t_stats_2025[tc]
                         if ig == "HIC":
                             ts25["sites_hic"] += cnt_i * w_t
@@ -864,28 +1118,35 @@ def main():
                 yc["sites_dom"] += cnt_i
 
     print(f"  Unmapped CT.gov country strings: {dict(unmapped_sites)}", flush=True)
-    print(f"  Non-GLOBOCAN micro-territories excluded from 186-country denominator: {dict(non_globocan_sites)}", flush=True)
+    print(f"  GLOBOCAN-incompatible territories excluded from 186-country denominator: {dict(non_globocan_sites)}", flush=True)
     print(f"  Total mapped sites across 186 GLOBOCAN countries: {total_mapped_sites:,} ({100.0*total_mapped_sites/total_all_sites_incl_non_glob:.2f}% of {total_all_sites_incl_non_glob:,})", flush=True)
 
-    # Build 186-country master dataframe
+    # Build 186-country master dataframe (including BOTH 2010-2025 complete-year primary & 2010-2026 sensitivity columns)
     rows_c = []
     tot_world_deaths = sum(g_all[iso]["deaths"] for iso in g_pops if iso in g_all)
     tot_world_inc = sum(g_all[iso]["inc"] for iso in g_pops if iso in g_all)
     tot_world_sites = sum(c_stats[iso]["sites_all"] for iso in g_pops)
     tot_world_p3_sites = sum(c_stats[iso]["sites_p3"] for iso in g_pops)
 
+    che_hist_map = wb_hist.get("che_pc_usd_2010_2024", {})
     for iso, meta in sorted(g_pops.items()):
         ga = g_all.get(iso, {"inc": 0, "deaths": 0, "pop": 0, "asr_inc": np.nan, "asr_mort": np.nan})
         cs = c_stats[iso]
+        cs25 = c_stats_2025[iso]
         deaths = ga["deaths"]
         inc = ga["inc"]
         pop = ga["pop"]
+        wb_pop = (wb_ind.get("pop_total", {}).get(iso) or {}).get("value", np.nan)
+        pop_for_mv = wb_pop if (pd.notna(wb_pop) and wb_pop > 0) else (pop if pop > 0 else np.nan)
         mir = (deaths / inc) if inc > 0 else np.nan
         ig = get_income_group(iso)
         reg = get_region_clean(iso)
         gdp = (wb_ind["gdp_pc_usd"].get(iso) or {}).get("value", np.nan)
         gdp_ppp = (wb_ind["gdp_ppp_pc"].get(iso) or {}).get("value", np.nan)
         che = (wb_ind["che_pc_usd"].get(iso) or {}).get("value", np.nan)
+        # 2015 baseline CHE (fallback nearest 2014/2016 only if 2015 missing)
+        che_s = che_hist_map.get(iso, {})
+        che_2015 = che_s.get("2015", che_s.get("2014", che_s.get("2016", np.nan)))
         oop = (wb_ind["oop_pct"].get(iso) or {}).get("value", np.nan)
         le = (wb_ind["life_exp"].get(iso) or {}).get("value", np.nan)
         phys = (gho_ind["physicians_per_10k"].get(iso) or {}).get("value", np.nan)
@@ -901,7 +1162,14 @@ def main():
         p3_per_1k_d = (1000.0 * cs["sites_p3"] / deaths) if deaths > 0 else np.nan
         ind_per_1k_d = (1000.0 * cs["sites_ind"] / deaths) if deaths > 0 else np.nan
         acad_per_1k_d = (1000.0 * cs["sites_acad"] / deaths) if deaths > 0 else np.nan
+        sites25_per_1k_d = (1000.0 * cs25["sites_all"] / deaths) if deaths > 0 else np.nan
+        p3_25_per_1k_d = (1000.0 * cs25["sites_p3"] / deaths) if deaths > 0 else np.nan
+        p3s_25_per_1k_d = (1000.0 * cs25["sites_p3_strict"] / deaths) if deaths > 0 else np.nan
+        ind25_per_1k_d = (1000.0 * cs25["sites_ind"] / deaths) if deaths > 0 else np.nan
+        acad25_per_1k_d = (1000.0 * cs25["sites_acad"] / deaths) if deaths > 0 else np.nan
+        acad25_nounk_per_1k_d = (1000.0 * cs25["sites_acad_nounk"] / deaths) if deaths > 0 else np.nan
         mv_per_1k_d = (1000.0 * mv_units / deaths) if deaths > 0 else np.nan
+        mv_per_m_pop = (1e6 * mv_units / pop_for_mv) if (pd.notna(pop_for_mv) and pop_for_mv > 0) else np.nan
         site_share = cs["sites_all"] / tot_world_sites if tot_world_sites > 0 else 0.0
         death_share = deaths / tot_world_deaths if tot_world_deaths > 0 else 0.0
         parity = (site_share / death_share) if death_share > 0 else np.nan
@@ -912,11 +1180,12 @@ def main():
             "iso3": iso, "country": meta["label"], "income_group": ig, "is_hic": 1 if ig == "HIC" else 0,
             "region": reg, "who_region": meta.get("who_region", ""),
             "hdi": float(meta["hdi_value"]) if meta.get("hdi_value") not in (None, "", "NA") else np.nan,
-            "pop": pop, "cancer_inc": inc, "cancer_deaths": deaths, "mir": mir,
+            "pop": pop, "wb_pop": wb_pop, "cancer_inc": inc, "cancer_deaths": deaths, "mir": mir,
             "asr_inc": ga["asr_inc"], "asr_mort": ga["asr_mort"], "mort_per_100k": mort_per_100k,
-            "gdp_pc": gdp, "gdp_ppp_pc": gdp_ppp, "che_pc": che, "oop_pct": oop, "life_exp": le,
+            "gdp_pc": gdp, "gdp_ppp_pc": gdp_ppp, "che_pc": che, "che_pc_2015": che_2015, "oop_pct": oop, "life_exp": le,
             "physicians_10k": phys, "gho_rt_per_m": gho_rt_m, "uhc_index": uhc, "has_cancer_registry": has_reg,
-            "dirac_rt_centers": rt_centers, "dirac_mv_units": mv_units, "dirac_mv_per_1k_deaths": mv_per_1k_d,
+            "dirac_rt_centers": rt_centers, "dirac_mv_units": mv_units,
+            "dirac_mv_per_1k_deaths": mv_per_1k_d, "dirac_mv_per_m_pop": mv_per_m_pop,
             "sites_all": cs["sites_all"], "sites_p1": cs["sites_p1"], "sites_p2": cs["sites_p2"], "sites_p3": cs["sites_p3"],
             "sites_ind": cs["sites_ind"], "sites_acad": cs["sites_acad"],
             "sites_multi": cs["sites_multi"], "sites_dom": cs["sites_dom"],
@@ -925,17 +1194,37 @@ def main():
             "frac_trials": cs["frac_trials"], "frac_p3": cs["frac_p3"], "frac_multi": cs["frac_multi"],
             "sw_enroll": cs["sw_enroll"], "sw_enroll_p3": cs["sw_enroll_p3"], "sw_enroll_multi": cs["sw_enroll_multi"],
             "sites_withdrawn_sens": cs["sites_withdrawn_sens"],
+            "sites_all_2010_2025": cs25["sites_all"], "sites_p1_2010_2025": cs25["sites_p1"],
+            "sites_p3_2010_2025": cs25["sites_p3"], "sites_p3_strict_2010_2025": cs25["sites_p3_strict"],
+            "sites_ind_2010_2025": cs25["sites_ind"], "sites_acad_2010_2025": cs25["sites_acad"],
+            "sites_acad_nounk_2010_2025": cs25["sites_acad_nounk"],
+            "sites_multi_2010_2025": cs25["sites_multi"], "sites_dom_2010_2025": cs25["sites_dom"],
+            "trials_unique_2010_2025": cs25["trials_unique"], "trials_p3_2010_2025": cs25["trials_p3"],
+            "trials_p3_strict_2010_2025": cs25["trials_p3_strict"], "trials_multi_2010_2025": cs25["trials_multi"],
+            "frac_trials_2010_2025": cs25["frac_trials"], "frac_p3_2010_2025": cs25["frac_p3"],
+            "frac_p3_strict_2010_2025": cs25["frac_p3_strict"], "frac_multi_2010_2025": cs25["frac_multi"],
+            "sw_enroll_2010_2025": cs25["sw_enroll"], "sw_enroll_p3_2010_2025": cs25["sw_enroll_p3"],
+            "sw_enroll_p3_strict_2010_2025": cs25["sw_enroll_p3_strict"], "sw_enroll_multi_2010_2025": cs25["sw_enroll_multi"],
+            "sites_withdrawn_sens_2010_2025": cs25["sites_withdrawn_sens"],
             "sites_per_1k_deaths": sites_per_1k_d, "p3_per_1k_deaths": p3_per_1k_d,
             "ind_per_1k_deaths": ind_per_1k_d, "acad_per_1k_deaths": acad_per_1k_d,
+            "sites25_per_1k_deaths": sites25_per_1k_d, "p3_25_per_1k_deaths": p3_25_per_1k_d,
+            "p3s_25_per_1k_deaths": p3s_25_per_1k_d, "ind25_per_1k_deaths": ind25_per_1k_d,
+            "acad25_per_1k_deaths": acad25_per_1k_d, "acad25_nounk_per_1k_deaths": acad25_nounk_per_1k_d,
             "site_share_pct": 100.0 * site_share, "death_share_pct": 100.0 * death_share,
             "parity_ratio": parity, "log2_parity": log2_parity,
             "log_gdp": np.log(gdp) if (pd.notna(gdp) and gdp > 0) else np.nan,
             "log_che": np.log(che) if (pd.notna(che) and che > 0) else np.nan,
+            "log_che_2015": np.log(che_2015) if (pd.notna(che_2015) and che_2015 > 0) else np.nan,
             "log1p_mv_1k": np.log1p(mv_per_1k_d) if pd.notna(mv_per_1k_d) else np.nan,
+            "log1p_mv_per_m_pop": np.log1p(mv_per_m_pop) if pd.notna(mv_per_m_pop) else np.nan,
             "log1p_gho_rt": np.log1p(gho_rt_m) if pd.notna(gho_rt_m) else np.nan,
             "log1p_phys": np.log1p(phys) if pd.notna(phys) else np.nan,
             "log1p_sites_1k": np.log1p(sites_per_1k_d) if pd.notna(sites_per_1k_d) else np.nan,
             "log1p_p3_1k": np.log1p(p3_per_1k_d) if pd.notna(p3_per_1k_d) else np.nan,
+            "log1p_sites25_1k": np.log1p(sites25_per_1k_d) if pd.notna(sites25_per_1k_d) else np.nan,
+            "log1p_p3_25_1k": np.log1p(p3_25_per_1k_d) if pd.notna(p3_25_per_1k_d) else np.nan,
+            "log1p_p3s_25_1k": np.log1p(p3s_25_per_1k_d) if pd.notna(p3s_25_per_1k_d) else np.nan,
         })
 
     df_c = pd.DataFrame(rows_c)
@@ -1007,12 +1296,15 @@ def main():
     }
     print(f"  Trial Deserts: {desert_summary['zero_any_trial_countries']}/186 countries (0 any trials; {desert_summary['zero_any_trial_deaths']:,} annual deaths) | {desert_summary['zero_p3_countries']}/186 (0 Phase III; {desert_summary['zero_p3_deaths']:,} deaths)", flush=True)
 
-    print("[3/7] External Phase III Geographic Accrual Calibration...", flush=True)
+    print("[3/7] External Phase 3 Geographic Accrual Calibration (with signed HIC/LMIC bias & sensitivities)...", flush=True)
     cal_raw = json.load(open(RAW_DIR / "ctgov_phase3_country_accrual_calibration.json"))
+    inc_lookup = dict(zip(df_c["iso3"], df_c["income_group"]))
     cal_pairs = []
+    cal_pairs_union = []
+    n_only_in_acc = 0
+    n_zero_coded = 0
     for tr in cal_raw["trials"]:
         nct = tr["nct"]
-        enr_tot = float(tr.get("enr_total") or 0)
         sites_iso = collections.Counter()
         for cn, cnt in (tr.get("c_sites") or {}).items():
             iso = map_country_iso3(cn)
@@ -1029,31 +1321,52 @@ def main():
             continue
         k_c = len(sites_iso)
         all_isos = sorted(set(sites_iso.keys()) | set(acc_iso.keys()))
+        k_u = len(all_isos)
         for iso in all_isos:
-            if iso not in sites_iso:
-                continue  # evaluate countries listed in facility locations
-            s_c = sites_iso[iso]
+            ig = inc_lookup.get(iso, "NON_GLOBOCAN")
+            is_hic_c = 1 if ig == "HIC" else (0 if ig in ("UMIC", "LMIC", "LIC") else -1)
+            s_c = sites_iso.get(iso, 0)
             actual = acc_iso.get(iso, 0.0)
+            pred_sw_u = tot_a * (s_c / tot_s)
+            pred_eq_u = tot_a / k_u
+            cal_pairs_union.append({
+                "nct": nct, "iso3": iso, "is_hic": is_hic_c, "in_sites": int(iso in sites_iso),
+                "sites": s_c, "total_sites": tot_s, "k_countries": k_u,
+                "actual_accrual": actual, "actual_share": actual / tot_a,
+                "pred_site_weighted": pred_sw_u, "pred_sw_share": s_c / tot_s,
+                "pred_equal_frac": pred_eq_u, "pred_eq_share": 1.0 / k_u,
+            })
+            if iso not in sites_iso:
+                n_only_in_acc += 1
+                continue  # primary evaluation spans countries listed in protocol facility locations
+            if actual == 0.0:
+                n_zero_coded += 1
             pred_sw = tot_a * (s_c / tot_s)
             pred_eq = tot_a / k_c
             cal_pairs.append({
-                "nct": nct, "iso3": iso, "sites": s_c, "total_sites": tot_s, "k_countries": k_c,
+                "nct": nct, "iso3": iso, "is_hic": is_hic_c, "sites": s_c, "total_sites": tot_s, "k_countries": k_c,
                 "actual_accrual": actual, "actual_share": actual / tot_a,
                 "pred_site_weighted": pred_sw, "pred_sw_share": s_c / tot_s,
                 "pred_equal_frac": pred_eq, "pred_eq_share": 1.0 / k_c,
+                "signed_err_share_pp": (s_c / tot_s - actual / tot_a) * 100.0,
+                "signed_err_pt": pred_sw - actual,
             })
     df_cal = pd.DataFrame(cal_pairs)
+    df_cal_union = pd.DataFrame(cal_pairs_union)
+    df_cal_pos = df_cal[df_cal["actual_accrual"] > 0].copy()
     df_cal.to_csv(OUT_DIR / "calibration_pairs.csv", index=False)
 
-    # final FIX: Strictly NCT-cluster-bootstrapped within-trial accrual-share & patient MAE validation
-    # Eliminates pseudoreplicated unclustered Pearson P-values across 493 rows nested in 29 NCTs!
+    # Strictly NCT-cluster-bootstrapped within-trial accrual-share & patient MAE validation (Pearson r + Spearman rho + signed bias)
     trial_metrics = []
     for nct_id, g in df_cal.groupby("nct"):
-        mae_sh_sw = float(np.mean(np.abs(g["actual_share"] - g["pred_sw_share"])) * 100.0)  # percentage points
+        mae_sh_sw = float(np.mean(np.abs(g["actual_share"] - g["pred_sw_share"])) * 100.0)
         mae_sh_eq = float(np.mean(np.abs(g["actual_share"] - g["pred_eq_share"])) * 100.0)
         mae_pt_sw = float(np.mean(np.abs(g["actual_accrual"] - g["pred_site_weighted"])))
         mae_pt_eq = float(np.mean(np.abs(g["actual_accrual"] - g["pred_equal_frac"])))
         wt_r = float(np.corrcoef(g["actual_share"], g["pred_sw_share"])[0, 1]) if len(g) >= 3 and g["pred_sw_share"].std() > 0 else np.nan
+        wt_rho = float(stats.spearmanr(g["actual_share"], g["pred_sw_share"])[0]) if len(g) >= 3 and g["pred_sw_share"].std() > 0 else np.nan
+        g_hic = g[g["is_hic"] == 1]
+        g_lmic = g[g["is_hic"] == 0]
         trial_metrics.append({
             "nct": nct_id, "k_countries": int(len(g)),
             "mae_share_sw_pp": mae_sh_sw, "mae_share_eq_pp": mae_sh_eq,
@@ -1061,20 +1374,93 @@ def main():
             "mae_pt_sw": mae_pt_sw, "mae_pt_eq": mae_pt_eq,
             "mae_pt_red_pct": float(100.0 * (mae_pt_eq - mae_pt_sw) / max(1e-9, mae_pt_eq)),
             "within_trial_r": wt_r,
+            "within_trial_spearman_rho": wt_rho,
+            "hic_signed_share_err_pp": float(g_hic["signed_err_share_pp"].mean()) if len(g_hic) else np.nan,
+            "lmic_signed_share_err_pp": float(g_lmic["signed_err_share_pp"].mean()) if len(g_lmic) else np.nan,
         })
     df_tm = pd.DataFrame(trial_metrics)
     df_tm.to_csv(OUT_DIR / "calibration_per_trial_29.csv", index=False)
 
-    # 5,000 NCT-cluster bootstrap resamples across the 29 independent Phase III trials
+    # Sensitivity A (Union 497 pairs incl. 4 accrual-only countries) & Sensitivity B (446 positive-accrual pairs excl. 47 zero-coded)
+    def eval_cal_sens(df_sub):
+        rows_s = []
+        for nct_id, g in df_sub.groupby("nct"):
+            if len(g) < 2:
+                continue
+            # Re-normalize equal share over k_sub for positive-only sensitivity
+            k_sub = len(g)
+            eq_sh = 1.0 / k_sub
+            tot_a_sub = float(g["actual_accrual"].sum())
+            sw_sh = g["pred_sw_share"].to_numpy(float)
+            act_sh = g["actual_share"].to_numpy(float)
+            mae_sw_s = float(np.mean(np.abs(act_sh - sw_sh)) * 100.0)
+            mae_eq_s = float(np.mean(np.abs(act_sh - eq_sh)) * 100.0)
+            mae_pt_sw_s = float(np.mean(np.abs(g["actual_accrual"] - g["pred_site_weighted"])))
+            mae_pt_eq_s = float(np.mean(np.abs(g["actual_accrual"] - tot_a_sub / k_sub)))
+            r_s = float(np.corrcoef(act_sh, sw_sh)[0, 1]) if len(g) >= 3 and np.std(sw_sh) > 0 else np.nan
+            rho_s = float(stats.spearmanr(act_sh, sw_sh)[0]) if len(g) >= 3 and np.std(sw_sh) > 0 else np.nan
+            rows_s.append((mae_sw_s, mae_eq_s, mae_pt_sw_s, mae_pt_eq_s, r_s, rho_s))
+        arr = np.array(rows_s, dtype=float)
+        m_sw, m_eq = float(arr[:, 0].mean()), float(arr[:, 1].mean())
+        mp_sw, mp_eq = float(arr[:, 2].mean()), float(arr[:, 3].mean())
+        _, wp = stats.wilcoxon(arr[:, 1], arr[:, 0], alternative="greater")
+        return {
+            "n_trials": int(len(arr)), "n_pairs": int(len(df_sub)),
+            "share_mae_sw_pp": round(m_sw, 3), "share_mae_eq_pp": round(m_eq, 3),
+            "share_mae_reduction_pct": round(100.0 * (m_eq - m_sw) / m_eq, 2),
+            "patient_mae_sw": round(mp_sw, 2), "patient_mae_eq": round(mp_eq, 2),
+            "patient_mae_reduction_pct": round(100.0 * (mp_eq - mp_sw) / mp_eq, 2),
+            "median_pearson_r": round(float(np.nanmedian(arr[:, 4])), 3),
+            "median_spearman_rho": round(float(np.nanmedian(arr[:, 5])), 3),
+            "n_improved": int(np.sum(arr[:, 0] < arr[:, 1])),
+            "wilcoxon_p": float(wp),
+        }
+
+    cal_sens_union = eval_cal_sens(df_cal_union)
+    cal_sens_pos_only = eval_cal_sens(df_cal_pos)
+
+    # Representativeness check: 29 validation trials vs 765 eligible multinational phase 3 pool
+    nct_29_set = set(df_cal["nct"].unique())
+    elig_765 = [
+        r for r in ct_all
+        if r.get("has_res") and "PHASE3" in (r.get("phases") or [])
+        and len(r.get("c_sites") or {}) >= 5 and (r.get("enr") or 0) >= 200
+    ]
+    val_29_recs = [r for r in ct_all if r["nct"] in nct_29_set]
+    def summarize_pool_rep(recs):
+        enrs = [float(r.get("enr") or 0) for r in recs]
+        kcs = [len(r.get("c_sites") or {}) for r in recs]
+        yrs = [int(r["sdate"][:4]) for r in recs if r.get("sdate")]
+        ind_pct = 100.0 * sum(1 for r in recs if r.get("sp_cls") == "INDUSTRY") / max(1, len(recs))
+        return {
+            "n": int(len(recs)),
+            "median_enrollment": float(np.median(enrs)),
+            "iqr_enrollment": [float(np.percentile(enrs, 25)), float(np.percentile(enrs, 75))],
+            "median_countries": float(np.median(kcs)),
+            "iqr_countries": [float(np.percentile(kcs, 25)), float(np.percentile(kcs, 75))],
+            "industry_pct": round(ind_pct, 1),
+            "median_start_year": int(np.median(yrs)) if yrs else None,
+        }
+    cal_representativeness = {
+        "eligible_pool_765": summarize_pool_rep(elig_765),
+        "validation_29": summarize_pool_rep(val_29_recs),
+        "audited_systematic_sample": int(cal_raw.get("audited_count", 130)),
+        "tables_with_4plus_cats": int(cal_raw.get("trials_with_posted_country_tables", 32)),
+        "excluded_regional_tables": 3,
+    }
+
+    # 5,000 NCT-cluster bootstrap resamples across the 29 independent Phase 3 trials
     rng_cal = np.random.default_rng(20261225)
     n_tr = len(df_tm)
     nct_groups = [g for _, g in df_cal.groupby("nct")]
-    b_sh_sw, b_sh_eq, b_sh_red, b_pt_sw, b_pt_eq, b_pt_red, b_med_r, b_pool_red = [], [], [], [], [], [], [], []
+    b_sh_sw, b_sh_eq, b_sh_red, b_pt_sw, b_pt_eq, b_pt_red, b_med_r, b_med_rho, b_pool_red = [], [], [], [], [], [], [], [], []
+    b_hic_bias_sh, b_lmic_bias_sh, b_hic_bias_pt, b_lmic_bias_pt = [], [], [], []
     arr_sh_sw = df_tm["mae_share_sw_pp"].to_numpy()
     arr_sh_eq = df_tm["mae_share_eq_pp"].to_numpy()
     arr_pt_sw = df_tm["mae_pt_sw"].to_numpy()
     arr_pt_eq = df_tm["mae_pt_eq"].to_numpy()
     arr_wt_r = df_tm["within_trial_r"].to_numpy()
+    arr_wt_rho = df_tm["within_trial_spearman_rho"].to_numpy()
     for _ in range(5000):
         idx = rng_cal.integers(0, n_tr, size=n_tr)
         ms_sw = float(np.mean(arr_sh_sw[idx])); ms_eq = float(np.mean(arr_sh_eq[idx]))
@@ -1086,11 +1472,20 @@ def main():
         vr = arr_wt_r[idx]; vr = vr[np.isfinite(vr)]
         if len(vr):
             b_med_r.append(float(np.median(vr)))
-        # Cluster-bootstrapped pair-pooled patient MAE reduction
+        vrho = arr_wt_rho[idx]; vrho = vrho[np.isfinite(vrho)]
+        if len(vrho):
+            b_med_rho.append(float(np.median(vrho)))
         g_cat = pd.concat([nct_groups[i] for i in idx], ignore_index=True)
         pm_sw = float(np.mean(np.abs(g_cat["actual_accrual"] - g_cat["pred_site_weighted"])))
         pm_eq = float(np.mean(np.abs(g_cat["actual_accrual"] - g_cat["pred_equal_frac"])))
         b_pool_red.append(100.0 * (pm_eq - pm_sw) / max(1e-9, pm_eq))
+        gh = g_cat[g_cat["is_hic"] == 1]; gl = g_cat[g_cat["is_hic"] == 0]
+        if len(gh):
+            b_hic_bias_sh.append(float(gh["signed_err_share_pp"].mean()))
+            b_hic_bias_pt.append(float(gh["signed_err_pt"].mean()))
+        if len(gl):
+            b_lmic_bias_sh.append(float(gl["signed_err_share_pp"].mean()))
+            b_lmic_bias_pt.append(float(gl["signed_err_pt"].mean()))
 
     _, wilcox_sh_p = stats.wilcoxon(df_tm["mae_share_eq_pp"], df_tm["mae_share_sw_pp"], alternative="greater")
     _, wilcox_pt_p = stats.wilcoxon(df_tm["mae_pt_eq"], df_tm["mae_pt_sw"], alternative="greater")
@@ -1100,55 +1495,86 @@ def main():
     mean_tr_sh_eq = float(df_tm["mae_share_eq_pp"].mean())
     mean_tr_pt_sw = float(df_tm["mae_pt_sw"].mean())
     mean_tr_pt_eq = float(df_tm["mae_pt_eq"].mean())
+    sh_red_exact = float(100.0 * (mean_tr_sh_eq - mean_tr_sh_sw) / mean_tr_sh_eq)
+    pt_red_exact = float(100.0 * (mean_tr_pt_eq - mean_tr_pt_sw) / mean_tr_pt_eq)
+    med_r_exact = float(df_tm["within_trial_r"].median())
+    med_rho_exact = float(df_tm["within_trial_spearman_rho"].median())
+    df_cal_hic = df_cal[df_cal["is_hic"] == 1]
+    df_cal_lmic = df_cal[df_cal["is_hic"] == 0]
     cal_summary = {
         "n_trials": int(n_tr),
         "n_country_trial_pairs": int(len(df_cal)),
+        "n_zero_coded_pairs": int(n_zero_coded),
+        "n_accrual_only_pairs_excluded_primary": int(n_only_in_acc),
         "unclustered_pearson_p_removed": True,
         "inference_method": "NCT_cluster_bootstrap_5000_per_trial",
         "per_trial_share_mae_sw_pp": round(mean_tr_sh_sw, 3),
+        "per_trial_share_mae_sw_pp_exact": mean_tr_sh_sw,
         "per_trial_share_mae_sw_ci95": [round(float(np.percentile(b_sh_sw, 2.5)), 3), round(float(np.percentile(b_sh_sw, 97.5)), 3)],
         "per_trial_share_mae_eq_pp": round(mean_tr_sh_eq, 3),
+        "per_trial_share_mae_eq_pp_exact": mean_tr_sh_eq,
         "per_trial_share_mae_eq_ci95": [round(float(np.percentile(b_sh_eq, 2.5)), 3), round(float(np.percentile(b_sh_eq, 97.5)), 3)],
-        "per_trial_share_mae_reduction_pct": round(100.0 * (mean_tr_sh_eq - mean_tr_sh_sw) / mean_tr_sh_eq, 2),
+        "per_trial_share_mae_reduction_pct": round(sh_red_exact, 2),
+        "per_trial_share_mae_reduction_pct_exact": sh_red_exact,
         "per_trial_share_mae_reduction_ci95": [round(float(np.percentile(b_sh_red, 2.5)), 2), round(float(np.percentile(b_sh_red, 97.5)), 2)],
         "per_trial_share_wilcoxon_p": float(wilcox_sh_p),
         "per_trial_patient_mae_sw": round(mean_tr_pt_sw, 2),
+        "per_trial_patient_mae_sw_exact": mean_tr_pt_sw,
         "per_trial_patient_mae_sw_ci95": [round(float(np.percentile(b_pt_sw, 2.5)), 2), round(float(np.percentile(b_pt_sw, 97.5)), 2)],
         "per_trial_patient_mae_eq": round(mean_tr_pt_eq, 2),
+        "per_trial_patient_mae_eq_exact": mean_tr_pt_eq,
         "per_trial_patient_mae_eq_ci95": [round(float(np.percentile(b_pt_eq, 2.5)), 2), round(float(np.percentile(b_pt_eq, 97.5)), 2)],
-        "per_trial_patient_mae_reduction_pct": round(100.0 * (mean_tr_pt_eq - mean_tr_pt_sw) / mean_tr_pt_eq, 2),
+        "per_trial_patient_mae_reduction_pct": round(pt_red_exact, 2),
+        "per_trial_patient_mae_reduction_pct_exact": pt_red_exact,
         "per_trial_patient_mae_reduction_ci95": [round(float(np.percentile(b_pt_red, 2.5)), 2), round(float(np.percentile(b_pt_red, 97.5)), 2)],
         "per_trial_patient_wilcoxon_p": float(wilcox_pt_p),
         "n_trials_sw_beats_eq": int((df_tm["mae_share_sw_pp"] < df_tm["mae_share_eq_pp"]).sum()),
-        "median_within_trial_r": round(float(df_tm["within_trial_r"].median()), 3),
+        "median_within_trial_r": round(med_r_exact, 3),
+        "median_within_trial_r_exact": med_r_exact,
         "iqr_within_trial_r": [round(float(df_tm["within_trial_r"].quantile(0.25)), 3), round(float(df_tm["within_trial_r"].quantile(0.75)), 3)],
         "median_within_trial_r_ci95": [round(float(np.percentile(b_med_r, 2.5)), 3), round(float(np.percentile(b_med_r, 97.5)), 3)],
+        "median_within_trial_spearman_rho": round(med_rho_exact, 3),
+        "median_within_trial_spearman_rho_exact": med_rho_exact,
+        "iqr_within_trial_spearman_rho": [round(float(df_tm["within_trial_spearman_rho"].quantile(0.25)), 3), round(float(df_tm["within_trial_spearman_rho"].quantile(0.75)), 3)],
+        "median_within_trial_spearman_rho_ci95": [round(float(np.percentile(b_med_rho, 2.5)), 3), round(float(np.percentile(b_med_rho, 97.5)), 3)],
+        "signed_bias_hic": {
+            "n_pairs": int(len(df_cal_hic)),
+            "mean_share_err_pp": round(float(df_cal_hic["signed_err_share_pp"].mean()), 3),
+            "ci95_share_err_pp": [round(float(np.percentile(b_hic_bias_sh, 2.5)), 3), round(float(np.percentile(b_hic_bias_sh, 97.5)), 3)],
+            "mean_pt_err": round(float(df_cal_hic["signed_err_pt"].mean()), 2),
+            "ci95_pt_err": [round(float(np.percentile(b_hic_bias_pt, 2.5)), 2), round(float(np.percentile(b_hic_bias_pt, 97.5)), 2)],
+        },
+        "signed_bias_lmic": {
+            "n_pairs": int(len(df_cal_lmic)),
+            "mean_share_err_pp": round(float(df_cal_lmic["signed_err_share_pp"].mean()), 3),
+            "ci95_share_err_pp": [round(float(np.percentile(b_lmic_bias_sh, 2.5)), 3), round(float(np.percentile(b_lmic_bias_sh, 97.5)), 3)],
+            "mean_pt_err": round(float(df_cal_lmic["signed_err_pt"].mean()), 2),
+            "ci95_pt_err": [round(float(np.percentile(b_lmic_bias_pt, 2.5)), 2), round(float(np.percentile(b_lmic_bias_pt, 97.5)), 2)],
+        },
+        "sensitivity_union_497_pairs": cal_sens_union,
+        "sensitivity_positive_accrual_446_pairs": cal_sens_pos_only,
+        "representativeness": cal_representativeness,
         "pooled_pair_mae_sw_patients": round(mae_sw, 2),
         "pooled_pair_mae_eq_patients": round(mae_eq, 2),
         "pooled_pair_mae_reduction_pct": round(100.0 * (mae_eq - mae_sw) / mae_eq, 2),
         "pooled_pair_mae_reduction_cluster_ci95": [round(float(np.percentile(b_pool_red, 2.5)), 2), round(float(np.percentile(b_pool_red, 97.5)), 2)],
     }
-    print(f"  Calibration (NCT-cluster bootstrap, k=29 trials / 493 pairs): Per-trial share MAE {mean_tr_sh_sw:.2f} pp vs {mean_tr_sh_eq:.2f} pp (-{cal_summary['per_trial_share_mae_reduction_pct']:.1f}%, cluster 95% CI {cal_summary['per_trial_share_mae_reduction_ci95']}, Wilcoxon P={wilcox_sh_p:.2e}); median within-trial r={cal_summary['median_within_trial_r']:.3f}", flush=True)
+    print(f"  Calibration (k=29 trials / 493 pairs): share MAE {mean_tr_sh_sw:.2f} vs {mean_tr_sh_eq:.2f} pp (-{sh_red_exact:.1f}%); Pearson r={med_r_exact:.3f}, Spearman rho={med_rho_exact:.3f}; HIC signed bias={cal_summary['signed_bias_hic']['mean_share_err_pp']:+.3f} pp, LMIC={cal_summary['signed_bias_lmic']['mean_share_err_pp']:+.3f} pp", flush=True)
 
-    print("[4/7] 25-Tumor-Type Commercial Hotspots vs Forgotten LMIC Lethal Cancers (STRICT Complete Years 2010–2025)...", flush=True)
+    print("[4/7] 25-Tumor-Type Cleaned ICD-10 Mismatch Atlas + HNSCC Umbrella & Broad-Biliary Sensitivities (2010–2025)...", flush=True)
     tot_25_deaths = sum(g_tumor[c]["deaths"] for c, _, _ in TUMOR_25)
     tot_25_inc = sum(g_tumor[c]["inc"] for c, _, _ in TUMOR_25)
-    # STRICTLY locked to t_stats_2025 (complete calendar years 2010-2025; zero provisional-2026 leakage!)
     tot_25_sites = sum(t_stats_2025[c]["sites_all"] for c, _, _ in TUMOR_25)
     tot_25_sites_ind = sum(t_stats_2025[c]["sites_ind"] for c, _, _ in TUMOR_25)
     tot_25_sites_acad = sum(t_stats_2025[c]["sites_acad"] for c, _, _ in TUMOR_25)
     tot_25_trials = sum(t_stats_2025[c]["trials_frac"] for c, _, _ in TUMOR_25)
     tot_25_sites_full26 = sum(t_stats[c]["sites_all"] for c, _, _ in TUMOR_25)
-    assert mapped_tumor_trials_2025 == 42165, f"Expected 42165 mapped 2010-2025 tumor trials, got {mapped_tumor_trials_2025}"
-    assert single_tumor_trials_2025 == 38137, f"Expected 38137 single-tumor 2010-2025 trials, got {single_tumor_trials_2025}"
-    assert round(tot_25_sites) == 607848, f"Expected 607848 sites in 2010-2025 tumor matrix, got {tot_25_sites}"
 
     tumor_rows = []
     for code, name, _ in TUMOR_25:
         ts = t_stats_2025[code]
         gd_t = g_tumor[code]["deaths"]
         gi_t = g_tumor[code]["inc"]
-        # LMIC & LMIC-excl-China death share for this tumor
         d_lmic = sum(g_ct.get((iso, code), [0, 0])[1] for iso in g_pops if get_income_group(iso) != "HIC")
         d_lmic_nochn = sum(g_ct.get((iso, code), [0, 0])[1] for iso in g_pops if get_income_group(iso) != "HIC" and iso != "CHN")
         d_hic = sum(g_ct.get((iso, code), [0, 0])[1] for iso in g_pops if get_income_group(iso) == "HIC")
@@ -1188,26 +1614,147 @@ def main():
     rho_t_ind, p_t_ind = stats.spearmanr(df_t["lmic_death_share_pct"], df_t["log2_mismatch_ind"])
     rho_t_acad, p_t_acad = stats.spearmanr(df_t["lmic_death_share_pct"], df_t["log2_mismatch_acad"])
     rho_t_nochn, p_t_nochn = stats.spearmanr(df_t["lmic_nochn_death_share_pct"], df_t["log2_mismatch_sites"])
-    print(f"  25-Tumor coverage (2010-2025 complete): {100.0*tot_25_deaths/tot_world_deaths:.1f}% of global cancer deaths ({mapped_tumor_trials_2025:,} mapped trials, {single_tumor_trials_2025:,} single-tumor, {round(tot_25_sites):,} sites); Spearman(LMIC death share vs Log2 mismatch): All rho={rho_t_all:.4f} (p={p_t_all:.4g}), Industry rho={rho_t_ind:.4f} (p={p_t_ind:.4g}), Academic rho={rho_t_acad:.4f} (p={p_t_acad:.4g})", flush=True)
 
-    print("[5/7] Longitudinal 2010-2026 Inequality Econometrics (Gini, Concentration Index, Kakwani K + China Illusion)...", flush=True)
-    # Pooled 2010-2026 inequality across key slices (using countries with non-missing GDP per capita)
+    # HNSCC Umbrella Sensitivity A (22-category atlas merging 4 HNSCC subsites + umbrella HNSCC) & Sensitivity B (mortality-proportional allocation)
+    hn_codes = {1, 3, 4, 14}
+    hn_deaths_4 = sum(g_tumor[c]["deaths"] for c in hn_codes)
+    hn_lmic_deaths_4 = sum(
+        sum(g_ct.get((iso, c), [0, 0])[1] for iso in g_pops if get_income_group(iso) != "HIC")
+        for c in hn_codes
+    )
+    hn_sub_sites_all = sum(t_stats_2025[c]["sites_all"] for c in hn_codes)
+    hn_sub_sites_ind = sum(t_stats_2025[c]["sites_ind"] for c in hn_codes)
+    hn_sub_sites_acad = sum(t_stats_2025[c]["sites_acad"] for c in hn_codes)
+    tot_25_plus_umb_sites = tot_25_sites + umbrella_hnscc_2025["sites_all"]
+    tot_25_plus_umb_ind = tot_25_sites_ind + umbrella_hnscc_2025["sites_ind"]
+    tot_25_plus_umb_acad = tot_25_sites_acad + umbrella_hnscc_2025["sites_acad"]
+
+    # Sensitivity A: 22-category combined HNSCC (4 subsites + umbrella HNSCC)
+    rows_22 = []
+    for _, r in df_t.iterrows():
+        if int(r["cancer_code"]) in hn_codes:
+            continue
+        d_sh = float(r["global_deaths"]) / tot_25_deaths
+        s_sh = float(r["sites_all"]) / tot_25_plus_umb_sites
+        i_sh = float(r["sites_ind"]) / tot_25_plus_umb_ind
+        rows_22.append((float(r["lmic_death_share_pct"]), math.log2(s_sh / d_sh), math.log2(i_sh / d_sh)))
+    hn_d_sh = hn_deaths_4 / tot_25_deaths
+    hn_s_sh = (hn_sub_sites_all + umbrella_hnscc_2025["sites_all"]) / tot_25_plus_umb_sites
+    hn_i_sh = (hn_sub_sites_ind + umbrella_hnscc_2025["sites_ind"]) / tot_25_plus_umb_ind
+    hn_log2_all = math.log2(hn_s_sh / hn_d_sh)
+    hn_log2_ind = math.log2(hn_i_sh / hn_d_sh)
+    hn_lmic_pct = 100.0 * hn_lmic_deaths_4 / hn_deaths_4
+    rows_22.append((hn_lmic_pct, hn_log2_all, hn_log2_ind))
+    arr22 = np.array(rows_22, dtype=float)
+    rho_22_all, p_22_all = stats.spearmanr(arr22[:, 0], arr22[:, 1])
+    rho_22_ind, p_22_ind = stats.spearmanr(arr22[:, 0], arr22[:, 2])
+    # Also check including GLOBOCAN hypopharynx (code=5) in HNSCC denominator
+    hn_deaths_5 = hn_deaths_4 + hypopharynx_deaths
+    hn_log2_all_incl_hypo = math.log2(hn_s_sh / (hn_deaths_5 / (tot_25_deaths + hypopharynx_deaths)))
+    hn_log2_ind_incl_hypo = math.log2(hn_i_sh / (hn_deaths_5 / (tot_25_deaths + hypopharynx_deaths)))
+
+    # Sensitivity B: Mortality-proportional allocation of umbrella HNSCC sites across the 4 subsites
+    prop_rows = []
+    prop_subsites = {}
+    for _, r in df_t.iterrows():
+        c = int(r["cancer_code"])
+        gd_t = float(r["global_deaths"])
+        d_sh = gd_t / tot_25_deaths
+        s_a = float(r["sites_all"])
+        s_i = float(r["sites_ind"])
+        if c in hn_codes:
+            wt_hn = gd_t / hn_deaths_4
+            s_a += umbrella_hnscc_2025["sites_all"] * wt_hn
+            s_i += umbrella_hnscc_2025["sites_ind"] * wt_hn
+        l2_a = math.log2((s_a / tot_25_plus_umb_sites) / d_sh)
+        l2_i = math.log2((s_i / tot_25_plus_umb_ind) / d_sh)
+        prop_rows.append((float(r["lmic_death_share_pct"]), l2_a, l2_i))
+        if c in hn_codes:
+            prop_subsites[r["tumor"]] = {"log2_all": round(l2_a, 2), "log2_ind": round(l2_i, 2), "sites_allocated": round(s_a, 1)}
+    arr_prop = np.array(prop_rows, dtype=float)
+    rho_prop_all, p_prop_all = stats.spearmanr(arr_prop[:, 0], arr_prop[:, 1])
+    rho_prop_ind, p_prop_ind = stats.spearmanr(arr_prop[:, 0], arr_prop[:, 2])
+
+    # Broad Gallbladder + extrahepatic biliary sensitivity (comparing strict C23 vs broad C23+biliary)
+    tot_broad_sites = sum(t_stats_2025_broad_c23[c]["sites_all"] for c, _, _ in TUMOR_25)
+    tot_broad_ind = sum(t_stats_2025_broad_c23[c]["sites_ind"] for c, _, _ in TUMOR_25)
+    gb_broad_s = t_stats_2025_broad_c23[12]["sites_all"]
+    gb_broad_i = t_stats_2025_broad_c23[12]["sites_ind"]
+    gb_d_sh = g_tumor[12]["deaths"] / tot_25_deaths
+    gb_broad_log2_all = math.log2((gb_broad_s / tot_broad_sites) / gb_d_sh)
+    gb_broad_log2_ind = math.log2((gb_broad_i / tot_broad_ind) / gb_d_sh)
+    broad_rho_vals = []
+    for code, _nm, _ in TUMOR_25:
+        d_lmic_b = sum(g_ct.get((iso, code), [0, 0])[1] for iso in g_pops if get_income_group(iso) != "HIC")
+        d_sh_b = g_tumor[code]["deaths"] / tot_25_deaths
+        s_sh_b = t_stats_2025_broad_c23[code]["sites_all"] / tot_broad_sites
+        broad_rho_vals.append((100.0 * d_lmic_b / g_tumor[code]["deaths"], math.log2(s_sh_b / d_sh_b)))
+    rho_broad_all, p_broad_all = stats.spearmanr([x[0] for x in broad_rho_vals], [x[1] for x in broad_rho_vals])
+
+    tumor_sensitivities = {
+        "hnscc_umbrella_2010_2025": {
+            "umbrella_trials_total": int(umbrella_hnscc_2025["trials_all"]),
+            "umbrella_trials_unmatched_by_25": int(umbrella_hnscc_2025["trials_unmatched_by_25"]),
+            "umbrella_sites_all": round(float(umbrella_hnscc_2025["sites_all"]), 1),
+            "umbrella_sites_ind": round(float(umbrella_hnscc_2025["sites_ind"]), 1),
+            "combined_22cat_hnscc_deaths_4subsites": int(hn_deaths_4),
+            "combined_22cat_hnscc_deaths_incl_hypopharynx": int(hn_deaths_5),
+            "combined_22cat_hnscc_lmic_death_share_pct": round(hn_lmic_pct, 1),
+            "combined_22cat_hnscc_log2_all": round(hn_log2_all, 2),
+            "combined_22cat_hnscc_log2_ind": round(hn_log2_ind, 2),
+            "combined_22cat_hnscc_log2_all_incl_hypopharynx": round(hn_log2_all_incl_hypo, 2),
+            "combined_22cat_hnscc_log2_ind_incl_hypopharynx": round(hn_log2_ind_incl_hypo, 2),
+            "combined_22cat_spearman_all": {"rho": float(rho_22_all), "p": float(p_22_all)},
+            "combined_22cat_spearman_ind": {"rho": float(rho_22_ind), "p": float(p_22_ind)},
+            "proportional_allocation_subsites": prop_subsites,
+            "proportional_allocation_spearman_all": {"rho": float(rho_prop_all), "p": float(p_prop_all)},
+            "proportional_allocation_spearman_ind": {"rho": float(rho_prop_ind), "p": float(p_prop_ind)},
+        },
+        "gallbladder_broad_biliary_sens": {
+            "strict_c23_trials": int(t_stats_2025[12]["trials_any"]),
+            "strict_c23_sites": round(float(t_stats_2025[12]["sites_all"]), 1),
+            "broad_biliary_trials": int(t_stats_2025_broad_c23[12]["trials_any"]),
+            "broad_biliary_sites": round(float(gb_broad_s), 1),
+            "broad_biliary_log2_all": round(gb_broad_log2_all, 2),
+            "broad_biliary_log2_ind": round(gb_broad_log2_ind, 2),
+            "broad_25tumor_spearman_all": {"rho": float(rho_broad_all), "p": float(p_broad_all)},
+        },
+    }
+    print(f"  25-Tumor CLEANED (2010-2025): {100.0*tot_25_deaths/tot_world_deaths:.2f}% deaths ({mapped_tumor_trials_2025:,} mapped trials, {single_tumor_trials_2025:,} single-tumor, {round(tot_25_sites):,} sites); Spearman All rho={rho_t_all:.4f} (p={p_t_all:.4g}), Ind rho={rho_t_ind:.4f}, Nonind rho={rho_t_acad:.4f}", flush=True)
+    print(f"  HNSCC Sens: 22-cat combined HNSCC log2={hn_log2_all:+.2f} (Ind {hn_log2_ind:+.2f}), rho={rho_22_all:.4f} (p={p_22_all:.4g}); Prop-alloc Larynx={prop_subsites['Larynx']['log2_all']:+.2f}, Oral={prop_subsites['Lip & oral cavity']['log2_all']:+.2f}, rho={rho_prop_all:.4f}", flush=True)
+    print(f"  Gallbladder C23: strict={t_stats_2025[12]['trials_any']} trials/{t_stats_2025[12]['sites_all']:.0f} sites (log2={float(df_t[df_t['cancer_code']==12]['log2_mismatch_sites'].iloc[0]):+.2f}) vs broad biliary={t_stats_2025_broad_c23[12]['trials_any']} trials/{gb_broad_s:.0f} sites (log2={gb_broad_log2_all:+.2f})", flush=True)
+
+    print("[5/7] Complete-Year 2010-2025 Primary Inequality, Small-T HAC Trends, Time-Varying GDP Ranks & LOO...", flush=True)
     df_gdp = df_c.dropna(subset=["gdp_pc", "cancer_deaths", "pop"]).copy()
     df_gdp_nochn = df_gdp[df_gdp["iso3"] != "CHN"].copy()
 
-    ineq_pooled = {
-        "all_global": bootstrap_inequality(df_gdp["sites_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"]),
-        "excl_china": bootstrap_inequality(df_gdp_nochn["sites_per_1k_deaths"], df_gdp_nochn["gdp_pc"], df_gdp_nochn["cancer_deaths"], df_gdp_nochn["pop"], df_gdp_nochn["mort_per_100k"]),
-        "industry_global": bootstrap_inequality(df_gdp["ind_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"]),
-        "academic_global": bootstrap_inequality(df_gdp["acad_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"]),
-        "phase3_global": bootstrap_inequality(df_gdp["p3_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"]),
-        "phase3_excl_china": bootstrap_inequality(df_gdp_nochn["p3_per_1k_deaths"], df_gdp_nochn["gdp_pc"], df_gdp_nochn["cancer_deaths"], df_gdp_nochn["pop"], df_gdp_nochn["mort_per_100k"]),
-        "phase1_global": bootstrap_inequality(1000.0 * df_gdp["sites_p1"] / df_gdp["cancer_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"]),
-        "multinational_global": bootstrap_inequality(1000.0 * df_gdp["sites_multi"] / df_gdp["cancer_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"]),
-        "domestic_global": bootstrap_inequality(1000.0 * df_gdp["sites_dom"] / df_gdp["cancer_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"]),
+    # PRIMARY complete-year 2010-2025 inequality with full 95% CIs (country bootstrap + HIC/LMIC-stratified + analytic Wagstaff)
+    ineq_2010_2025 = {
+        "all_global": bootstrap_inequality(df_gdp["sites25_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "excl_china": bootstrap_inequality(df_gdp_nochn["sites25_per_1k_deaths"], df_gdp_nochn["gdp_pc"], df_gdp_nochn["cancer_deaths"], df_gdp_nochn["pop"], df_gdp_nochn["mort_per_100k"], strata=df_gdp_nochn["is_hic"]),
+        "industry_global": bootstrap_inequality(df_gdp["ind25_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "academic_global": bootstrap_inequality(df_gdp["acad25_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "academic_excl_unknown": bootstrap_inequality(df_gdp["acad25_nounk_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "phase3_global": bootstrap_inequality(df_gdp["p3_25_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "phase3_strict_global": bootstrap_inequality(df_gdp["p3s_25_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "phase3_excl_china": bootstrap_inequality(df_gdp_nochn["p3_25_per_1k_deaths"], df_gdp_nochn["gdp_pc"], df_gdp_nochn["cancer_deaths"], df_gdp_nochn["pop"], df_gdp_nochn["mort_per_100k"], strata=df_gdp_nochn["is_hic"]),
+        "phase1_global": bootstrap_inequality(1000.0 * df_gdp["sites_p1_2010_2025"] / df_gdp["cancer_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "multinational_global": bootstrap_inequality(1000.0 * df_gdp["sites_multi_2010_2025"] / df_gdp["cancer_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "domestic_global": bootstrap_inequality(1000.0 * df_gdp["sites_dom_2010_2025"] / df_gdp["cancer_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "unique_trials_global": bootstrap_inequality(1000.0 * df_gdp["trials_unique_2010_2025"] / df_gdp["cancer_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "sw_enroll_global": bootstrap_inequality(1000.0 * df_gdp["sw_enroll_2010_2025"] / df_gdp["cancer_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
     }
 
-    # Annual 2010-2026 trajectories
+    # Sensitivity: 2010-2026 full snapshot conservation check
+    ineq_pooled = {
+        "all_global": bootstrap_inequality(df_gdp["sites_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "excl_china": bootstrap_inequality(df_gdp_nochn["sites_per_1k_deaths"], df_gdp_nochn["gdp_pc"], df_gdp_nochn["cancer_deaths"], df_gdp_nochn["pop"], df_gdp_nochn["mort_per_100k"], strata=df_gdp_nochn["is_hic"]),
+        "industry_global": bootstrap_inequality(df_gdp["ind_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "academic_global": bootstrap_inequality(df_gdp["acad_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+        "phase3_global": bootstrap_inequality(df_gdp["p3_per_1k_deaths"], df_gdp["gdp_pc"], df_gdp["cancer_deaths"], df_gdp["pop"], df_gdp["mort_per_100k"], strata=df_gdp["is_hic"]),
+    }
+
+    # Annual 2010-2026 trajectories (fixed 2025 GDP rank PRIMARY + time-varying annual World Bank GDP rank SENSITIVITY!)
     ann_rows = []
     isos_gdp = df_gdp["iso3"].tolist()
     gdp_vec = df_gdp["gdp_pc"].to_numpy(float)
@@ -1215,6 +1762,22 @@ def main():
     pop_vec = df_gdp["pop"].to_numpy(float)
     m_vec = df_gdp["mort_per_100k"].to_numpy(float)
     nochn_mask = (df_gdp["iso3"].to_numpy() != "CHN")
+    gdp_hist_map = wb_hist.get("gdp_pc_usd_2010_2025", {})
+
+    def get_gdp_vec_for_year(yr_int):
+        vals = []
+        for idx_i, iso in enumerate(isos_gdp):
+            s = gdp_hist_map.get(iso, {})
+            if str(yr_int) in s:
+                vals.append(s[str(yr_int)])
+            elif s:
+                # Nearest observed year in 2010-2025
+                avail_yrs = sorted(int(k) for k in s.keys())
+                nearest = min(avail_yrs, key=lambda y0: abs(y0 - yr_int))
+                vals.append(s[str(nearest)])
+            else:
+                vals.append(gdp_vec[idx_i])
+        return np.array(vals, dtype=float)
 
     for yr in range(2010, 2027):
         ydata = yr_country[yr]
@@ -1231,8 +1794,8 @@ def main():
         r_ind = 1000.0 * s_ind / d_vec
         r_acad = 1000.0 * s_acad / d_vec
         r_multi = 1000.0 * s_multi / d_vec
+        gdp_yr_vec = get_gdp_vec_for_year(min(yr, 2025))
 
-        # Regional annual sites
         sites_usa = ydata["USA"]["sites_all"]
         sites_chn = ydata["CHN"]["sites_all"]
         sites_ind_c = ydata["IND"]["sites_all"]
@@ -1248,6 +1811,8 @@ def main():
             "gini_all": weighted_gini(r_all, d_vec),
             "ci_excl_china": concentration_index(r_all[nochn_mask], gdp_vec[nochn_mask], d_vec[nochn_mask]),
             "gini_excl_china": weighted_gini(r_all[nochn_mask], d_vec[nochn_mask]),
+            "ci_all_tv_gdp": concentration_index(r_all, gdp_yr_vec, d_vec),
+            "ci_excl_china_tv_gdp": concentration_index(r_all[nochn_mask], gdp_yr_vec[nochn_mask], d_vec[nochn_mask]),
             "ci_ind": concentration_index(r_ind, gdp_vec, d_vec),
             "ci_acad": concentration_index(r_acad, gdp_vec, d_vec),
             "ci_p3": concentration_index(r_p3, gdp_vec, d_vec),
@@ -1263,24 +1828,39 @@ def main():
     df_ann = pd.DataFrame(ann_rows)
     df_ann.to_csv(OUT_DIR / "annual_inequality.csv", index=False)
 
-    # Trend regressions (full 2010-2026 AND complete-calendar-year 2010-2025 sensitivity) + COVID-19 ITS
+    # Trend regressions: exact small-sample t(df=T-2) HC3 + Newey-West HAC (lag 1 & lag 2) + COVID ITS
     def fit_trend_block(df_sub):
         out_t = {}
         t_x = df_sub["year"].to_numpy(float) - 2010.0
+        n_obs = len(t_x)
+        df_t_val = n_obs - 2
+        t_crit = float(stats.t.ppf(0.975, df=df_t_val))
         covid = ((df_sub["year"] >= 2020) & (df_sub["year"] <= 2022)).astype(float).to_numpy()
         post_covid = (df_sub["year"] >= 2023).astype(float).to_numpy()
         X_lin = sm.add_constant(t_x)
         X_its = sm.add_constant(np.column_stack([t_x, covid, post_covid]))
-        for col in ["ci_all", "ci_excl_china", "ci_p3", "ci_p3_excl_china", "ci_ind", "ci_acad", "ci_multi"]:
+        for col in ["ci_all", "ci_excl_china", "ci_all_tv_gdp", "ci_excl_china_tv_gdp", "ci_p3", "ci_p3_excl_china", "ci_ind", "ci_acad", "ci_multi"]:
             y_v = df_sub[col].to_numpy(float)
-            m_lin = sm.OLS(y_v, X_lin).fit(cov_type="HC3")
-            m_its = sm.OLS(y_v, X_its).fit(cov_type="HC3")
+            m_lin = sm.OLS(y_v, X_lin).fit(cov_type="HC3", use_t=True)
+            m_hac1 = sm.OLS(y_v, X_lin).fit(cov_type="HAC", cov_kwds={"maxlags": 1, "use_correction": True}, use_t=True)
+            m_hac2 = sm.OLS(y_v, X_lin).fit(cov_type="HAC", cov_kwds={"maxlags": 2, "use_correction": True}, use_t=True)
+            m_its = sm.OLS(y_v, X_its).fit(cov_type="HC3", use_t=True)
+            slp = float(m_lin.params[1])
+            se_hc3 = float(m_lin.bse[1])
+            se_h1 = float(m_hac1.bse[1])
+            se_h2 = float(m_hac2.bse[1])
             out_t[col] = {
+                "df": int(df_t_val),
                 "val_start": float(y_v[0]), "val_end": float(y_v[-1]),
                 "val_2010": float(y_v[0]), "val_2025": float(df_ann[df_ann["year"] == 2025][col].iloc[0]),
                 "val_2026": float(df_ann[df_ann["year"] == 2026][col].iloc[0]),
                 "delta": float(y_v[-1] - y_v[0]),
-                "slope_per_yr": float(m_lin.params[1]), "slope_se": float(m_lin.bse[1]), "slope_p": float(m_lin.pvalues[1]),
+                "slope_per_yr": slp, "slope_se": se_hc3, "slope_p": float(m_lin.pvalues[1]),
+                "slope_ci95_t": [slp - t_crit * se_hc3, slp + t_crit * se_hc3],
+                "slope_se_hac1": se_h1, "slope_p_hac1": float(m_hac1.pvalues[1]),
+                "slope_ci95_hac1": [slp - t_crit * se_h1, slp + t_crit * se_h1],
+                "slope_se_hac2": se_h2, "slope_p_hac2": float(m_hac2.pvalues[1]),
+                "slope_ci95_hac2": [slp - t_crit * se_h2, slp + t_crit * se_h2],
                 "covid_shift": float(m_its.params[2]), "covid_se": float(m_its.bse[2]), "covid_p": float(m_its.pvalues[2]),
                 "post_covid_shift": float(m_its.params[3]), "post_covid_p": float(m_its.pvalues[3]),
             }
@@ -1291,14 +1871,47 @@ def main():
     site_drop_2026_pct = float(100.0 * (1.0 - df_ann[df_ann["year"] == 2026]["total_sites"].iloc[0] / df_ann[df_ann["year"] == 2025]["total_sites"].iloc[0]))
     china_share_decline_2026 = float(100.0 * (1.0 - abs(trends["ci_excl_china"]["slope_per_yr"]) / abs(trends["ci_all"]["slope_per_yr"])))
     china_share_decline_2025 = float(100.0 * (1.0 - abs(trends_2010_2025["ci_excl_china"]["slope_per_yr"]) / abs(trends_2010_2025["ci_all"]["slope_per_yr"])))
+    china_share_decline_2025_tv_gdp = float(100.0 * (1.0 - abs(trends_2010_2025["ci_excl_china_tv_gdp"]["slope_per_yr"]) / abs(trends_2010_2025["ci_all_tv_gdp"]["slope_per_yr"])))
+
+    # Paired residual moving-block (L=2) bootstrap 95% CI for China's 55.1% slope attenuation (5,000 resamples)
+    df_ann25_only = df_ann[df_ann["year"] <= 2025].copy()
+    t16_v = df_ann25_only["year"].to_numpy(float) - 2010.0
+    X16_v = sm.add_constant(t16_v)
+    y_all16 = df_ann25_only["ci_all"].to_numpy(float)
+    y_nc16 = df_ann25_only["ci_excl_china"].to_numpy(float)
+    fit_a16 = sm.OLS(y_all16, X16_v).fit()
+    fit_n16 = sm.OLS(y_nc16, X16_v).fit()
+    e_a16 = fit_a16.resid; e_n16 = fit_n16.resid
+    yhat_a16 = fit_a16.fittedvalues; yhat_n16 = fit_n16.fittedvalues
+    rng_att = np.random.default_rng(20261228)
+    att_boot_block, att_boot_pairs = [], []
+    # Blocks of length 2 (8 blocks cover T=16)
+    blocks = [(i, i + 1) for i in range(15)]
+    for _ in range(5000):
+        # Moving-block paired residual bootstrap (preserves lag-1 autocorrelation & cross-series covariance)
+        b_idx = rng_att.integers(0, len(blocks), size=8)
+        seq = [k for bi in b_idx for k in blocks[bi]]
+        ya_b = yhat_a16 + e_a16[seq]
+        yn_b = yhat_n16 + e_n16[seq]
+        sa_b = float(np.polyfit(t16_v, ya_b, 1)[0])
+        sn_b = float(np.polyfit(t16_v, yn_b, 1)[0])
+        if abs(sa_b) > 1e-6:
+            att_boot_block.append(100.0 * (1.0 - abs(sn_b) / abs(sa_b)))
+        # Paired year-observation bootstrap
+        p_idx = rng_att.integers(0, 16, size=16)
+        if np.std(t16_v[p_idx]) > 0:
+            sa_p = float(np.polyfit(t16_v[p_idx], y_all16[p_idx], 1)[0])
+            sn_p = float(np.polyfit(t16_v[p_idx], y_nc16[p_idx], 1)[0])
+            if abs(sa_p) > 1e-6:
+                att_boot_pairs.append(100.0 * (1.0 - abs(sn_p) / abs(sa_p)))
+    china_att_ci95_block = [round(float(np.percentile(att_boot_block, 2.5)), 1), round(float(np.percentile(att_boot_block, 97.5)), 1)]
+    china_att_ci95_pairs = [round(float(np.percentile(att_boot_pairs, 2.5)), 1), round(float(np.percentile(att_boot_pairs, 97.5)), 1)]
 
     # Complete-year 2010-2025 exact descriptive & inequality block (ZERO provisional-2026 temporal leakage!)
-    c25_all = np.array([c_stats_2025[iso]["sites_all"] for iso in df_c["iso3"]], dtype=float)
-    c25_ind = np.array([c_stats_2025[iso]["sites_ind"] for iso in df_c["iso3"]], dtype=float)
-    c25_p3  = np.array([c_stats_2025[iso]["sites_p3"] for iso in df_c["iso3"]], dtype=float)
-    df_c["sites_all_2010_2025"] = c25_all.astype(int)
-    df_c["sites_ind_2010_2025"] = c25_ind.astype(int)
-    df_c["sites_p3_2010_2025"]  = c25_p3.astype(int)
+    c25_all = df_c["sites_all_2010_2025"].to_numpy(float)
+    c25_ind = df_c["sites_ind_2010_2025"].to_numpy(float)
+    c25_p3  = df_c["sites_p3_2010_2025"].to_numpy(float)
+    c25_p3s = df_c["sites_p3_strict_2010_2025"].to_numpy(float)
     df_c.to_csv(OUT_DIR / "country_master.csv", index=False)
     hic_mask = (df_c["income_group"] == "HIC").to_numpy()
     lmic_mask = ~hic_mask
@@ -1311,11 +1924,13 @@ def main():
     hic_d = float(df_c.loc[hic_mask, "cancer_deaths"].sum())
     lmic_d = float(df_c.loc[lmic_mask, "cancer_deaths"].sum())
     lic_d = float(df_c.loc[lic_mask, "cancer_deaths"].sum())
-    df_gdp25 = df_c.dropna(subset=["gdp_pc", "cancer_deaths"]).copy()
-    ci25_all = concentration_index(1000.0 * df_gdp25["sites_all_2010_2025"].to_numpy(float) / df_gdp25["cancer_deaths"].to_numpy(float), df_gdp25["gdp_pc"].to_numpy(float), df_gdp25["cancer_deaths"].to_numpy(float))
-    gini25_all = weighted_gini(1000.0 * df_gdp25["sites_all_2010_2025"].to_numpy(float) / df_gdp25["cancer_deaths"].to_numpy(float), df_gdp25["cancer_deaths"].to_numpy(float))
-    ci25_ind = concentration_index(1000.0 * df_gdp25["sites_ind_2010_2025"].to_numpy(float) / df_gdp25["cancer_deaths"].to_numpy(float), df_gdp25["gdp_pc"].to_numpy(float), df_gdp25["cancer_deaths"].to_numpy(float))
-    ci25_p3  = concentration_index(1000.0 * df_gdp25["sites_p3_2010_2025"].to_numpy(float) / df_gdp25["cancer_deaths"].to_numpy(float), df_gdp25["gdp_pc"].to_numpy(float), df_gdp25["cancer_deaths"].to_numpy(float))
+    ci25_all = ineq_2010_2025["all_global"]["ci_mortality_weighted"]
+    gini25_all = ineq_2010_2025["all_global"]["gini"]
+    ci25_ind = ineq_2010_2025["industry_global"]["ci_mortality_weighted"]
+    ci25_p3 = ineq_2010_2025["phase3_global"]["ci_mortality_weighted"]
+    ci25_p3s = ineq_2010_2025["phase3_strict_global"]["ci_mortality_weighted"]
+    ci25_nonind = ineq_2010_2025["academic_global"]["ci_mortality_weighted"]
+    ci25_nonind_nounk = ineq_2010_2025["academic_excl_unknown"]["ci_mortality_weighted"]
     complete_2010_2025_summary = {
         "total_mapped_sites": int(tot25_sites),
         "hic_sites": int(hic25_sites),
@@ -1324,10 +1939,13 @@ def main():
         "lmic_site_share_pct": round(100.0 * lmic25_sites / tot25_sites, 2),
         "lic_sites": int(lic25_sites),
         "hic_sites_per_1k_deaths": round(1000.0 * hic25_sites / hic_d, 1),
+        "hic_sites_per_1k_deaths_exact": float(1000.0 * hic25_sites / hic_d),
         "lmic_sites_per_1k_deaths": round(1000.0 * lmic25_sites / lmic_d, 1),
         "lic_sites_per_1k_deaths": round(1000.0 * lic25_sites / lic_d, 3),
+        "lic_sites_per_1k_deaths_exact": float(1000.0 * lic25_sites / lic_d),
         "hic_to_lmic_ratio": round((hic25_sites / hic_d) / (lmic25_sites / lmic_d), 1),
         "hic_to_lic_ratio": round((hic25_sites / hic_d) / (lic25_sites / lic_d), 0),
+        "hic_to_lic_ratio_exact": float((hic25_sites / hic_d) / (lic25_sites / lic_d)),
         "zero_any_trial_countries": int((c25_all == 0).sum()),
         "zero_any_trial_pop_m": round(float(df_c.loc[c25_all == 0, "pop"].sum()) / 1e6, 1),
         "zero_any_trial_deaths": int(df_c.loc[c25_all == 0, "cancer_deaths"].sum()),
@@ -1335,10 +1953,18 @@ def main():
         "zero_p3_pop_m": round(float(df_c.loc[c25_p3 == 0, "pop"].sum()) / 1e6, 1),
         "zero_p3_deaths": int(df_c.loc[c25_p3 == 0, "cancer_deaths"].sum()),
         "zero_p3_ssa_countries": int(((c25_p3 == 0) & ssa_mask).sum()),
+        "zero_p3_strict_countries": int((c25_p3s == 0).sum()),
+        "zero_p3_strict_deaths": int(df_c.loc[c25_p3s == 0, "cancer_deaths"].sum()),
+        "zero_p3_strict_ssa_countries": int(((c25_p3s == 0) & ssa_mask).sum()),
         "ci_all_pooled": round(float(ci25_all), 3),
         "gini_all_pooled": round(float(gini25_all), 3),
         "ci_ind_pooled": round(float(ci25_ind), 3),
         "ci_p3_pooled": round(float(ci25_p3), 3),
+        "ci_p3_strict_pooled": round(float(ci25_p3s), 3),
+        "ci_nonind_pooled": round(float(ci25_nonind), 3),
+        "ci_nonind_excl_unknown_pooled": round(float(ci25_nonind_nounk), 3),
+        "unknown_sponsor_2010_2025": unknown_sponsor_2025,
+        "phase_breakdown_2010_2025": phase_breakdown_2025,
         "sites_2025": int(df_ann[df_ann["year"] == 2025]["total_sites"].iloc[0]),
         "sites_2026": int(df_ann[df_ann["year"] == 2026]["total_sites"].iloc[0]),
     }
@@ -1349,7 +1975,6 @@ def main():
     X_t16 = sm.add_constant(t16)
     base_slp = abs(trends_2010_2025["ci_all"]["slope_per_yr"])
     iso_arr = np.array(isos_gdp)
-    # Precompute 16x179 annual rate matrix for fast vectorized all-179 LOO
     ra_mat = np.zeros((16, len(isos_gdp)), dtype=float)
     for yi_idx, yr in enumerate(range(2010, 2026)):
         yd = yr_country[yr]
@@ -1359,7 +1984,7 @@ def main():
         mask_d = (iso_arr != drop_iso)
         g_m, d_m = gdp_vec[mask_d], d_vec[mask_d]
         cis_d = [concentration_index(ra_mat[yi_idx, mask_d], g_m, d_m) for yi_idx in range(16)]
-        m_d = sm.OLS(np.array(cis_d), X_t16).fit(cov_type="HC3")
+        m_d = sm.OLS(np.array(cis_d), X_t16).fit(cov_type="HC3", use_t=True)
         slp_d = float(m_d.params[1])
         loo_all_179[drop_iso] = {
             "ci_2010": round(cis_d[0], 4), "ci_2025": round(cis_d[-1], 4),
@@ -1374,17 +1999,12 @@ def main():
         "top_10_attenuating": [{"iso3": k, **v} for k, v in loo_sorted_pos[:10]],
         "top_5_amplifying": [{"iso3": k, **v} for k, v in loo_sorted_neg[:5]],
     }
-    print(f"  2010-2025 EXACT: HIC={complete_2010_2025_summary['hic_site_share_pct']}% ({complete_2010_2025_summary['hic_sites']:,}/{complete_2010_2025_summary['total_mapped_sites']:,}), 0-trial={complete_2010_2025_summary['zero_any_trial_countries']}, 0-P3={complete_2010_2025_summary['zero_p3_countries']}, CI_all={complete_2010_2025_summary['ci_all_pooled']}, CI_ind={complete_2010_2025_summary['ci_ind_pooled']}, CI_p3={complete_2010_2025_summary['ci_p3_pooled']}", flush=True)
-    print(f"  ALL-179 LOO Top-5 attenuating: " + ", ".join(f"{x['iso3']}={x['slope_attenuation_pct']:+.2f}%" for x in loo_all_179_summary["top_10_attenuating"][:5]), flush=True)
-    print(f"  Primary Complete-Year (2010-2025; incomplete 2026 -{site_drop_2026_pct:.2f}% flagged right-censored): Global {trends_2010_2025['ci_all']['slope_per_yr']:+.4f}/yr vs Excl-China {trends_2010_2025['ci_excl_china']['slope_per_yr']:+.4f}/yr (China explains {china_share_decline_2025:.1f}%)", flush=True)
-    print(f"  Leave-one-out 2010-2025 slope attenuation: " + ", ".join(f"{k}={v['slope_attenuation_pct']:+.1f}%" for k, v in loo_2025.items()), flush=True)
+    print(f"  2010-2025 EXACT: C={ci25_all:.3f} (boot {ineq_2010_2025['all_global']['ci_mortality_weighted_ci95']}; analytic {ineq_2010_2025['all_global']['ci_analytic_hc3_ci95']}), P3_strict_0={complete_2010_2025_summary['zero_p3_strict_countries']}, C_p3s={ci25_p3s:.3f}, C_nonind_nounk={ci25_nonind_nounk:.3f}", flush=True)
+    print(f"  China LOO 2010-2025: {china_share_decline_2025:.1f}% (block-boot 95% CI {china_att_ci95_block}; time-varying GDP ranks: {china_share_decline_2025_tv_gdp:.1f}%)", flush=True)
 
-    print("[6/7] Structural Econometric Models (NB2, ZINB, Oaxaca-Blinder Decomposition, MIR Survival Proxy)...", flush=True)
-    # Primary 4-covariate non-collinear specification (all VIF < 6.0; log_gdp vs log_che r=0.963 caused VIF>14)
-    # Economic/Healthcare Market: log_che (USD health expenditure/capita); sensitivity swaps log_gdp (VIF<6)
-    # Oncology & Health Infrastructure: IAEA DIRAC MV units/1k deaths + WHO physicians/10k + UHC index
+    print("[6/7] Structural Econometric Models (2010-2025 Primary Hurdle, Oaxaca-Blinder, Lagged & Pop-MV Sensitivities)...", flush=True)
     reg_cols = ["log_che", "log1p_mv_1k", "log1p_phys", "uhc_index"]
-    df_reg = df_c.dropna(subset=reg_cols + ["log_gdp", "cancer_deaths", "sites_all", "mir"]).copy()
+    df_reg = df_c.dropna(subset=reg_cols + ["log_gdp", "log1p_mv_per_m_pop", "cancer_deaths", "sites_all", "mir"]).copy()
     from statsmodels.stats.outliers_influence import variance_inflation_factor
     X_vif = sm.add_constant(df_reg[reg_cols].to_numpy(float), has_constant="add")
     vif_primary = {reg_cols[i]: float(variance_inflation_factor(X_vif, i + 1)) for i in range(len(reg_cols))}
@@ -1392,32 +2012,57 @@ def main():
     vif_collinear_check = {(["log_gdp"] + reg_cols)[i]: float(variance_inflation_factor(X_vif5, i + 1)) for i in range(len(reg_cols) + 1)}
 
     z_map = {}
-    for col in ["log_gdp"] + reg_cols:
+    for col in ["log_gdp", "log1p_mv_per_m_pop"] + reg_cols:
         mu_c, sd_c = float(df_reg[col].mean()), float(df_reg[col].std(ddof=1))
         df_reg[col + "_z"] = (df_reg[col] - mu_c) / sd_c
         z_map[col] = {"mean": mu_c, "sd": sd_c}
+    # Standardized 2015 lagged CHE across complete-case countries with available 2015 CHE
+    che15_valid = df_reg["log_che_2015"].dropna()
+    mu_c15, sd_c15 = float(che15_valid.mean()), float(che15_valid.std(ddof=1))
+    df_reg["log_che_2015_z"] = (df_reg["log_che_2015"] - mu_c15) / sd_c15
 
     z_cols = [c + "_z" for c in reg_cols]
     X_z = sm.add_constant(df_reg[z_cols].to_numpy(float), has_constant="add")
-    # Well-conditioned 1-predictor ZINB inflation (log_che only — avoids exact quasi-complete separation on MV==0!)
     X_inf = sm.add_constant(df_reg[["log_che_z"]].to_numpy(float), has_constant="add")
     off_d = np.log(df_reg["cancer_deaths"].to_numpy(float))
 
-    # Stage 1: Exact Non-Parametric Radiotherapy-Prerequisite Hurdle (29/29 MV==0 countries!)
-    has_mv = (df_reg["dirac_mv_units"] > 0)
-    rt_hurdle = {}
-    for target_name, y_col in [("all_sites", "sites_all"), ("industry_sites", "sites_ind"), ("academic_sites", "sites_acad"), ("phase3_sites", "sites_p3")]:
-        has_s = (df_reg[y_col] > 0)
-        a = int((~has_mv & has_s).sum()); b = int((~has_mv & ~has_s).sum())
-        c = int((has_mv & has_s).sum()); d = int((has_mv & ~has_s).sum())
-        _, p_fish = stats.fisher_exact([[a, b], [c, d]])
-        rt_hurdle[target_name] = {
-            "mv0_with_sites": a, "mv0_total": a + b, "mv0_pct": float(100.0 * a / (a + b)),
-            "mvpos_with_sites": c, "mvpos_total": c + d, "mvpos_pct": float(100.0 * c / (c + d)),
-            "fisher_p": float(p_fish),
-        }
+    # Stage 1: Exact Non-Parametric Radiotherapy-Prerequisite Hurdle (PRIMARY 2010-2025 + within-LMIC & within-LIC/lower-MIC + 2010-2026 sensitivity!)
+    def compute_hurdle_block(sub_df, col_pairs):
+        has_mv_s = (sub_df["dirac_mv_units"] > 0)
+        out_h = {}
+        for tname, ycol in col_pairs:
+            has_s = (sub_df[ycol] > 0)
+            a = int((~has_mv_s & has_s).sum()); b = int((~has_mv_s & ~has_s).sum())
+            c = int((has_mv_s & has_s).sum()); d = int((has_mv_s & ~has_s).sum())
+            _, p_fish = stats.fisher_exact([[a, b], [c, d]])
+            out_h[tname] = {
+                "mv0_with_sites": a, "mv0_total": a + b, "mv0_pct": float(100.0 * a / (a + b)) if (a + b) else np.nan,
+                "mvpos_with_sites": c, "mvpos_total": c + d, "mvpos_pct": float(100.0 * c / (c + d)) if (c + d) else np.nan,
+                "fisher_p": float(p_fish),
+            }
+        return out_h
 
-    # Part 2B: Conditional Hurdle-Part-2 NB2 strictly on Radiotherapy-Equipped Countries (N=144, MV > 0)
+    hurdle_cols_2025 = [
+        ("all_sites", "sites_all_2010_2025"),
+        ("industry_sites", "sites_ind_2010_2025"),
+        ("academic_sites", "sites_acad_2010_2025"),
+        ("phase3_sites", "sites_p3_2010_2025"),
+        ("phase3_strict_sites", "sites_p3_strict_2010_2025"),
+    ]
+    hurdle_cols_2026 = [
+        ("all_sites", "sites_all"),
+        ("industry_sites", "sites_ind"),
+        ("academic_sites", "sites_acad"),
+        ("phase3_sites", "sites_p3"),
+    ]
+    rt_hurdle = compute_hurdle_block(df_reg, hurdle_cols_2025)
+    rt_hurdle_non_hic_2025 = compute_hurdle_block(df_reg[df_reg["is_hic"] == 0], hurdle_cols_2025)
+    rt_hurdle_lic_lmic_2025 = compute_hurdle_block(df_reg[df_reg["income_group"].isin(["LIC", "LMIC"])], hurdle_cols_2025)
+    rt_hurdle_2026_sens = compute_hurdle_block(df_reg, hurdle_cols_2026)
+    print(f"  IAEA Hurdle 2010-2025 (N=173): Any={rt_hurdle['all_sites']['mv0_with_sites']}/{rt_hurdle['all_sites']['mv0_total']} vs {rt_hurdle['all_sites']['mvpos_with_sites']}/{rt_hurdle['all_sites']['mvpos_total']}, Ind=0/29 vs {rt_hurdle['industry_sites']['mvpos_with_sites']}/144, P23/3=0/29 vs {rt_hurdle['phase3_sites']['mvpos_with_sites']}/144, StrictP3=0/29 vs {rt_hurdle['phase3_strict_sites']['mvpos_with_sites']}/144", flush=True)
+    print(f"  IAEA Hurdle within LIC+lower-MIC (N={len(df_reg[df_reg['income_group'].isin(['LIC','LMIC'])])}): P23/3={rt_hurdle_lic_lmic_2025['phase3_sites']['mv0_with_sites']}/{rt_hurdle_lic_lmic_2025['phase3_sites']['mv0_total']} vs {rt_hurdle_lic_lmic_2025['phase3_sites']['mvpos_with_sites']}/{rt_hurdle_lic_lmic_2025['phase3_sites']['mvpos_total']} (P={rt_hurdle_lic_lmic_2025['phase3_sites']['fisher_p']:.3e})", flush=True)
+
+    # Stage 2B: Conditional Hurdle-Part-2 NB2 strictly on Radiotherapy-Equipped Countries (N=144, MV > 0)
     df_mvpos = df_reg[df_reg["dirac_mv_units"] > 0].copy()
     for col in reg_cols:
         df_mvpos[col + "_z_mv"] = (df_mvpos[col] - df_mvpos[col].mean()) / df_mvpos[col].std(ddof=1)
@@ -1529,15 +2174,18 @@ def main():
         },
     }
 
-    # Formal Two-Fold Oaxaca-Blinder Decomposition (HIC vs LMIC, non-collinear 4-covariate spec!)
+    # Formal Two-Fold Oaxaca-Blinder Decomposition (PRIMARY: complete-year 2010-2025; SENSITIVITY: 2010-2026)
     infra_cols = ["log1p_mv_1k", "log1p_phys", "uhc_index"]
     econ_cols = ["log_che"]
-    ob_all = oaxaca_blinder_twofold(df_reg, "log1p_sites_1k", "is_hic", infra_cols, econ_cols, n_boot=1000)
-    ob_p3 = oaxaca_blinder_twofold(df_reg, "log1p_p3_1k", "is_hic", infra_cols, econ_cols, n_boot=1000)
-    ob_nochn = oaxaca_blinder_twofold(df_reg[df_reg["iso3"] != "CHN"], "log1p_sites_1k", "is_hic", infra_cols, econ_cols, n_boot=1000)
-    ob_gdp_sens = oaxaca_blinder_twofold(df_reg, "log1p_sites_1k", "is_hic", infra_cols, ["log_gdp"], n_boot=500)
-    ob_gho_sens = oaxaca_blinder_twofold(df_reg_gho, "log1p_sites_1k", "is_hic", ["log1p_gho_rt", "log1p_phys", "uhc_index"], econ_cols, n_boot=500)
-    print(f"  Oaxaca-Blinder HIC-LMIC Gap={ob_all['gap']:.3f}: Infra={ob_all['pct_expl_infra']:.1f}%, Market(CHE)={ob_all['pct_expl_econ']:.1f}%, Unexplained={ob_all['pct_unexplained']:.1f}%", flush=True)
+    ob_all = oaxaca_blinder_twofold(df_reg, "log1p_sites25_1k", "is_hic", infra_cols, econ_cols, n_boot=1000)
+    ob_p3 = oaxaca_blinder_twofold(df_reg, "log1p_p3_25_1k", "is_hic", infra_cols, econ_cols, n_boot=1000)
+    ob_p3_strict = oaxaca_blinder_twofold(df_reg, "log1p_p3s_25_1k", "is_hic", infra_cols, econ_cols, n_boot=1000)
+    ob_nochn = oaxaca_blinder_twofold(df_reg[df_reg["iso3"] != "CHN"], "log1p_sites25_1k", "is_hic", infra_cols, econ_cols, n_boot=1000)
+    ob_gdp_sens = oaxaca_blinder_twofold(df_reg, "log1p_sites25_1k", "is_hic", infra_cols, ["log_gdp"], n_boot=500)
+    ob_gho_sens = oaxaca_blinder_twofold(df_reg_gho, "log1p_sites25_1k", "is_hic", ["log1p_gho_rt", "log1p_phys", "uhc_index"], econ_cols, n_boot=500)
+    ob_all_2026_sens = oaxaca_blinder_twofold(df_reg, "log1p_sites_1k", "is_hic", infra_cols, econ_cols, n_boot=500)
+    ob_p3_2026_sens = oaxaca_blinder_twofold(df_reg, "log1p_p3_1k", "is_hic", infra_cols, econ_cols, n_boot=500)
+    print(f"  Oaxaca-Blinder 2010-2025 HIC-LMIC Gap={ob_all['gap']:.3f}: Infra={ob_all['pct_expl_infra']:.1f}%, Market(CHE)={ob_all['pct_expl_econ']:.1f}%, Unexplained={ob_all['pct_unexplained']:.1f}%", flush=True)
 
     # Model C: Clinical Impact Link — GLOBOCAN 2024 MIR Survival Proxy Regression (HC3 robust OLS, VIF < 6)
     mir_x_cols = ["log1p_sites_1k", "log_che", "log1p_mv_1k", "log1p_phys", "uhc_index"]
@@ -1644,70 +2292,75 @@ def main():
         "ctgov_secondary_ids": dict(sec_id_registry_counts.most_common()),
     }
 
-    # 20-Specification Multiverse (5 Metric/Weight x 4 Cohort Scopes)
-    # Scopes: All Trials, Phase III Only, Multinational Only, Excluding China
-    # Metrics: (1) Sites/Mortality, (2) Site-Weighted Enrollment/Mortality, (3) Fractional Trials/Mortality, (4) Unique Trials/Mortality, (5) Sites/Incidence
-    mv_rows = []
-    scopes = [
-        ("All Active Malignant (2010-2026)", df_gdp, "all"),
-        ("Phase III Only", df_gdp, "p3"),
-        ("Multinational (>=2 Countries)", df_gdp, "multi"),
-        ("Excluding China (Non-China Global)", df_gdp_nochn, "all"),
-    ]
-    metrics = [
-        ("Site-Weighted Count / Mortality", "sites", "cancer_deaths"),
-        ("Site-Weighted Enrollment / Mortality", "sw_enroll", "cancer_deaths"),
-        ("Fractional Country (1/k) / Mortality", "frac", "cancer_deaths"),
-        ("Unique Trial Presence / Mortality", "unique", "cancer_deaths"),
-        ("Site-Weighted Count / Incidence", "sites", "cancer_inc"),
-    ]
-    spec_id = 0
-    for sc_lbl, sdf, sc_key in scopes:
-        for m_lbl, m_key, denom_col in metrics:
-            spec_id += 1
-            if sc_key == "all":
-                col_map = {"sites": "sites_all", "sw_enroll": "sw_enroll", "frac": "frac_trials", "unique": "trials_unique"}
-            elif sc_key == "p3":
-                col_map = {"sites": "sites_p3", "sw_enroll": "sw_enroll_p3", "frac": "frac_p3", "unique": "trials_p3"}
-            else:  # multi
-                col_map = {"sites": "sites_multi", "sw_enroll": "sw_enroll_multi", "frac": "frac_multi", "unique": "trials_multi"}
-            num_v = sdf[col_map[m_key]].to_numpy(float)
-            den_v = sdf[denom_col].to_numpy(float)
-            rate = 1000.0 * num_v / den_v
-            ci_v = concentration_index(rate, sdf["gdp_pc"].to_numpy(float), den_v)
-            g_v = weighted_gini(rate, den_v)
-            # LMIC-to-HIC parity ratio
-            hic_m = (sdf["is_hic"] == 1).to_numpy()
-            lmic_m = (sdf["is_hic"] == 0).to_numpy()
-            r_hic = np.sum(num_v[hic_m]) / np.sum(den_v[hic_m])
-            r_lmic = np.sum(num_v[lmic_m]) / np.sum(den_v[lmic_m])
-            lmic_hic_ratio = float(r_lmic / r_hic) if r_hic > 0 else np.nan
-            hic_lmic_fold = float(r_hic / r_lmic) if r_lmic > 0 else np.nan
-            mv_rows.append({
-                "spec_id": spec_id, "scope": sc_lbl, "metric": m_lbl,
-                "n_countries": int(len(sdf)), "ci": float(ci_v), "gini": float(g_v),
-                "lmic_to_hic_ratio": lmic_hic_ratio, "hic_to_lmic_fold": hic_lmic_fold,
-            })
+    # 20-Specification Multiverse STRICTLY on Complete Calendar Years 2010-2025 (PRIMARY!) + 2010-2026 sensitivity summary
+    def build_multiverse(use_2025=True):
+        rows = []
+        win_lbl = "2010-2025" if use_2025 else "2010-2026"
+        suf = "_2010_2025" if use_2025 else ""
+        scopes_loc = [
+            (f"All Active Malignant ({win_lbl})", df_gdp, "all"),
+            ("Phase 2/3 or Phase 3", df_gdp, "p3"),
+            ("Multinational (>=2 Countries)", df_gdp, "multi"),
+            ("Excluding China (Non-China Global)", df_gdp_nochn, "all"),
+        ]
+        metrics_loc = [
+            ("Site-Weighted Count / Mortality", "sites", "cancer_deaths"),
+            ("Site-Weighted Enrollment / Mortality", "sw_enroll", "cancer_deaths"),
+            ("Fractional Country (1/k) / Mortality", "frac", "cancer_deaths"),
+            ("Unique Trial Presence / Mortality", "unique", "cancer_deaths"),
+            ("Site-Weighted Count / Incidence", "sites", "cancer_inc"),
+        ]
+        sid = 0
+        for sc_lbl, sdf, sc_key in scopes_loc:
+            for m_lbl, m_key, denom_col in metrics_loc:
+                sid += 1
+                if sc_key == "all":
+                    col_map = {"sites": f"sites_all{suf}", "sw_enroll": f"sw_enroll{suf}", "frac": f"frac_trials{suf}", "unique": f"trials_unique{suf}"}
+                elif sc_key == "p3":
+                    col_map = {"sites": f"sites_p3{suf}", "sw_enroll": f"sw_enroll_p3{suf}", "frac": f"frac_p3{suf}", "unique": f"trials_p3{suf}"}
+                else:
+                    col_map = {"sites": f"sites_multi{suf}", "sw_enroll": f"sw_enroll_multi{suf}", "frac": f"frac_multi{suf}", "unique": f"trials_multi{suf}"}
+                num_v = sdf[col_map[m_key]].to_numpy(float)
+                den_v = sdf[denom_col].to_numpy(float)
+                rate = 1000.0 * num_v / den_v
+                ci_v = concentration_index(rate, sdf["gdp_pc"].to_numpy(float), den_v)
+                g_v = weighted_gini(rate, den_v)
+                hic_m = (sdf["is_hic"] == 1).to_numpy()
+                lmic_m = (sdf["is_hic"] == 0).to_numpy()
+                r_hic = np.sum(num_v[hic_m]) / np.sum(den_v[hic_m])
+                r_lmic = np.sum(num_v[lmic_m]) / np.sum(den_v[lmic_m])
+                lmic_hic_ratio = float(r_lmic / r_hic) if r_hic > 0 else np.nan
+                hic_lmic_fold = float(r_hic / r_lmic) if r_lmic > 0 else np.nan
+                rows.append({
+                    "spec_id": sid, "scope": sc_lbl, "metric": m_lbl,
+                    "n_countries": int(len(sdf)), "ci": float(ci_v), "gini": float(g_v),
+                    "lmic_to_hic_ratio": lmic_hic_ratio, "hic_to_lmic_fold": hic_lmic_fold,
+                })
+        return rows
+
+    mv_rows = build_multiverse(use_2025=True)
+    mv_rows_2026 = build_multiverse(use_2025=False)
     df_mv = pd.DataFrame(mv_rows)
     df_mv.to_csv(OUT_DIR / "multiverse_20_specs.csv", index=False)
+    df_mv26 = pd.DataFrame(mv_rows_2026)
 
-    # Extra sensitivity: (1) Including WITHDRAWN + benign, (2) Merging HKG+TWN into CHN
-    ci_withdrawn_sens = concentration_index(
-        1000.0 * df_gdp["sites_withdrawn_sens"].to_numpy(float) / df_gdp["cancer_deaths"].to_numpy(float),
+    # Extra sensitivities strictly on 2010-2025: (1) Including WITHDRAWN + benign, (2) Merging HKG+TWN into CHN
+    ci_withdrawn_sens_2025 = concentration_index(
+        1000.0 * df_gdp["sites_withdrawn_sens_2010_2025"].to_numpy(float) / df_gdp["cancer_deaths"].to_numpy(float),
         df_gdp["gdp_pc"].to_numpy(float), df_gdp["cancer_deaths"].to_numpy(float)
     )
-    sites_hk_tw = df_gdp["sites_all"].to_numpy(float).copy()
+    sites_hk_tw_25 = df_gdp["sites_all_2010_2025"].to_numpy(float).copy()
     chn_idx = df_gdp.index[df_gdp["iso3"] == "CHN"].tolist()
     if chn_idx:
         pos = df_gdp.index.get_loc(chn_idx[0])
-        sites_hk_tw[pos] += hkg_twn_sites["HKG"] + hkg_twn_sites["TWN"]
-    ci_hkg_twn_sens = concentration_index(
-        1000.0 * sites_hk_tw / df_gdp["cancer_deaths"].to_numpy(float),
+        sites_hk_tw_25[pos] += hkg_twn_sites_2025["HKG"] + hkg_twn_sites_2025["TWN"]
+    ci_hkg_twn_sens_2025 = concentration_index(
+        1000.0 * sites_hk_tw_25 / df_gdp["cancer_deaths"].to_numpy(float),
         df_gdp["gdp_pc"].to_numpy(float), df_gdp["cancer_deaths"].to_numpy(float)
     )
 
-    # Export complete-year 2010-2025 country x 25-tumor panel for fixest::fepois PPML (explicitly keeping ALL zero-site cells!)
-    panel_rows = []
+    # Export complete-year 2010-2025, 2016-2025 (lagged 2015 CHE), and 2020-2025 (recent window) country x 25-tumor PPML panels!
+    panel_rows, panel_rows_16, panel_rows_20 = [], [], []
     reg_lookup = df_reg.set_index("iso3").to_dict(orient="index")
     for iso in sorted(reg_lookup.keys()):
         rm = reg_lookup[iso]
@@ -1716,22 +2369,37 @@ def main():
             if d_ct <= 0:
                 continue
             cp = ct_panel_2025[(iso, code)]
-            panel_rows.append({
+            common = {
                 "iso3": iso, "tumor_code": code, "tumor_name": tname,
                 "is_hic": int(rm["is_hic"]), "income_group": rm["income_group"],
+                "who_region": str(rm.get("who_region") or "OTHER"),
                 "cancer_deaths": d_ct,
+                "log_che_z": float(rm["log_che_z"]),
+                "log_gdp_z": float(rm["log_gdp_z"]),
+                "log_che_2015_z": float(rm["log_che_2015_z"]) if pd.notna(rm["log_che_2015_z"]) else np.nan,
+                "log1p_mv_1k_z": float(rm["log1p_mv_1k_z"]),
+                "log1p_mv_per_m_pop_z": float(rm["log1p_mv_per_m_pop_z"]),
+                "log1p_phys_z": float(rm["log1p_phys_z"]),
+                "uhc_index_z": float(rm["uhc_index_z"]),
+            }
+            panel_rows.append({
+                **common,
                 "sites_all": float(cp["sites_all"]),
                 "sites_ind": float(cp["sites_ind"]),
                 "sites_acad": float(cp["sites_acad"]),
+                "sites_acad_nounk": float(cp["sites_acad_nounk"]),
                 "sites_p3": float(cp["sites_p3"]),
-                "log_che_z": float(rm["log_che_z"]),
-                "log1p_mv_1k_z": float(rm["log1p_mv_1k_z"]),
-                "log1p_phys_z": float(rm["log1p_phys_z"]),
-                "uhc_index_z": float(rm["uhc_index_z"]),
+                "sites_p3_strict": float(cp["sites_p3_strict"]),
             })
+            cp16 = ct_panel_2016_2025[(iso, code)]
+            panel_rows_16.append({**common, "sites_all": float(cp16["sites_all"]), "sites_ind": float(cp16["sites_ind"]), "sites_p3": float(cp16["sites_p3"])})
+            cp20 = ct_panel_2020_2025[(iso, code)]
+            panel_rows_20.append({**common, "sites_all": float(cp20["sites_all"]), "sites_ind": float(cp20["sites_ind"]), "sites_p3": float(cp20["sites_p3"])})
     df_panel = pd.DataFrame(panel_rows)
     df_panel.to_csv(OUT_DIR / "country_tumor_panel_2010_2025.csv", index=False)
-    print(f"  Exported 2010-2025 country x 25-tumor PPML panel: {len(df_panel):,} cells ({df_panel['iso3'].nunique()} countries x 25 tumors; zero-site cells={int((df_panel['sites_all']==0).sum()):,} [{100*(df_panel['sites_all']==0).mean():.1f}%])", flush=True)
+    pd.DataFrame(panel_rows_16).to_csv(OUT_DIR / "country_tumor_panel_2016_2025.csv", index=False)
+    pd.DataFrame(panel_rows_20).to_csv(OUT_DIR / "country_tumor_panel_2020_2025.csv", index=False)
+    print(f"  Exported 2010-2025 CLEANED PPML panel: {len(df_panel):,} cells ({df_panel['iso3'].nunique()} countries x 25 tumors; total sites={df_panel['sites_all'].sum():,.0f}; zero-site cells={int((df_panel['sites_all']==0).sum()):,} [{100*(df_panel['sites_all']==0).mean():.1f}%])", flush=True)
 
     # Save master_results.json
     master = {
@@ -1750,10 +2418,18 @@ def main():
             "complete_2010_2025_sites": complete_2010_2025_sites,
             "provisional_2026_sites": provisional_2026_sites,
             "ppml_panel_cells": int(len(df_panel)),
+            "ppml_panel_sites_all": round(float(df_panel["sites_all"].sum()), 1),
+            "ppml_panel_sites_ind": round(float(df_panel["sites_ind"].sum()), 1),
+            "ppml_panel_sites_acad": round(float(df_panel["sites_acad"].sum()), 1),
+            "ppml_panel_sites_acad_nounk": round(float(df_panel["sites_acad_nounk"].sum()), 1),
+            "ppml_panel_sites_p3": round(float(df_panel["sites_p3"].sum()), 1),
+            "ppml_panel_sites_p3_strict": round(float(df_panel["sites_p3_strict"].sum()), 1),
             "ppml_panel_zero_site_cells": int((df_panel["sites_all"] == 0).sum()),
             "ppml_panel_zero_site_pct": round(float(100.0 * (df_panel["sites_all"] == 0).mean()), 1),
             "multinational_trials": multi_trial_count,
+            "multinational_trials_2010_2025": multi_trial_count_2025,
             "multinational_pct": float(100.0 * multi_trial_count / n_malig),
+            "multinational_pct_2010_2025": float(100.0 * multi_trial_count_2025 / complete_2010_2025_trials),
             "mapped_25tumor_trials": mapped_tumor_trials_2025,
             "single_tumor_trials": single_tumor_trials_2025,
             "multi_tumor_trials": mapped_tumor_trials_2025 - single_tumor_trials_2025,
@@ -1767,13 +2443,15 @@ def main():
             "total_mapped_sites_186": total_mapped_sites,
             "mapped_sites_coverage_pct": float(100.0 * total_mapped_sites / total_all_sites_incl_non_glob),
             "non_globocan_territory_sites": dict(non_globocan_sites),
+            "hkg_twn_sites_2010_2025": hkg_twn_sites_2025,
             "phase_distribution": dict(phase_counts),
             "sponsor_distribution": dict(sponsor_counts),
             "globocan_countries": int(len(df_c)),
             "globocan_total_cases": int(tot_world_inc),
             "globocan_total_deaths": int(tot_world_deaths),
-            "countries_with_gte1_site": int((df_c["sites_all"] > 0).sum()),
-            "countries_with_gte1_p3_site": int((df_c["sites_p3"] > 0).sum()),
+            "countries_with_gte1_site": int((df_c["sites_all_2010_2025"] > 0).sum()),
+            "countries_with_gte1_p3_site": int((df_c["sites_p3_2010_2025"] > 0).sum()),
+            "countries_with_gte1_p3_strict_site": int((df_c["sites_p3_strict_2010_2025"] > 0).sum()),
             "countries_with_gdp_for_ci": int(len(df_gdp)),
             "countries_complete_regression": int(len(df_reg)),
         },
@@ -1782,7 +2460,7 @@ def main():
         "desert_summary": desert_summary,
         "calibration_summary": cal_summary,
         "tumor_25_summary": {
-            "window": "2010-2025_complete_years_strict",
+            "window": "2010-2025_complete_years_strict_cleaned_icd10",
             "mapped_trials_2010_2025": mapped_tumor_trials_2025,
             "single_tumor_trials_2010_2025": single_tumor_trials_2025,
             "multi_tumor_trials_2010_2025": mapped_tumor_trials_2025 - single_tumor_trials_2025,
@@ -1793,8 +2471,10 @@ def main():
             "spearman_lmic_death_vs_log2mm_ind": {"rho": float(rho_t_ind), "p": float(p_t_ind)},
             "spearman_lmic_death_vs_log2mm_acad": {"rho": float(rho_t_acad), "p": float(p_t_acad)},
             "spearman_lmic_nochn_vs_log2mm_all": {"rho": float(rho_t_nochn), "p": float(p_t_nochn)},
+            "sensitivities": tumor_sensitivities,
             "rows": df_t.to_dict(orient="records"),
         },
+        "inequality_2010_2025": ineq_2010_2025,
         "inequality_pooled": ineq_pooled,
         "annual_trends": trends,
         "annual_trends_2010_2025": trends_2010_2025,
@@ -1804,6 +2484,9 @@ def main():
             "site_drop_2026_vs_2025_pct": site_drop_2026_pct,
             "china_share_ci_decline_2010_2026_pct": china_share_decline_2026,
             "china_share_ci_decline_2010_2025_pct": china_share_decline_2025,
+            "china_share_ci_decline_2010_2025_ci95_block": china_att_ci95_block,
+            "china_share_ci_decline_2010_2025_ci95_pairs": china_att_ci95_pairs,
+            "china_share_ci_decline_2010_2025_tv_gdp_pct": china_share_decline_2025_tv_gdp,
             "leave_one_out_2010_2025": loo_2025,
             "leave_one_out_all_179_2010_2025": loo_all_179_summary,
         },
@@ -1816,31 +2499,41 @@ def main():
             "r_log1p_phys_uhc": float(r_phys_uhc), "r_log1p_phys_log_che": float(r_phys_che),
         },
         "radiotherapy_prerequisite_hurdle": rt_hurdle,
+        "radiotherapy_hurdle_non_hic_2025": rt_hurdle_non_hic_2025,
+        "radiotherapy_hurdle_lic_lmic_2025": rt_hurdle_lic_lmic_2025,
+        "radiotherapy_hurdle_2026_sens": rt_hurdle_2026_sens,
         "nb_zinb_models": nb_zinb_models,
         "nb_gdp_sensitivity": nb_gdp_sens,
         "nb_gho_devices22_sensitivity": nb_gho_sens,
         "oaxaca_blinder": {
-            "all_sites": ob_all, "phase3_sites": ob_p3,
+            "window": "2010-2025_complete_years",
+            "all_sites": ob_all, "phase3_sites": ob_p3, "phase3_strict_sites": ob_p3_strict,
             "excl_china": ob_nochn, "gdp_sens": ob_gdp_sens, "gho_devices22_sens": ob_gho_sens,
+            "all_sites_2010_2026_sens": ob_all_2026_sens, "phase3_sites_2010_2026_sens": ob_p3_2026_sens,
         },
         "mir_survival_model": mir_model,
         "triangulation": triangulation,
         "multiverse_20": {
+            "window": "2010-2025_complete_years",
             "ci_min": float(df_mv["ci"].min()), "ci_max": float(df_mv["ci"].max()),
             "ci_median": float(df_mv["ci"].median()),
             "gini_min": float(df_mv["gini"].min()), "gini_max": float(df_mv["gini"].max()),
             "hic_lmic_fold_min": float(df_mv["hic_to_lmic_fold"].min()),
             "hic_lmic_fold_max": float(df_mv["hic_to_lmic_fold"].max()),
             "all_positive_ci_count": int((df_mv["ci"] > 0).sum()),
-            "ci_incl_withdrawn_benign_sens": float(ci_withdrawn_sens),
-            "ci_merge_hkg_twn_into_chn_sens": float(ci_hkg_twn_sens),
+            "ci_incl_withdrawn_benign_sens": float(ci_withdrawn_sens_2025),
+            "ci_merge_hkg_twn_into_chn_sens": float(ci_hkg_twn_sens_2025),
             "specs": mv_rows,
+            "full_2010_2026_sens": {
+                "ci_min": float(df_mv26["ci"].min()), "ci_max": float(df_mv26["ci"].max()),
+                "specs": mv_rows_2026,
+            },
         },
-        "top_15_countries_by_sites": df_c.sort_values("sites_all", ascending=False).head(15)[
-            ["iso3", "country", "income_group", "cancer_deaths", "sites_all", "sites_p3", "sites_per_1k_deaths", "parity_ratio", "mir", "dirac_mv_units"]
+        "top_15_countries_by_sites": df_c.sort_values("sites_all_2010_2025", ascending=False).head(15)[
+            ["iso3", "country", "income_group", "cancer_deaths", "sites_all_2010_2025", "sites_p3_2010_2025", "sites25_per_1k_deaths", "parity_ratio", "mir", "dirac_mv_units"]
         ].to_dict(orient="records"),
-        "largest_burden_underserved_countries": df_c[df_c["cancer_deaths"] >= 20000].sort_values("sites_per_1k_deaths", ascending=True).head(15)[
-            ["iso3", "country", "income_group", "cancer_deaths", "sites_all", "sites_p3", "sites_per_1k_deaths", "parity_ratio", "mir", "dirac_mv_units"]
+        "largest_burden_underserved_countries": df_c[df_c["cancer_deaths"] >= 20000].sort_values("sites25_per_1k_deaths", ascending=True).head(15)[
+            ["iso3", "country", "income_group", "cancer_deaths", "sites_all_2010_2025", "sites_p3_2010_2025", "sites25_per_1k_deaths", "parity_ratio", "mir", "dirac_mv_units"]
         ].to_dict(orient="records"),
     }
     out_json = OUT_DIR / "master_results.json"

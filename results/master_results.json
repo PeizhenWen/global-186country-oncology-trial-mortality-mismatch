@@ -14,19 +14,27 @@
     "complete_2010_2025_sites": 788685,
     "provisional_2026_sites": 33087,
     "ppml_panel_cells": 4192,
-    "ppml_panel_zero_site_cells": 2638,
-    "ppml_panel_zero_site_pct": 62.9,
+    "ppml_panel_sites_all": 602681.0,
+    "ppml_panel_sites_ind": 307692.0,
+    "ppml_panel_sites_acad": 294989.0,
+    "ppml_panel_sites_acad_nounk": 294969.0,
+    "ppml_panel_sites_p3": 323695.0,
+    "ppml_panel_sites_p3_strict": 296398.0,
+    "ppml_panel_zero_site_cells": 2669,
+    "ppml_panel_zero_site_pct": 63.7,
     "multinational_trials": 8714,
+    "multinational_trials_2010_2025": 8271,
     "multinational_pct": 12.637227177144515,
-    "mapped_25tumor_trials": 42165,
-    "single_tumor_trials": 38137,
-    "multi_tumor_trials": 4028,
-    "mapped_25tumor_sites_2010_2025": 607848.0,
-    "mapped_25tumor_trials_full_2010_2026_provisional": 45766,
-    "single_tumor_trials_full_2010_2026_provisional": 41403,
-    "mapped_25tumor_sites_full_2010_2026_provisional": 633915.0,
-    "provisional_2026_tumor_trials_isolated": 3601,
-    "provisional_2026_tumor_sites_isolated": 26067.0,
+    "multinational_pct_2010_2025": 13.237624237768282,
+    "mapped_25tumor_trials": 41658,
+    "single_tumor_trials": 37759,
+    "multi_tumor_trials": 3899,
+    "mapped_25tumor_sites_2010_2025": 603561.0,
+    "mapped_25tumor_trials_full_2010_2026_provisional": 45213,
+    "single_tumor_trials_full_2010_2026_provisional": 40986,
+    "mapped_25tumor_sites_full_2010_2026_provisional": 629373.0,
+    "provisional_2026_tumor_trials_isolated": 3555,
+    "provisional_2026_tumor_sites_isolated": 25812.0,
     "total_sites_incl_non_globocan": 831890,
     "total_mapped_sites_186": 821772,
     "mapped_sites_coverage_pct": 98.78373342629435,
@@ -39,22 +47,28 @@
       "Greenland (GRL)": 1,
       "Andorra (AND)": 1
     },
+    "hkg_twn_sites_2010_2025": {
+      "HKG": 1363,
+      "TWN": 8238
+    },
     "phase_distribution": {
       "Not Applicable (Device/Surg/Rad/Behav)": 21962,
-      "Phase III (incl. II/III)": 6841,
-      "Phase II (incl. I/II)": 25155,
-      "Phase I / Early I": 13272,
-      "Phase IV": 1725
+      "Phase 2/3 or Phase 3": 6841,
+      "Phase 2 (incl. 1/2)": 25155,
+      "Phase 1 / Early 1": 13272,
+      "Phase 4": 1725
     },
     "sponsor_distribution": {
-      "Academic/Non-Industry": 51495,
-      "Industry": 17460
+      "Nonindustry (Known)": 51471,
+      "Industry": 17460,
+      "Unknown": 24
     },
     "globocan_countries": 186,
     "globocan_total_cases": 20623564,
     "globocan_total_deaths": 9756557,
-    "countries_with_gte1_site": 142,
+    "countries_with_gte1_site": 140,
     "countries_with_gte1_p3_site": 117,
+    "countries_with_gte1_p3_strict_site": 117,
     "countries_with_gdp_for_ci": 179,
     "countries_complete_regression": 173
   },
@@ -520,35 +534,43 @@
   "calibration_summary": {
     "n_trials": 29,
     "n_country_trial_pairs": 493,
+    "n_zero_coded_pairs": 47,
+    "n_accrual_only_pairs_excluded_primary": 4,
     "unclustered_pearson_p_removed": true,
     "inference_method": "NCT_cluster_bootstrap_5000_per_trial",
     "per_trial_share_mae_sw_pp": 3.667,
+    "per_trial_share_mae_sw_pp_exact": 3.6670781402895334,
     "per_trial_share_mae_sw_ci95": [
       2.888,
       4.552
     ],
     "per_trial_share_mae_eq_pp": 6.733,
+    "per_trial_share_mae_eq_pp_exact": 6.732906200035891,
     "per_trial_share_mae_eq_ci95": [
       5.187,
       8.504
     ],
     "per_trial_share_mae_reduction_pct": 45.53,
+    "per_trial_share_mae_reduction_pct_exact": 45.53498843827669,
     "per_trial_share_mae_reduction_ci95": [
       34.86,
       55.17
     ],
     "per_trial_share_wilcoxon_p": 8.009374141693115e-08,
     "per_trial_patient_mae_sw": 19.61,
+    "per_trial_patient_mae_sw_exact": 19.60801460816972,
     "per_trial_patient_mae_sw_ci95": [
       14.79,
       25.78
     ],
     "per_trial_patient_mae_eq": 38.03,
+    "per_trial_patient_mae_eq_exact": 38.03365228207698,
     "per_trial_patient_mae_eq_ci95": [
       26.36,
       54.86
     ],
     "per_trial_patient_mae_reduction_pct": 48.45,
+    "per_trial_patient_mae_reduction_pct_exact": 48.44561741600129,
     "per_trial_patient_mae_reduction_ci95": [
       35.53,
       57.7
@@ -556,6 +578,7 @@
     "per_trial_patient_wilcoxon_p": 6.146728992462158e-08,
     "n_trials_sw_beats_eq": 26,
     "median_within_trial_r": 0.79,
+    "median_within_trial_r_exact": 0.7902139176945635,
     "iqr_within_trial_r": [
       0.638,
       0.943
@@ -564,6 +587,105 @@
       0.695,
       0.922
     ],
+    "median_within_trial_spearman_rho": 0.798,
+    "median_within_trial_spearman_rho_exact": 0.7977325807563002,
+    "iqr_within_trial_spearman_rho": [
+      0.7,
+      0.869
+    ],
+    "median_within_trial_spearman_rho_ci95": [
+      0.748,
+      0.845
+    ],
+    "signed_bias_hic": {
+      "n_pairs": 397,
+      "mean_share_err_pp": -0.041,
+      "ci95_share_err_pp": [
+        -0.293,
+        0.16
+      ],
+      "mean_pt_err": 0.94,
+      "ci95_pt_err": [
+        -0.31,
+        2.8
+      ]
+    },
+    "signed_bias_lmic": {
+      "n_pairs": 78,
+      "mean_share_err_pp": 0.52,
+      "ci95_share_err_pp": [
+        -0.436,
+        1.496
+      ],
+      "mean_pt_err": -2.07,
+      "ci95_pt_err": [
+        -9.68,
+        3.19
+      ]
+    },
+    "sensitivity_union_497_pairs": {
+      "n_trials": 29,
+      "n_pairs": 497,
+      "share_mae_sw_pp": 3.655,
+      "share_mae_eq_pp": 6.671,
+      "share_mae_reduction_pct": 45.21,
+      "patient_mae_sw": 19.52,
+      "patient_mae_eq": 37.59,
+      "patient_mae_reduction_pct": 48.07,
+      "median_pearson_r": 0.79,
+      "median_spearman_rho": 0.798,
+      "n_improved": 26,
+      "wilcoxon_p": 1.0244548320770264e-07
+    },
+    "sensitivity_positive_accrual_446_pairs": {
+      "n_trials": 28,
+      "n_pairs": 446,
+      "share_mae_sw_pp": 3.642,
+      "share_mae_eq_pp": 6.821,
+      "share_mae_reduction_pct": 46.6,
+      "patient_mae_sw": 20.31,
+      "patient_mae_eq": 39.32,
+      "patient_mae_reduction_pct": 48.35,
+      "median_pearson_r": 0.794,
+      "median_spearman_rho": 0.791,
+      "n_improved": 25,
+      "wilcoxon_p": 1.601874828338623e-07
+    },
+    "representativeness": {
+      "eligible_pool_765": {
+        "n": 765,
+        "median_enrollment": 543.0,
+        "iqr_enrollment": [
+          381.0,
+          789.0
+        ],
+        "median_countries": 19.0,
+        "iqr_countries": [
+          13.0,
+          24.0
+        ],
+        "industry_pct": 96.3,
+        "median_start_year": 2016
+      },
+      "validation_29": {
+        "n": 29,
+        "median_enrollment": 565.0,
+        "iqr_enrollment": [
+          446.0,
+          705.0
+        ],
+        "median_countries": 16.0,
+        "iqr_countries": [
+          10.0,
+          25.0
+        ],
+        "industry_pct": 100.0,
+        "median_start_year": 2015
+      },
+      "audited_systematic_sample": 130,
+      "tables_with_4plus_cats": 32,
+      "excluded_regional_tables": 3
+    },
     "pooled_pair_mae_sw_patients": 17.37,
     "pooled_pair_mae_eq_patients": 31.68,
     "pooled_pair_mae_reduction_pct": 45.18,
@@ -573,28 +695,93 @@
     ]
   },
   "tumor_25_summary": {
-    "window": "2010-2025_complete_years_strict",
-    "mapped_trials_2010_2025": 42165,
-    "single_tumor_trials_2010_2025": 38137,
-    "multi_tumor_trials_2010_2025": 4028,
-    "sites_2010_2025_total": 607848.0,
+    "window": "2010-2025_complete_years_strict_cleaned_icd10",
+    "mapped_trials_2010_2025": 41658,
+    "single_tumor_trials_2010_2025": 37759,
+    "multi_tumor_trials_2010_2025": 3899,
+    "sites_2010_2025_total": 603561.0,
     "deaths_25_total": 8669077,
     "deaths_25_share_of_world_pct": 88.85385489983813,
     "spearman_lmic_death_vs_log2mm_all": {
-      "rho": -0.6261538461538462,
-      "p": 0.0008130781335928687
+      "rho": -0.6523076923076921,
+      "p": 0.0004098453599152843
     },
     "spearman_lmic_death_vs_log2mm_ind": {
-      "rho": -0.61,
-      "p": 0.001205109101938138
+      "rho": -0.6399999999999999,
+      "p": 0.0005701693749025585
     },
     "spearman_lmic_death_vs_log2mm_acad": {
-      "rho": -0.5953846153846154,
-      "p": 0.0016902943707928157
+      "rho": -0.6176923076923077,
+      "p": 0.0010018471829932982
     },
     "spearman_lmic_nochn_vs_log2mm_all": {
-      "rho": -0.10384615384615385,
-      "p": 0.6213151863171391
+      "rho": -0.14846153846153848,
+      "p": 0.4787936059036386
+    },
+    "sensitivities": {
+      "hnscc_umbrella_2010_2025": {
+        "umbrella_trials_total": 1744,
+        "umbrella_trials_unmatched_by_25": 1202,
+        "umbrella_sites_all": 19097.0,
+        "umbrella_sites_ind": 13292.0,
+        "combined_22cat_hnscc_deaths_4subsites": 404461,
+        "combined_22cat_hnscc_deaths_incl_hypopharynx": 454209,
+        "combined_22cat_hnscc_lmic_death_share_pct": 80.4,
+        "combined_22cat_hnscc_log2_all": -0.07,
+        "combined_22cat_hnscc_log2_ind": -0.08,
+        "combined_22cat_hnscc_log2_all_incl_hypopharynx": -0.23,
+        "combined_22cat_hnscc_log2_ind_incl_hypopharynx": -0.24,
+        "combined_22cat_spearman_all": {
+          "rho": -0.5448898927159798,
+          "p": 0.008733437249860745
+        },
+        "combined_22cat_spearman_ind": {
+          "rho": -0.5584415584415585,
+          "p": 0.006908962488655956
+        },
+        "proportional_allocation_subsites": {
+          "Oropharynx": {
+            "log2_all": 0.77,
+            "log2_ind": 0.07,
+            "sites_allocated": 6337.8
+          },
+          "Nasopharynx": {
+            "log2_all": 0.22,
+            "log2_ind": 0.05,
+            "sites_allocated": 5175.9
+          },
+          "Lip & oral cavity": {
+            "log2_all": -0.36,
+            "log2_ind": -0.12,
+            "sites_allocated": 10883.7
+          },
+          "Larynx": {
+            "log2_all": -0.41,
+            "log2_ind": -0.17,
+            "sites_allocated": 5224.4
+          }
+        },
+        "proportional_allocation_spearman_all": {
+          "rho": -0.5123076923076924,
+          "p": 0.008837856788609863
+        },
+        "proportional_allocation_spearman_ind": {
+          "rho": -0.5353846153846153,
+          "p": 0.00581642313938255
+        }
+      },
+      "gallbladder_broad_biliary_sens": {
+        "strict_c23_trials": 94,
+        "strict_c23_sites": 1612.5,
+        "broad_biliary_trials": 603,
+        "broad_biliary_sites": 5238.8,
+        "broad_biliary_log2_all": -0.3,
+        "broad_biliary_log2_ind": -0.32,
+        "broad_25tumor_spearman_all": {
+          "rho": -0.6269230769230768,
+          "p": 0.0007975541564573209
+        }
+      }
     },
     "rows": [
       {
@@ -607,26 +794,26 @@
         "hic_death_share_pct": 64.6846198650084,
         "lmic_death_share_pct": 35.31538013499161,
         "lmic_nochn_death_share_pct": 25.357179566245247,
-        "trials_frac": 1364.316333666334,
-        "trials_any": 1729,
-        "trials_single": 1206,
-        "sites_all": 22064.02073759574,
-        "sites_ind": 13061.95585525586,
-        "sites_acad": 9002.064882339877,
-        "sites_p3": 11152.321825396826,
-        "site_share_25_pct": 3.62985824377077,
-        "trial_share_25_pct": 3.2356606988410643,
-        "ind_share_within_pct": 59.20025189696765,
-        "hic_site_share_pct": 93.58546084080835,
-        "mismatch_ratio_sites": 5.390674035415352,
-        "log2_mismatch_sites": 2.4304656749729037,
-        "mismatch_ratio_trials": 4.80525435024617,
-        "log2_mismatch_trials": 2.264612797310574,
-        "mismatch_ratio_ind": 6.241359677520574,
-        "log2_mismatch_ind": 2.6418603538204986,
-        "mismatch_ratio_acad": 4.500599574969879,
-        "log2_mismatch_acad": 2.170117211712253,
-        "sites_per_1k_deaths": 377.9768516393556
+        "trials_frac": 1259.883291708292,
+        "trials_any": 1617,
+        "trials_single": 1105,
+        "sites_all": 21150.259695859702,
+        "sites_ind": 12627.966181041184,
+        "sites_acad": 8522.293514818508,
+        "sites_p3": 10897.335714285713,
+        "site_share_25_pct": 3.5042455850957404,
+        "trial_share_25_pct": 3.0243489646845574,
+        "ind_share_within_pct": 59.70596277601825,
+        "hic_site_share_pct": 93.32897749754447,
+        "mismatch_ratio_sites": 5.204127660277696,
+        "log2_mismatch_sites": 2.379656352638063,
+        "mismatch_ratio_trials": 4.491436949621528,
+        "log2_mismatch_trials": 2.167177081589226,
+        "mismatch_ratio_ind": 6.088881336224737,
+        "log2_mismatch_ind": 2.6061771971093033,
+        "mismatch_ratio_acad": 4.28214429489915,
+        "log2_mismatch_acad": 2.0983334108630745,
+        "sites_per_1k_deaths": 362.3232894072653
       },
       {
         "cancer_code": 35,
@@ -638,26 +825,26 @@
         "hic_death_share_pct": 44.92513598264802,
         "lmic_death_share_pct": 55.07486401735198,
         "lmic_nochn_death_share_pct": 36.89480365534809,
-        "trials_frac": 1721.180765068264,
+        "trials_frac": 1721.5420745920735,
         "trials_any": 1941,
         "trials_single": 1590,
-        "sites_all": 28871.618265068268,
-        "sites_ind": 17743.785714285714,
-        "sites_acad": 11127.832550782547,
+        "sites_all": 28872.436122211126,
+        "sites_ind": 17744.261904761905,
+        "sites_acad": 11128.174217449212,
         "sites_p3": 17221.619047619046,
-        "site_share_25_pct": 4.749808877395052,
-        "trial_share_25_pct": 4.0820129611485,
-        "ind_share_within_pct": 61.45753781925655,
-        "hic_site_share_pct": 91.24946943733833,
-        "mismatch_ratio_sites": 3.4616902112183596,
-        "log2_mismatch_sites": 1.791476622816495,
-        "mismatch_ratio_trials": 2.974996399733865,
-        "log2_mismatch_trials": 1.572887922508231,
-        "mismatch_ratio_ind": 4.1607913862510815,
-        "log2_mismatch_ind": 2.0568579563553184,
-        "mismatch_ratio_acad": 2.730218948080386,
-        "log2_mismatch_acad": 1.4490166517472312,
-        "sites_per_1k_deaths": 242.7226648821618
+        "site_share_25_pct": 4.783681537112425,
+        "trial_share_25_pct": 4.132560551615716,
+        "ind_share_within_pct": 61.45744622883247,
+        "hic_site_share_pct": 91.24971730987303,
+        "mismatch_ratio_sites": 3.486376816005681,
+        "log2_mismatch_sites": 1.8017285078466196,
+        "mismatch_ratio_trials": 3.0118357976207544,
+        "log2_mismatch_trials": 1.590643117813381,
+        "mismatch_ratio_ind": 4.1987565826379045,
+        "log2_mismatch_ind": 2.069962152259504,
+        "mismatch_ratio_acad": 2.744020708850638,
+        "log2_mismatch_acad": 1.4562913694274089,
+        "sites_per_1k_deaths": 242.72954057798825
       },
       {
         "cancer_code": 33,
@@ -676,18 +863,18 @@
         "sites_ind": 1222.6333333333332,
         "sites_acad": 2579.7706709956706,
         "sites_p3": 1701.9999999999998,
-        "site_share_25_pct": 0.625551783394699,
-        "trial_share_25_pct": 0.6662479515556717,
+        "site_share_25_pct": 0.6299949805121617,
+        "trial_share_25_pct": 0.6743565432172669,
         "ind_share_within_pct": 32.154219592167856,
         "hic_site_share_pct": 95.86774577816784,
-        "mismatch_ratio_sites": 2.779435486513232,
-        "log2_mismatch_sites": 1.4747918960753312,
-        "mismatch_ratio_trials": 2.960255647136686,
-        "log2_mismatch_trials": 1.5657217721144294,
-        "mismatch_ratio_ind": 1.7478620625148182,
-        "log2_mismatch_ind": 0.8055913349655077,
-        "mismatch_ratio_acad": 3.858773273974907,
-        "log2_mismatch_acad": 1.9481422794009884,
+        "mismatch_ratio_sites": 2.7991773848974573,
+        "log2_mismatch_sites": 1.4850029139215783,
+        "mismatch_ratio_trials": 2.9962835316510246,
+        "log2_mismatch_trials": 1.5831741492814855,
+        "mismatch_ratio_ind": 1.7637631190090488,
+        "log2_mismatch_ind": 0.8186568137418345,
+        "mismatch_ratio_acad": 3.8781610109365348,
+        "log2_mismatch_acad": 1.955372701551352,
         "sites_per_1k_deaths": 194.88514193680533
       },
       {
@@ -700,26 +887,26 @@
         "hic_death_share_pct": 35.87704971357938,
         "lmic_death_share_pct": 64.12295028642062,
         "lmic_nochn_death_share_pct": 46.736037637004245,
-        "trials_frac": 3899.102626540132,
+        "trials_frac": 3899.646536796543,
         "trials_any": 4376,
-        "trials_single": 3534,
-        "sites_all": 55415.771262071285,
-        "sites_ind": 27766.86996336996,
-        "sites_acad": 27648.901298701287,
+        "trials_single": 3535,
+        "sites_all": 55417.45010822514,
+        "sites_ind": 27768.540476190476,
+        "sites_acad": 27648.90963203462,
         "sites_p3": 27321.166666666668,
-        "site_share_25_pct": 9.116715241651088,
-        "trial_share_25_pct": 9.247249203225742,
-        "ind_share_within_pct": 50.10643961275098,
-        "hic_site_share_pct": 92.22537813957044,
-        "mismatch_ratio_sites": 2.706135749913437,
-        "log2_mismatch_sites": 1.436234212121049,
-        "mismatch_ratio_trials": 2.744882448766238,
-        "log2_mismatch_trials": 1.4567443662747888,
-        "mismatch_ratio_ind": 2.6518912335763547,
-        "log2_mismatch_ind": 1.4070216050138835,
-        "mismatch_ratio_acad": 2.7628919195501607,
-        "log2_mismatch_acad": 1.4661791270513147,
-        "sites_per_1k_deaths": 189.74559844299247
+        "site_share_25_pct": 9.181748010263277,
+        "trial_share_25_pct": 9.361098796861457,
+        "ind_share_within_pct": 50.10793607782583,
+        "hic_site_share_pct": 92.22561366816267,
+        "mismatch_ratio_sites": 2.7254395775961604,
+        "log2_mismatch_sites": 1.4464889364118225,
+        "mismatch_ratio_trials": 2.7786766879504516,
+        "log2_mismatch_trials": 1.4743979799772045,
+        "mismatch_ratio_ind": 2.676177628844998,
+        "log2_mismatch_ind": 1.420173876722631,
+        "mismatch_ratio_acad": 2.7767744276560737,
+        "log2_mismatch_acad": 1.4734099840275232,
+        "sites_per_1k_deaths": 189.75134687274274
       },
       {
         "cancer_code": 20,
@@ -731,26 +918,26 @@
         "hic_death_share_pct": 30.718378076562935,
         "lmic_death_share_pct": 69.28162192343706,
         "lmic_nochn_death_share_pct": 58.744948442006454,
-        "trials_frac": 6858.978357753333,
+        "trials_frac": 6861.280896880873,
         "trials_any": 7604,
-        "trials_single": 6500,
-        "sites_all": 113810.91577034062,
-        "sites_ind": 51919.208813408775,
-        "sites_acad": 61891.70695693196,
+        "trials_single": 6502,
+        "sites_all": 113841.78449328436,
+        "sites_ind": 51949.11362248859,
+        "sites_acad": 61892.67087079587,
         "sites_p3": 71185.34166666667,
-        "site_share_25_pct": 18.723581515500694,
-        "trial_share_25_pct": 16.266994800790552,
-        "ind_share_within_pct": 45.6188305506448,
-        "hic_site_share_pct": 88.47629293755371,
-        "mismatch_ratio_sites": 2.3418766023758697,
-        "log2_mismatch_sites": 1.2276650596860377,
-        "mismatch_ratio_trials": 2.034615785628586,
-        "log2_mismatch_trials": 1.0247563834340059,
-        "mismatch_ratio_ind": 2.089395909073949,
-        "log2_mismatch_ind": 1.0630858873018993,
-        "mismatch_ratio_acad": 2.606047767070114,
-        "log2_mismatch_acad": 1.3818635277600768,
-        "sites_per_1k_deaths": 164.20491004993576
+        "site_share_25_pct": 18.86168663868016,
+        "trial_share_25_pct": 16.47050001651754,
+        "ind_share_within_pct": 45.632729541017625,
+        "hic_site_share_pct": 88.46909211868451,
+        "mismatch_ratio_sites": 2.3591502824340607,
+        "log2_mismatch_sites": 1.238267323968025,
+        "mismatch_ratio_trials": 2.0600694683429714,
+        "log2_mismatch_trials": 1.0426929878667848,
+        "mismatch_ratio_ind": 2.109618460682614,
+        "log2_mismatch_ind": 1.0769821009921723,
+        "mismatch_ratio_acad": 2.6191821930572976,
+        "log2_mismatch_acad": 1.3891164185575466,
+        "sites_per_1k_deaths": 164.24944704219195
       },
       {
         "cancer_code": 34,
@@ -762,26 +949,26 @@
         "hic_death_share_pct": 40.89042438080957,
         "lmic_death_share_pct": 59.10957561919043,
         "lmic_nochn_death_share_pct": 42.314115071014136,
-        "trials_frac": 2176.990029415028,
+        "trials_frac": 2178.0202491952477,
         "trials_any": 2694,
-        "trials_single": 1792,
-        "sites_all": 33442.88764846266,
-        "sites_ind": 22242.236782661777,
-        "sites_acad": 11200.650865800864,
+        "trials_single": 1793,
+        "sites_all": 33449.69625652127,
+        "sites_ind": 22244.04539072038,
+        "sites_acad": 11205.650865800864,
         "sites_p3": 15429.666666666666,
-        "site_share_25_pct": 5.501850404782557,
-        "trial_share_25_pct": 5.163026276331149,
-        "ind_share_within_pct": 66.50812279269262,
-        "hic_site_share_pct": 85.9930024772851,
-        "mismatch_ratio_sites": 2.0318462312471204,
-        "log2_mismatch_sites": 1.0227912240532797,
-        "mismatch_ratio_trials": 1.9067176876118466,
-        "log2_mismatch_trials": 0.9310912511844845,
-        "mismatch_ratio_ind": 2.642884064240054,
-        "log2_mismatch_ind": 1.4021131394651092,
-        "mismatch_ratio_acad": 1.3925158574946916,
-        "log2_mismatch_acad": 0.4776937565769346,
-        "sites_per_1k_deaths": 142.46657031320623
+        "site_share_25_pct": 5.54205726621191,
+        "trial_share_25_pct": 5.228336091975729,
+        "ind_share_within_pct": 66.49999216774275,
+        "hic_site_share_pct": 85.99585356912996,
+        "mismatch_ratio_sites": 2.0466947192748015,
+        "log2_mismatch_sites": 1.0332959290182477,
+        "mismatch_ratio_trials": 1.9308367553832155,
+        "log2_mismatch_trials": 0.9492261952804747,
+        "mismatch_ratio_ind": 2.6671443815362106,
+        "log2_mismatch_ind": 1.415295924959418,
+        "mismatch_ratio_acad": 1.400137057847242,
+        "log2_mismatch_acad": 0.48556805788331336,
+        "sites_per_1k_deaths": 142.49557495685164
       },
       {
         "cancer_code": 25,
@@ -793,26 +980,26 @@
         "hic_death_share_pct": 33.18377945875896,
         "lmic_death_share_pct": 66.81622054124104,
         "lmic_nochn_death_share_pct": 50.854862382619025,
-        "trials_frac": 1269.9269869019874,
+        "trials_frac": 1271.7069791319798,
         "trials_any": 1753,
-        "trials_single": 1055,
-        "sites_all": 25752.714579864598,
-        "sites_ind": 13428.951778776776,
-        "sites_acad": 12323.762801087803,
-        "sites_p3": 13763.784523809521,
-        "site_share_25_pct": 4.2367030211277505,
-        "trial_share_25_pct": 3.0118035975382145,
-        "ind_share_within_pct": 52.1457718064275,
-        "hic_site_share_pct": 93.50783022902304,
-        "mismatch_ratio_sites": 1.8029081871561574,
-        "log2_mismatch_sites": 0.8503259296004569,
-        "mismatch_ratio_trials": 1.2816582462894992,
-        "log2_mismatch_trials": 0.35801161912293844,
-        "mismatch_ratio_ind": 1.8386763725547492,
-        "log2_mismatch_ind": 0.8786675717578107,
-        "mismatch_ratio_acad": 1.765483847606966,
-        "log2_mismatch_acad": 0.8200636219562346,
-        "sites_per_1k_deaths": 126.41416563106957
+        "trials_single": 1056,
+        "sites_all": 25774.521542346552,
+        "sites_ind": 13450.338875013873,
+        "sites_acad": 12324.182667332669,
+        "sites_p3": 13763.795634920632,
+        "site_share_25_pct": 4.270408714669529,
+        "trial_share_25_pct": 3.0527317181141216,
+        "ind_share_within_pct": 52.18463067458103,
+        "hic_site_share_pct": 93.50758955432634,
+        "mismatch_ratio_sites": 1.8172514796968917,
+        "log2_mismatch_sites": 0.8617580802252311,
+        "mismatch_ratio_trials": 1.299075007224415,
+        "log2_mismatch_trials": 0.37748473288478934,
+        "mismatch_ratio_ind": 1.8583585422522393,
+        "log2_mismatch_ind": 0.8940288748242257,
+        "mismatch_ratio_acad": 1.774414666574823,
+        "log2_mismatch_acad": 0.8273431953796841,
+        "sites_per_1k_deaths": 126.5212110052011
       },
       {
         "cancer_code": 24,
@@ -824,26 +1011,26 @@
         "hic_death_share_pct": 48.272194055075055,
         "lmic_death_share_pct": 51.727805944924945,
         "lmic_nochn_death_share_pct": 39.27328760314146,
-        "trials_frac": 505.81655289155225,
+        "trials_frac": 506.3730755355749,
         "trials_any": 779,
         "trials_single": 380,
-        "sites_all": 11102.722270784776,
-        "sites_ind": 4984.5905594405585,
-        "sites_acad": 6118.131711344206,
-        "sites_p3": 5412.150000000001,
-        "site_share_25_pct": 1.8265622772115364,
-        "trial_share_25_pct": 1.1996123630773212,
-        "ind_share_within_pct": 44.895210722840424,
-        "hic_site_share_pct": 90.25975302423616,
-        "mismatch_ratio_sites": 1.5741732802905015,
-        "log2_mismatch_sites": 0.6545943571453838,
-        "mismatch_ratio_trials": 1.033853459157894,
-        "log2_mismatch_trials": 0.04803170912612704,
-        "mismatch_ratio_ind": 1.3821816897936383,
-        "log2_mismatch_ind": 0.46694727255343976,
-        "mismatch_ratio_acad": 1.7750545493085845,
-        "log2_mismatch_acad": 0.8278633608470266,
-        "sites_per_1k_deaths": 110.37600428258054
+        "sites_all": 11110.38414779665,
+        "sites_ind": 4991.154023754023,
+        "sites_acad": 6119.2301240426195,
+        "sites_p3": 5412.1611111111115,
+        "site_share_25_pct": 1.840805510594066,
+        "trial_share_25_pct": 1.215548215314166,
+        "ind_share_within_pct": 44.92332539864376,
+        "hic_site_share_pct": 90.26135541505641,
+        "mismatch_ratio_sites": 1.5864484256252385,
+        "log2_mismatch_sites": 0.6658006209692989,
+        "mismatch_ratio_trials": 1.0475873422577875,
+        "log2_mismatch_trials": 0.0670705331743412,
+        "mismatch_ratio_ind": 1.396592540182633,
+        "log2_mismatch_ind": 0.48191117178419324,
+        "mismatch_ratio_acad": 1.7842932868064336,
+        "log2_mismatch_acad": 0.8353527725702118,
+        "sites_per_1k_deaths": 110.45217365341139
       },
       {
         "cancer_code": 29,
@@ -855,26 +1042,26 @@
         "hic_death_share_pct": 51.05289693420171,
         "lmic_death_share_pct": 48.94710306579829,
         "lmic_nochn_death_share_pct": 31.66080764688413,
-        "trials_frac": 717.219172494173,
+        "trials_frac": 718.254323454324,
         "trials_any": 1007,
-        "trials_single": 607,
-        "sites_all": 15975.540318015319,
-        "sites_ind": 5959.4339577089595,
-        "sites_acad": 10016.10636030636,
-        "sites_p3": 8524.53611111111,
-        "site_share_25_pct": 2.6282130266144375,
-        "trial_share_25_pct": 1.7009822660836555,
-        "ind_share_within_pct": 37.30348920335807,
-        "hic_site_share_pct": 94.84698086458894,
-        "mismatch_ratio_sites": 1.5735909759669873,
-        "log2_mismatch_sites": 0.6540605893654523,
-        "mismatch_ratio_trials": 1.018429753252184,
-        "log2_mismatch_trials": 0.026346473058063948,
-        "mismatch_ratio_ind": 1.1480317436361616,
-        "log2_mismatch_ind": 0.19916253378478374,
-        "mismatch_ratio_acad": 2.0188546378375083,
-        "log2_mismatch_acad": 1.0135370370583427,
-        "sites_per_1k_deaths": 110.33517496263799
+        "trials_single": 608,
+        "sites_all": 15981.200643800643,
+        "sites_ind": 5962.960950160952,
+        "sites_acad": 10018.239693639693,
+        "sites_p3": 8524.55,
+        "site_share_25_pct": 2.6478186370227106,
+        "trial_share_25_pct": 1.7241690034430948,
+        "ind_share_within_pct": 37.31234644422087,
+        "hic_site_share_pct": 94.84818025927221,
+        "mismatch_ratio_sites": 1.5853294504758533,
+        "log2_mismatch_sites": 0.6647826808556269,
+        "mismatch_ratio_trials": 1.0323123572502058,
+        "log2_mismatch_trials": 0.04587956773033606,
+        "mismatch_ratio_ind": 1.1591615093096694,
+        "log2_mismatch_ind": 0.21308159520243344,
+        "mismatch_ratio_acad": 2.029430179633335,
+        "log2_mismatch_acad": 1.0210747065152979,
+        "sites_per_1k_deaths": 110.37426804014505
       },
       {
         "cancer_code": 30,
@@ -886,26 +1073,26 @@
         "hic_death_share_pct": 45.093728150985214,
         "lmic_death_share_pct": 54.906271849014786,
         "lmic_nochn_death_share_pct": 36.29959588941705,
-        "trials_frac": 1036.5450493950502,
+        "trials_frac": 1042.2631007881016,
         "trials_any": 1345,
-        "trials_single": 929,
-        "sites_all": 23881.834626484644,
-        "sites_ind": 12853.158019758017,
-        "sites_acad": 11028.676606726613,
-        "sites_p3": 13058.368253968254,
-        "site_share_25_pct": 3.9289155556133526,
-        "trial_share_25_pct": 2.4583067695838983,
-        "ind_share_within_pct": 53.819809996942325,
-        "hic_site_share_pct": 91.4475289345151,
-        "mismatch_ratio_sites": 1.4977187530224718,
-        "log2_mismatch_sites": 0.5827667348018092,
-        "mismatch_ratio_trials": 0.9371166413153195,
-        "log2_mismatch_trials": -0.09369946602732834,
-        "mismatch_ratio_ind": 1.576467465837092,
-        "log2_mismatch_ind": 0.6566953968783293,
-        "mismatch_ratio_acad": 1.4153237828948577,
-        "log2_mismatch_acad": 0.5011321354184738,
-        "sites_per_1k_deaths": 105.0152569399491
+        "trials_single": 937,
+        "sites_all": 23970.634410034414,
+        "sites_ind": 12904.328413253414,
+        "sites_acad": 11066.305996781002,
+        "sites_p3": 13109.893253968256,
+        "site_share_25_pct": 3.9715346766995236,
+        "trial_share_25_pct": 2.501951847875804,
+        "ind_share_within_pct": 53.833904403679426,
+        "hic_site_share_pct": 91.46265711912646,
+        "mismatch_ratio_sites": 1.5139653370949893,
+        "log2_mismatch_sites": 0.5983321745616663,
+        "mismatch_ratio_trials": 0.9537543244901404,
+        "log2_mismatch_trials": -0.06831040149187366,
+        "mismatch_ratio_ind": 1.5971425273286364,
+        "log2_mismatch_ind": 0.675493063090492,
+        "mismatch_ratio_acad": 1.4272881207587451,
+        "log2_mismatch_acad": 0.5132765951025081,
+        "sites_per_1k_deaths": 105.40573498451897
       },
       {
         "cancer_code": 27,
@@ -917,26 +1104,26 @@
         "hic_death_share_pct": 43.0827890606557,
         "lmic_death_share_pct": 56.9172109393443,
         "lmic_nochn_death_share_pct": 43.79457611113893,
-        "trials_frac": 3274.2767732267766,
+        "trials_frac": 3274.4887029637066,
         "trials_any": 3579,
         "trials_single": 3145,
-        "sites_all": 41645.39793817292,
-        "sites_ind": 23801.684307359315,
-        "sites_acad": 17843.71363081364,
-        "sites_p3": 25100.040476190476,
-        "site_share_25_pct": 6.851284850517389,
-        "trial_share_25_pct": 7.7653901890828365,
-        "ind_share_within_pct": 57.153216167355346,
-        "hic_site_share_pct": 90.47308834817599,
-        "mismatch_ratio_sites": 1.416284922706573,
-        "log2_mismatch_sites": 0.5021115304107783,
-        "mismatch_ratio_trials": 1.6052470863039694,
-        "log2_mismatch_trials": 0.6827953800574315,
-        "mismatch_ratio_ind": 1.583083749270983,
-        "log2_mismatch_ind": 0.662737579835106,
-        "mismatch_ratio_acad": 1.2417629039854792,
-        "log2_mismatch_acad": 0.3123897388582031,
-        "sites_per_1k_deaths": 99.30537676587076
+        "sites_all": 41648.44964757463,
+        "sites_ind": 23804.649880674882,
+        "sites_acad": 17843.799766899774,
+        "sites_p3": 25100.051587301587,
+        "site_share_25_pct": 6.900454079633149,
+        "trial_share_25_pct": 7.860407851946107,
+        "ind_share_within_pct": 57.156148865342296,
+        "hic_site_share_pct": 90.47250204309522,
+        "mismatch_ratio_sites": 1.426449094738115,
+        "log2_mismatch_sites": 0.5124282628121735,
+        "mismatch_ratio_trials": 1.624888961695255,
+        "log2_mismatch_trials": 0.7003411335964786,
+        "mismatch_ratio_ind": 1.597684785144849,
+        "log2_mismatch_ind": 0.6759828001518919,
+        "mismatch_ratio_acad": 1.248007950715598,
+        "log2_mismatch_acad": 0.3196271252429714,
+        "sites_per_1k_deaths": 99.31265370802811
       },
       {
         "cancer_code": 3,
@@ -948,26 +1135,26 @@
         "hic_death_share_pct": 36.95903949349496,
         "lmic_death_share_pct": 63.04096050650504,
         "lmic_nochn_death_share_pct": 54.18291317607999,
-        "trials_frac": 225.20082972582978,
-        "trials_any": 311,
-        "trials_single": 169,
-        "sites_all": 3896.6494227994235,
-        "sites_ind": 308.95,
-        "sites_acad": 3587.6994227994237,
+        "trials_frac": 221.2063242313243,
+        "trials_any": 306,
+        "trials_single": 166,
+        "sites_all": 3891.7043678543687,
+        "sites_ind": 309.0049450549451,
+        "sites_acad": 3582.6994227994237,
         "sites_p3": 2358.7499999999995,
-        "site_share_25_pct": 0.6410565507823379,
-        "trial_share_25_pct": 0.5340942244179531,
-        "ind_share_within_pct": 7.9286065149285285,
-        "hic_site_share_pct": 98.75876268509884,
-        "mismatch_ratio_sites": 1.072726827025151,
-        "log2_mismatch_sites": 0.10128273641886675,
-        "mismatch_ratio_trials": 0.8937389408050256,
-        "log2_mismatch_trials": -0.16207461001885812,
-        "mismatch_ratio_ind": 0.16634072548594797,
-        "log2_mismatch_ind": -2.5877866655072164,
-        "mismatch_ratio_acad": 2.021080813917749,
-        "log2_mismatch_acad": 1.0151270097470344,
-        "sites_per_1k_deaths": 75.21618003318966
+        "site_share_25_pct": 0.6447905626530489,
+        "trial_share_25_pct": 0.5310056273256625,
+        "ind_share_within_pct": 7.940092973334205,
+        "hic_site_share_pct": 98.78288117006221,
+        "mismatch_ratio_sites": 1.0789752222739848,
+        "log2_mismatch_sites": 0.10966173497153743,
+        "mismatch_ratio_trials": 0.8885705653243778,
+        "log2_mismatch_trials": -0.17044174328048972,
+        "mismatch_ratio_ind": 0.16788385085596982,
+        "log2_mismatch_ind": -2.574464634180792,
+        "mismatch_ratio_acad": 2.028404551163954,
+        "log2_mismatch_acad": 1.0203454165189116,
+        "sites_per_1k_deaths": 75.12072670838067
       },
       {
         "cancer_code": 31,
@@ -979,57 +1166,26 @@
         "hic_death_share_pct": 32.4330515933781,
         "lmic_death_share_pct": 67.56694840662189,
         "lmic_nochn_death_share_pct": 44.41403314162155,
-        "trials_frac": 1945.362481962482,
+        "trials_frac": 1948.237121212121,
         "trials_any": 2077,
-        "trials_single": 1885,
-        "sites_all": 16764.618831168827,
-        "sites_ind": 4952.064321789323,
-        "sites_acad": 11812.554509379512,
+        "trials_single": 1890,
+        "sites_all": 16821.666017316016,
+        "sites_ind": 4975.344083694085,
+        "sites_acad": 11846.321933621934,
         "sites_p3": 4394.119047619048,
-        "site_share_25_pct": 2.7580281305801506,
-        "trial_share_25_pct": 4.613690221658919,
-        "ind_share_within_pct": 29.53878266878595,
-        "hic_site_share_pct": 96.98322994937587,
-        "mismatch_ratio_sites": 0.9609526199470836,
-        "log2_mismatch_sites": -0.05746279464013975,
-        "mismatch_ratio_trials": 1.6075027143377194,
-        "log2_mismatch_trials": 0.6848211736081283,
-        "mismatch_ratio_ind": 0.5551459212101898,
-        "log2_mismatch_ind": -0.8490610583145254,
-        "mismatch_ratio_acad": 1.385549157781586,
-        "log2_mismatch_acad": 0.4704578969828979,
-        "sites_per_1k_deaths": 67.37892951344124
-      },
-      {
-        "cancer_code": 12,
-        "tumor": "Gallbladder",
-        "global_inc": 126349,
-        "global_deaths": 92006,
-        "mir": 0.7281893802087868,
-        "death_share_25_pct": 1.0613125249666142,
-        "hic_death_share_pct": 23.008282068560746,
-        "lmic_death_share_pct": 76.99171793143925,
-        "lmic_nochn_death_share_pct": 49.07832097906658,
-        "trials_frac": 430.08912476412456,
-        "trials_any": 614,
-        "trials_single": 336,
-        "sites_all": 5369.7514652014615,
-        "sites_ind": 2739.836255411256,
-        "sites_acad": 2629.9152097902097,
-        "sites_p3": 2529.9015873015874,
-        "site_share_25_pct": 0.8834036576909793,
-        "trial_share_25_pct": 1.0200145257064503,
-        "ind_share_within_pct": 51.02352079359157,
-        "hic_site_share_pct": 85.20046306056483,
-        "mismatch_ratio_sites": 0.8323690118693065,
-        "log2_mismatch_sites": -0.26470483867361944,
-        "mismatch_ratio_trials": 0.9610878056287305,
-        "log2_mismatch_trials": -0.05725985227718252,
-        "mismatch_ratio_ind": 0.8306133581063255,
-        "log2_mismatch_ind": -0.2677510211997988,
-        "mismatch_ratio_acad": 0.8342059566800217,
-        "log2_mismatch_acad": -0.2615244810034919,
-        "sites_per_1k_deaths": 58.363057465833336
+        "site_share_25_pct": 2.787069743955626,
+        "trial_share_25_pct": 4.676741853214563,
+        "ind_share_within_pct": 29.576999558619978,
+        "hic_site_share_pct": 96.99102619628466,
+        "mismatch_ratio_sites": 0.9710713037093057,
+        "log2_mismatch_sites": -0.04235086131192171,
+        "mismatch_ratio_trials": 1.6294711742905152,
+        "log2_mismatch_trials": 0.7044038307043012,
+        "mismatch_ratio_ind": 0.5628298186341576,
+        "log2_mismatch_ind": -0.8292293305346117,
+        "mismatch_ratio_acad": 1.3964912466033874,
+        "log2_mismatch_acad": 0.48180653063793993,
+        "sites_per_1k_deaths": 67.6082087098883
       },
       {
         "cancer_code": 15,
@@ -1041,26 +1197,26 @@
         "hic_death_share_pct": 33.89659255134874,
         "lmic_death_share_pct": 66.10340744865125,
         "lmic_nochn_death_share_pct": 26.153260753313745,
-        "trials_frac": 4834.837148962139,
+        "trials_frac": 4838.751105838595,
         "trials_any": 5614,
-        "trials_single": 4478,
-        "sites_all": 95711.23486097236,
-        "sites_ind": 61587.77428959926,
-        "sites_acad": 34123.46057137308,
-        "sites_p3": 54528.243253968234,
-        "site_share_25_pct": 15.745915896897314,
-        "trial_share_25_pct": 11.466470174225403,
-        "ind_share_within_pct": 64.3474868745138,
-        "hic_site_share_pct": 82.39535667403958,
-        "mismatch_ratio_sites": 0.7336247928595561,
-        "log2_mismatch_sites": -0.44688569923257776,
-        "mismatch_ratio_trials": 0.5342392822035817,
-        "log2_mismatch_trials": -0.9044420347572478,
-        "mismatch_ratio_ind": 0.9232475725902053,
-        "log2_mismatch_ind": -0.11521053059665959,
-        "mismatch_ratio_acad": 0.5352220163189224,
-        "log2_mismatch_acad": -0.9017906325312357,
-        "sites_per_1k_deaths": 51.43942810637111
+        "trials_single": 4480,
+        "sites_all": 95761.82003413256,
+        "sites_ind": 61606.464163614124,
+        "sites_acad": 34155.355870518375,
+        "sites_p3": 54529.034920634906,
+        "site_share_25_pct": 15.866137811113138,
+        "trial_share_25_pct": 11.615418661094145,
+        "ind_share_within_pct": 64.3330130334361,
+        "hic_site_share_pct": 82.4034660194637,
+        "mismatch_ratio_sites": 0.7392261041768063,
+        "log2_mismatch_sites": -0.43591239156755063,
+        "mismatch_ratio_trials": 0.5411790057192749,
+        "log2_mismatch_trials": -0.8858222218186227,
+        "mismatch_ratio_ind": 0.9319294790267892,
+        "log2_mismatch_ind": -0.1017073075053148,
+        "mismatch_ratio_acad": 0.5384139336324869,
+        "log2_mismatch_acad": -0.8932123489020256,
+        "sites_per_1k_deaths": 51.466614803751014
       },
       {
         "cancer_code": 32,
@@ -1072,26 +1228,26 @@
         "hic_death_share_pct": 24.72216441207076,
         "lmic_death_share_pct": 75.27783558792925,
         "lmic_nochn_death_share_pct": 47.931321540062434,
-        "trials_frac": 355.1904262404262,
+        "trials_frac": 356.29488844488833,
         "trials_any": 408,
-        "trials_single": 340,
-        "sites_all": 2417.179279054279,
-        "sites_ind": 1342.2309523809524,
-        "sites_acad": 1074.948326673327,
-        "sites_p3": 878.3857142857144,
-        "site_share_25_pct": 0.3976617968726195,
-        "trial_share_25_pct": 0.8423821326702866,
-        "ind_share_within_pct": 55.52881261277815,
-        "hic_site_share_pct": 80.99518316716556,
-        "mismatch_ratio_sites": 0.7174528068776478,
-        "log2_mismatch_sites": -0.47904415860121624,
-        "mismatch_ratio_trials": 1.5198076111431698,
-        "log2_mismatch_trials": 0.6038887078684236,
-        "mismatch_ratio_ind": 0.7791558048001662,
-        "log2_mismatch_ind": -0.36001624755424394,
-        "mismatch_ratio_acad": 0.6528928097818458,
-        "log2_mismatch_acad": -0.6150819415381543,
-        "sites_per_1k_deaths": 50.305500084376256
+        "trials_single": 342,
+        "sites_all": 2420.8559634809635,
+        "sites_ind": 1344.3123376623378,
+        "sites_acad": 1076.543625818626,
+        "sites_p3": 878.3968253968254,
+        "site_share_25_pct": 0.40109549216748,
+        "trial_share_25_pct": 0.855285631679122,
+        "ind_share_within_pct": 55.53045525803786,
+        "hic_site_share_pct": 80.99880321028348,
+        "mismatch_ratio_sites": 0.7236478056093196,
+        "log2_mismatch_sites": -0.46664037648413675,
+        "mismatch_ratio_trials": 1.5430878247700204,
+        "log2_mismatch_trials": 0.6258201751649155,
+        "mismatch_ratio_ind": 0.7874633434367921,
+        "log2_mismatch_ind": -0.34471532754341094,
+        "mismatch_ratio_acad": 0.6571469637036494,
+        "log2_mismatch_acad": -0.6057120453499859,
+        "sites_per_1k_deaths": 50.3820179704675
       },
       {
         "cancer_code": 41,
@@ -1103,26 +1259,26 @@
         "hic_death_share_pct": 42.32410694916677,
         "lmic_death_share_pct": 57.67589305083323,
         "lmic_nochn_death_share_pct": 29.80073757294243,
-        "trials_frac": 3990.308083583087,
+        "trials_frac": 3998.1837468087488,
         "trials_any": 4722,
-        "trials_single": 3660,
-        "sites_all": 42548.16375013876,
-        "sites_ind": 14499.943481518478,
-        "sites_acad": 28048.220268620273,
-        "sites_p3": 22403.262301587303,
-        "site_share_25_pct": 6.999803199177883,
-        "trial_share_25_pct": 9.463555279457108,
-        "ind_share_within_pct": 34.07889366664193,
-        "hic_site_share_pct": 90.96115742844717,
-        "mismatch_ratio_sites": 0.6615027794543464,
-        "log2_mismatch_sites": -0.5961808765594077,
-        "mismatch_ratio_trials": 0.8943348752456325,
-        "log2_mismatch_trials": -0.16111295878693024,
-        "mismatch_ratio_ind": 0.44088948918373544,
-        "log2_mismatch_ind": -1.1815110114089866,
-        "mismatch_ratio_acad": 0.8923310026964462,
-        "log2_mismatch_acad": -0.1643491298440758,
-        "sites_per_1k_deaths": 46.382462802645016
+        "trials_single": 3667,
+        "sites_all": 42603.39196081696,
+        "sites_ind": 14547.538333888326,
+        "sites_acad": 28055.85362692864,
+        "sites_p3": 22403.27619047619,
+        "site_share_25_pct": 7.05867210784278,
+        "trial_share_25_pct": 9.59763730089959,
+        "ind_share_within_pct": 34.14643216030296,
+        "hic_site_share_pct": 90.9649444968365,
+        "mismatch_ratio_sites": 0.6670660711065813,
+        "log2_mismatch_sites": -0.5840984313230236,
+        "mismatch_ratio_trials": 0.9070060357533275,
+        "log2_mismatch_trials": -0.1408159435575775,
+        "mismatch_ratio_ind": 0.4463607999310894,
+        "log2_mismatch_ind": -1.1637177617799932,
+        "mismatch_ratio_acad": 0.8970584341870192,
+        "log2_mismatch_acad": -0.15672612984757336,
+        "sites_per_1k_deaths": 46.4426679960461
       },
       {
         "cancer_code": 13,
@@ -1134,26 +1290,26 @@
         "hic_death_share_pct": 51.830277773247,
         "lmic_death_share_pct": 48.169722226753,
         "lmic_nochn_death_share_pct": 25.32845911693226,
-        "trials_frac": 1738.639879564879,
+        "trials_frac": 1761.404222166722,
         "trials_any": 2205,
-        "trials_single": 1537,
-        "sites_all": 19582.487547175057,
-        "sites_ind": 7236.316755466756,
-        "sites_acad": 12346.170791708288,
-        "sites_p3": 6050.732142857142,
-        "site_share_25_pct": 3.2216092752094383,
-        "trial_share_25_pct": 4.123419612391509,
-        "ind_share_within_pct": 36.953000674884414,
-        "hic_site_share_pct": 93.99590061364998,
-        "mismatch_ratio_sites": 0.5694184147250977,
-        "log2_mismatch_sites": -0.8124389449701735,
-        "mismatch_ratio_trials": 0.7288131049913583,
-        "log2_mismatch_trials": -0.4563791940129572,
-        "mismatch_ratio_ind": 0.41152270582746653,
-        "log2_mismatch_ind": -1.2809560611275421,
-        "mismatch_ratio_acad": 0.7346250797346494,
-        "log2_mismatch_acad": -0.44491994508627286,
-        "sites_per_1k_deaths": 39.92580116127946
+        "trials_single": 1572,
+        "sites_all": 19665.16679570431,
+        "sites_ind": 7290.115784215786,
+        "sites_acad": 12375.051011488507,
+        "sites_p3": 6053.082142857143,
+        "site_share_25_pct": 3.258190439028418,
+        "trial_share_25_pct": 4.228249609118833,
+        "ind_share_within_pct": 37.071212565602295,
+        "hic_site_share_pct": 93.95611477778189,
+        "mismatch_ratio_sites": 0.5758841237950619,
+        "log2_mismatch_sites": -0.7961495451017326,
+        "mismatch_ratio_trials": 0.7473417735705822,
+        "log2_mismatch_trials": -0.4201599291527548,
+        "mismatch_ratio_ind": 0.41835384081079613,
+        "log2_mismatch_ind": -1.2572044146864336,
+        "mismatch_ratio_acad": 0.7400431483952155,
+        "log2_mismatch_acad": -0.43431870500926895,
+        "sites_per_1k_deaths": 40.09437194315743
       },
       {
         "cancer_code": 4,
@@ -1165,26 +1321,26 @@
         "hic_death_share_pct": 7.012426064112689,
         "lmic_death_share_pct": 92.98757393588731,
         "lmic_nochn_death_share_pct": 50.880783921865685,
-        "trials_frac": 424.5964396714396,
-        "trials_any": 479,
+        "trials_frac": 424.33728771228766,
+        "trials_any": 478,
         "trials_single": 404,
-        "sites_all": 2246.3062992563,
-        "sites_ind": 339.92354312354314,
-        "sites_acad": 1906.3827561327564,
-        "sites_p3": 1076.6,
-        "site_share_25_pct": 0.36955066056913916,
-        "trial_share_25_pct": 1.0069878801646859,
-        "ind_share_within_pct": 15.132555308066578,
-        "hic_site_share_pct": 55.362647249013435,
-        "mismatch_ratio_sites": 0.5163284497034073,
-        "log2_mismatch_sites": -0.953639002084951,
-        "mismatch_ratio_trials": 1.4069423938650434,
-        "log2_mismatch_trials": 0.49256325978510623,
-        "mismatch_ratio_ind": 0.15280969533161687,
-        "log2_mismatch_ind": -2.7101920137970525,
-        "mismatch_ratio_acad": 0.8966790082934845,
-        "log2_mismatch_acad": -0.15733647097129408,
-        "sites_per_1k_deaths": 36.203302323340374
+        "sites_all": 2246.2865745365752,
+        "sites_ind": 344.89270729270726,
+        "sites_acad": 1901.3938672438676,
+        "sites_p3": 1076.611111111111,
+        "site_share_25_pct": 0.3721722534319771,
+        "trial_share_25_pct": 1.0186213637531518,
+        "ind_share_within_pct": 15.353905027182966,
+        "hic_site_share_pct": 55.30240342026481,
+        "mismatch_ratio_sites": 0.519991284391723,
+        "log2_mismatch_sites": -0.943440652537893,
+        "mismatch_ratio_trials": 1.4231964536917308,
+        "log2_mismatch_trials": 0.5091348208275138,
+        "mismatch_ratio_ind": 0.1564540382857368,
+        "log2_mismatch_ind": -2.676189197960065,
+        "mismatch_ratio_acad": 0.8988258715964298,
+        "log2_mismatch_acad": -0.15388644357082226,
+        "sites_per_1k_deaths": 36.2029844236881
       },
       {
         "cancer_code": 23,
@@ -1196,26 +1352,26 @@
         "hic_death_share_pct": 12.350052964585302,
         "lmic_death_share_pct": 87.6499470354147,
         "lmic_nochn_death_share_pct": 69.92005210570014,
-        "trials_frac": 799.2971847596849,
+        "trials_frac": 799.7675560550564,
         "trials_any": 1051,
         "trials_single": 693,
-        "sites_all": 7393.259738872229,
-        "sites_ind": 2565.296461871462,
-        "sites_acad": 4827.9632770007765,
-        "sites_p3": 3380.886111111111,
-        "site_share_25_pct": 1.2163007427633605,
-        "trial_share_25_pct": 1.8956413726068666,
-        "ind_share_within_pct": 34.69777273458505,
-        "hic_site_share_pct": 83.86772108410717,
-        "mismatch_ratio_sites": 0.3773442123369108,
-        "log2_mismatch_sites": -1.406046948404027,
-        "mismatch_ratio_trials": 0.5881023298517929,
-        "log2_mismatch_trials": -0.7658608889327146,
-        "mismatch_ratio_ind": 0.256065975548325,
-        "log2_mismatch_ind": -1.9654125255472068,
-        "mismatch_ratio_acad": 0.5042379270424271,
-        "log2_mismatch_acad": -0.9878234580511726,
-        "sites_per_1k_deaths": 26.458171357869638
+        "sites_all": 7401.144745532235,
+        "sites_ind": 2572.9715229215226,
+        "sites_acad": 4828.173222610722,
+        "sites_p3": 3380.911111111111,
+        "site_share_25_pct": 1.2262463521553306,
+        "trial_share_25_pct": 1.9198414615561403,
+        "ind_share_within_pct": 34.764507537495724,
+        "hic_site_share_pct": 83.87867776964299,
+        "mismatch_ratio_sites": 0.3804297305893269,
+        "log2_mismatch_sites": -1.3942980976433315,
+        "mismatch_ratio_trials": 0.5956101469417505,
+        "log2_mismatch_trials": -0.7475597626969551,
+        "mismatch_ratio_ind": 0.2591686069549078,
+        "log2_mismatch_ind": -1.9480371194633685,
+        "mismatch_ratio_acad": 0.5067934201647043,
+        "log2_mismatch_acad": -0.9805303011848313,
+        "sites_per_1k_deaths": 26.486389338129616
       },
       {
         "cancer_code": 7,
@@ -1227,57 +1383,26 @@
         "hic_death_share_pct": 26.104056302621913,
         "lmic_death_share_pct": 73.89594369737809,
         "lmic_nochn_death_share_pct": 35.11615612655926,
-        "trials_frac": 1238.413256188257,
+        "trials_frac": 1246.428901653903,
         "trials_any": 1704,
-        "trials_single": 1014,
-        "sites_all": 12984.202455877468,
-        "sites_ind": 8410.450308025303,
-        "sites_acad": 4573.7521478521485,
-        "sites_p3": 7411.194444444444,
-        "site_share_25_pct": 2.1360936378629973,
-        "trial_share_25_pct": 2.937064523154886,
-        "ind_share_within_pct": 64.77448527628437,
-        "hic_site_share_pct": 76.71170674075255,
-        "mismatch_ratio_sites": 0.2887795571742715,
-        "log2_mismatch_sites": -1.7919594780333938,
-        "mismatch_ratio_trials": 0.3970632079769012,
-        "log2_mismatch_trials": -1.3325594084857815,
-        "mismatch_ratio_ind": 0.3658331034581544,
-        "log2_mismatch_ind": -1.4507424674932377,
-        "mismatch_ratio_acad": 0.2081582439188697,
-        "log2_mismatch_acad": -2.2642473986463063,
-        "sites_per_1k_deaths": 20.248300513337984
-      },
-      {
-        "cancer_code": 6,
-        "tumor": "Oesophagus",
-        "global_inc": 494147,
-        "global_deaths": 441843,
-        "mir": 0.8941529544852038,
-        "death_share_25_pct": 5.096770971119532,
-        "hic_death_share_pct": 19.073969713223928,
-        "lmic_death_share_pct": 80.92603028677607,
-        "lmic_nochn_death_share_pct": 41.985727962194716,
-        "trials_frac": 1093.0207708957716,
-        "trials_any": 1448,
-        "trials_single": 914,
-        "sites_all": 7901.270942945937,
-        "sites_ind": 3651.4424131424134,
-        "sites_acad": 4249.828529803529,
-        "sites_p3": 3833.7166666666667,
-        "site_share_25_pct": 1.299876110959638,
-        "trial_share_25_pct": 2.592246581040608,
-        "ind_share_within_pct": 46.21335528814301,
-        "hic_site_share_pct": 76.19428554771594,
-        "mismatch_ratio_sites": 0.2550391450440461,
-        "log2_mismatch_sites": -1.9712093967182276,
-        "mismatch_ratio_trials": 0.5086056634150087,
-        "log2_mismatch_trials": -0.9753805681026445,
-        "mismatch_ratio_ind": 0.23050849211356117,
-        "log2_mismatch_ind": -2.1171081932373452,
-        "mismatch_ratio_acad": 0.28070562698612167,
-        "log2_mismatch_acad": -1.8328701106820766,
-        "sites_per_1k_deaths": 17.88253054353229
+        "trials_single": 1024,
+        "sites_all": 13065.515706515716,
+        "sites_ind": 8482.285023310023,
+        "sites_acad": 4583.230683205683,
+        "sites_p3": 7413.558333333333,
+        "site_share_25_pct": 2.1647382296927264,
+        "trial_share_25_pct": 2.9920517107252005,
+        "ind_share_within_pct": 64.92116510242259,
+        "hic_site_share_pct": 76.78753916146404,
+        "mismatch_ratio_sites": 0.29265203373494436,
+        "log2_mismatch_sites": -1.7727417904235252,
+        "mismatch_ratio_trials": 0.404496953106492,
+        "log2_mismatch_trials": -1.3057992593636538,
+        "mismatch_ratio_ind": 0.3723142979772484,
+        "log2_mismatch_ind": -1.4254070738502735,
+        "mismatch_ratio_acad": 0.20963764851503944,
+        "log2_mismatch_acad": -2.2540302632770386,
+        "sites_per_1k_deaths": 20.375105000578117
       },
       {
         "cancer_code": 11,
@@ -1289,26 +1414,88 @@
         "hic_death_share_pct": 21.94765833823897,
         "lmic_death_share_pct": 78.05234166176103,
         "lmic_nochn_death_share_pct": 36.560490936978844,
-        "trials_frac": 1701.8795510045513,
+        "trials_frac": 1729.5018204018213,
         "trials_any": 1972,
-        "trials_single": 1578,
-        "sites_all": 12881.388641913647,
-        "sites_ind": 7960.591894216889,
-        "sites_acad": 4920.796747696747,
-        "sites_p3": 6638.927777777778,
-        "site_share_25_pct": 2.11917924249379,
-        "trial_share_25_pct": 4.036237521651968,
-        "ind_share_within_pct": 61.79917488332431,
-        "hic_site_share_pct": 75.79852122217768,
-        "mismatch_ratio_sites": 0.2509226652696006,
-        "log2_mismatch_sites": -1.9946853029159142,
-        "mismatch_ratio_trials": 0.47791307893440116,
-        "log2_mismatch_trials": -1.0651798448681482,
-        "mismatch_ratio_ind": 0.3032739816673274,
-        "log2_mismatch_ind": -1.7213063626016065,
-        "mismatch_ratio_acad": 0.19614735534312433,
-        "log2_mismatch_acad": -2.3499902112137816,
-        "sites_per_1k_deaths": 17.593896125134908
+        "trials_single": 1629,
+        "sites_all": 13265.43943556443,
+        "sites_ind": 8055.4422660672635,
+        "sites_acad": 5209.997169497171,
+        "sites_p3": 6641.136111111111,
+        "site_share_25_pct": 2.1978622600804942,
+        "trial_share_25_pct": 4.151667915890879,
+        "ind_share_within_pct": 60.72503142617915,
+        "hic_site_share_pct": 76.41730856510037,
+        "mismatch_ratio_sites": 0.2602391742691307,
+        "log2_mismatch_sites": -1.9420899450152627,
+        "mismatch_ratio_trials": 0.49158068269096894,
+        "log2_mismatch_trials": -1.024499870660737,
+        "mismatch_ratio_ind": 0.309679376185282,
+        "log2_mismatch_ind": -1.6911527882905433,
+        "mismatch_ratio_acad": 0.20871857030118948,
+        "log2_mismatch_acad": -2.2603691278848266,
+        "sites_per_1k_deaths": 18.11844747267221
+      },
+      {
+        "cancer_code": 12,
+        "tumor": "Gallbladder",
+        "global_inc": 126349,
+        "global_deaths": 92006,
+        "mir": 0.7281893802087868,
+        "death_share_25_pct": 1.0613125249666142,
+        "hic_death_share_pct": 23.008282068560746,
+        "lmic_death_share_pct": 76.99171793143925,
+        "lmic_nochn_death_share_pct": 49.07832097906658,
+        "trials_frac": 60.78136030636032,
+        "trials_any": 94,
+        "trials_single": 45,
+        "sites_all": 1612.496511821512,
+        "sites_ind": 206.408658008658,
+        "sites_acad": 1406.087853812854,
+        "sites_p3": 829.1071428571429,
+        "site_share_25_pct": 0.26716380147516355,
+        "trial_share_25_pct": 0.14590561310279027,
+        "ind_share_within_pct": 12.800564621097639,
+        "hic_site_share_pct": 96.0985803101557,
+        "mismatch_ratio_sites": 0.2517296226986182,
+        "log2_mismatch_sites": -1.990053096879728,
+        "mismatch_ratio_trials": 0.13747657704066013,
+        "log2_mismatch_trials": -2.862742258547074,
+        "mismatch_ratio_ind": 0.06314446881829987,
+        "log2_mismatch_ind": -3.9851998240579722,
+        "mismatch_ratio_acad": 0.4482502810037594,
+        "log2_mismatch_acad": -1.1576236073818815,
+        "sites_per_1k_deaths": 17.525992998516532
+      },
+      {
+        "cancer_code": 6,
+        "tumor": "Oesophagus",
+        "global_inc": 494147,
+        "global_deaths": 441843,
+        "mir": 0.8941529544852038,
+        "death_share_25_pct": 5.096770971119532,
+        "hic_death_share_pct": 19.073969713223928,
+        "lmic_death_share_pct": 80.92603028677607,
+        "lmic_nochn_death_share_pct": 41.985727962194716,
+        "trials_frac": 974.8191031191044,
+        "trials_any": 1319,
+        "trials_single": 803,
+        "sites_all": 7399.513247863244,
+        "sites_ind": 3372.4386613386605,
+        "sites_acad": 4027.0745865245863,
+        "sites_p3": 3663.1499999999996,
+        "site_share_25_pct": 1.2259760401787465,
+        "trial_share_25_pct": 2.340052578422164,
+        "ind_share_within_pct": 45.57649332288876,
+        "hic_site_share_pct": 75.259418979536,
+        "mismatch_ratio_sites": 0.24053975490082782,
+        "log2_mismatch_sites": -2.0556527416053787,
+        "mismatch_ratio_trials": 0.45912453035105866,
+        "log2_mismatch_trials": -1.1230425796952979,
+        "mismatch_ratio_ind": 0.21483232787160328,
+        "log2_mismatch_ind": -2.218716989130419,
+        "mismatch_ratio_acad": 0.2673289288053697,
+        "log2_mismatch_acad": -1.9033121286652233,
+        "sites_per_1k_deaths": 16.74692876850656
       },
       {
         "cancer_code": 1,
@@ -1320,26 +1507,26 @@
         "hic_death_share_pct": 16.981511254019292,
         "lmic_death_share_pct": 83.0184887459807,
         "lmic_nochn_death_share_pct": 72.35241982026548,
-        "trials_frac": 227.07047258297266,
+        "trials_frac": 228.08013375513383,
         "trials_any": 308,
-        "trials_single": 175,
-        "sites_all": 1719.7720418470415,
-        "sites_ind": 219.45595238095237,
-        "sites_acad": 1500.3160894660896,
+        "trials_single": 177,
+        "sites_all": 1720.8353202353198,
+        "sites_ind": 219.51923076923075,
+        "sites_acad": 1501.3160894660896,
         "sites_p3": 674.75,
-        "site_share_25_pct": 0.28292797571877215,
-        "trial_share_25_pct": 0.5385283353088409,
-        "ind_share_within_pct": 12.760758230797604,
-        "hic_site_share_pct": 89.94828021038145,
-        "mismatch_ratio_sites": 0.12638739833045623,
-        "log2_mismatch_sites": -2.9840754705533565,
-        "mismatch_ratio_trials": 0.2405672152214816,
-        "log2_mismatch_trials": -2.055488051127245,
-        "mismatch_ratio_ind": 0.031542262313303385,
-        "log2_mismatch_ind": -4.986570051170247,
-        "mismatch_ratio_acad": 0.22562409528166974,
-        "log2_mismatch_acad": -2.148006947863799,
-        "sites_per_1k_deaths": 8.86188083233903
+        "site_share_25_pct": 0.28511373667869855,
+        "trial_share_25_pct": 0.5475062023024004,
+        "ind_share_within_pct": 12.75655073951016,
+        "hic_site_share_pct": 89.9544910175933,
+        "mismatch_ratio_sites": 0.1273638045709334,
+        "log2_mismatch_sites": -2.9729727575235243,
+        "mismatch_ratio_trials": 0.2445777385675389,
+        "log2_mismatch_trials": -2.031634998952513,
+        "mismatch_ratio_ind": 0.03183839360674909,
+        "log2_mismatch_ind": -4.9730886426507315,
+        "mismatch_ratio_acad": 0.2269088443648102,
+        "log2_mismatch_acad": -2.1398152519741744,
+        "sites_per_1k_deaths": 8.867359841265355
       },
       {
         "cancer_code": 14,
@@ -1351,285 +1538,936 @@
         "hic_death_share_pct": 23.71457573748757,
         "lmic_death_share_pct": 76.28542426251244,
         "lmic_nochn_death_share_pct": 58.559827643354325,
-        "trials_frac": 55.818253968254005,
+        "trials_frac": 55.82374847374851,
         "trials_any": 89,
         "trials_single": 40,
-        "sites_all": 665.8873015873016,
-        "sites_ind": 2.2142857142857144,
+        "sites_all": 665.9422466422467,
+        "sites_ind": 2.269230769230769,
         "sites_acad": 663.6730158730159,
         "sites_p3": 220.53571428571425,
-        "site_share_25_pct": 0.10954832484227997,
-        "trial_share_25_pct": 0.1323805382859102,
-        "ind_share_within_pct": 0.33253160242092544,
-        "hic_site_share_pct": 97.3418925458095,
-        "mismatch_ratio_sites": 0.09836788027000518,
-        "log2_mismatch_sites": -3.3456688756310333,
-        "mismatch_ratio_trials": 0.11886984998570638,
-        "log2_mismatch_trials": -3.0725452569437244,
-        "mismatch_ratio_ind": 0.0006397331011611468,
-        "log2_mismatch_ind": -10.61024224622261,
-        "mismatch_ratio_acad": 0.2006210788150969,
-        "log2_mismatch_acad": -2.317454900181634,
-        "sites_per_1k_deaths": 6.8972416886321435
+        "site_share_25_pct": 0.11033553305171252,
+        "trial_share_25_pct": 0.13400486934982128,
+        "ind_share_within_pct": 0.3407548898830909,
+        "hic_site_share_pct": 97.34211185891188,
+        "mismatch_ratio_sites": 0.09907474642249554,
+        "log2_mismatch_sites": -3.335338820091951,
+        "mismatch_ratio_trials": 0.12032840267324128,
+        "log2_mismatch_trials": -3.054950874157599,
+        "mismatch_ratio_ind": 0.0006615717152320041,
+        "log2_mismatch_ind": -10.561814824554805,
+        "mismatch_ratio_acad": 0.20162906462531743,
+        "log2_mismatch_acad": -2.31022447803127,
+        "sites_per_1k_deaths": 6.897810807945048
       }
     ]
   },
-  "inequality_pooled": {
+  "inequality_2010_2025": {
     "all_global": {
       "n_countries": 179,
-      "gini": 0.7310827113287994,
+      "gini": 0.7357789490129574,
       "gini_ci95": [
-        0.5324624853225515,
-        0.7720916214973325
+        0.5435855524295391,
+        0.775105195278889
       ],
-      "ci_mortality_weighted": 0.7060346846137067,
+      "ci_mortality_weighted": 0.7105059527299818,
       "ci_mortality_weighted_ci95": [
-        0.4922179669937535,
-        0.7558163180234092
+        0.4981352977752418,
+        0.760156294150843
       ],
-      "ci_trials_pop_weighted": 0.8274775968236328,
+      "ci_analytic_hc3_se": 0.38192858196585444,
+      "ci_analytic_hc3_ci95": [
+        -0.03807406792309287,
+        1.4590859733830566
+      ],
+      "ci_analytic_delta_se": 0.04474072521096747,
+      "ci_analytic_delta_ci95": [
+        0.6228141313164857,
+        0.798197774143478
+      ],
+      "ci_trials_pop_weighted": 0.8301336487839067,
       "ci_trials_pop_weighted_ci95": [
-        0.6694018312899679,
-        0.876207153250771
+        0.6752382808999883,
+        0.8776885825435181
       ],
       "ci_mortality_pop_weighted": 0.31026065621995147,
       "ci_mortality_pop_weighted_ci95": [
         0.21540316719766436,
         0.3634363897174295
       ],
-      "kakwani_k": 0.5172169406036813,
+      "kakwani_k": 0.5198729925639552,
       "kakwani_k_ci95": [
-        0.3910022921312429,
-        0.5769902081313623
+        0.3925658660061541,
+        0.5789320784156001
+      ],
+      "ci_stratified_boot_ci95": [
+        0.5000125121258866,
+        0.7542305088425093
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5415812603046912,
+        0.772211179970336
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.393227868575558,
+        0.5845585013490069
       ]
     },
     "excl_china": {
       "n_countries": 178,
-      "gini": 0.7294805369903715,
+      "gini": 0.7306322392272646,
       "gini_ci95": [
-        0.5659635175225393,
-        0.780421033744362
+        0.5743438571619237,
+        0.7830004912254555
       ],
-      "ci_mortality_weighted": 0.6987427108489926,
+      "ci_mortality_weighted": 0.7002155586043572,
       "ci_mortality_weighted_ci95": [
-        0.4976549407027163,
-        0.7580039302180724
+        0.5099850086883726,
+        0.7620285919686596
       ],
-      "ci_trials_pop_weighted": 0.8446060236685697,
+      "ci_analytic_hc3_se": 0.3725483816940872,
+      "ci_analytic_hc3_ci95": [
+        -0.029979269516053675,
+        1.4304103867247682
+      ],
+      "ci_analytic_delta_se": 0.047294881621129825,
+      "ci_analytic_delta_ci95": [
+        0.6075175906269428,
+        0.7929135265817717
+      ],
+      "ci_trials_pop_weighted": 0.8453902860368484,
       "ci_trials_pop_weighted_ci95": [
-        0.7193228939531302,
-        0.8840887125900869
+        0.729009326149637,
+        0.8851559930877833
       ],
       "ci_mortality_pop_weighted": 0.3310316463995498,
       "ci_mortality_pop_weighted_ci95": [
-        0.262685942217226,
-        0.3771808034646521
+        0.26434189003607395,
+        0.37574154692615475
       ],
-      "kakwani_k": 0.51357437726902,
+      "kakwani_k": 0.5143586396372986,
       "kakwani_k_ci95": [
-        0.3949022066808932,
-        0.5978073355226778
+        0.39746093132059346,
+        0.6067655225208904
+      ],
+      "ci_stratified_boot_ci95": [
+        0.5003837671756893,
+        0.7631052198414247
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5689823114382115,
+        0.7831969630349281
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.39291290399952983,
+        0.6004109905830533
       ]
     },
     "industry_global": {
       "n_countries": 179,
-      "gini": 0.6469892960710366,
+      "gini": 0.6497948499257338,
       "gini_ci95": [
-        0.5149387417729374,
-        0.7041343436686744
+        0.5144476989797264,
+        0.7128603262145227
       ],
-      "ci_mortality_weighted": 0.604640009963243,
+      "ci_mortality_weighted": 0.6067874062643527,
       "ci_mortality_weighted_ci95": [
-        0.45545143903092905,
-        0.6680659304597164
+        0.46142101763844096,
+        0.670664974767084
       ],
-      "ci_trials_pop_weighted": 0.7708949989735067,
+      "ci_analytic_hc3_se": 0.16596334354286715,
+      "ci_analytic_hc3_ci95": [
+        0.28149925292033307,
+        0.9320755596083723
+      ],
+      "ci_analytic_delta_se": 0.04230049588407156,
+      "ci_analytic_delta_ci95": [
+        0.5238784343315724,
+        0.6896963781971329
+      ],
+      "ci_trials_pop_weighted": 0.7721889950305955,
       "ci_trials_pop_weighted_ci95": [
-        0.6317930146875629,
-        0.8396178823272322
+        0.6316158175119532,
+        0.8475808801635352
       ],
       "ci_mortality_pop_weighted": 0.31026065621995147,
       "ci_mortality_pop_weighted_ci95": [
-        0.21258194307336636,
-        0.36088135433876584
+        0.21274160988211108,
+        0.36248964347332946
       ],
-      "kakwani_k": 0.4606343427535552,
+      "kakwani_k": 0.461928338810644,
       "kakwani_k_ci95": [
-        0.36699870868686885,
-        0.5427300109141338
+        0.3679185266317744,
+        0.5569083411954929
+      ],
+      "ci_stratified_boot_ci95": [
+        0.4467932700805821,
+        0.6614927327987445
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5109560468009575,
+        0.7014247826352532
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.362393543073399,
+        0.5434595653393345
       ]
     },
     "academic_global": {
       "n_countries": 179,
-      "gini": 0.8461534778921507,
+      "gini": 0.8501798309415316,
       "gini_ci95": [
-        0.5980874221440234,
-        0.8671366051336197
+        0.6008999524396472,
+        0.8710558956658373
       ],
-      "ci_mortality_weighted": 0.8192326103731995,
+      "ci_mortality_weighted": 0.8245865775149835,
       "ci_mortality_weighted_ci95": [
-        0.5298018733073369,
-        0.8502265947101676
+        0.5243454867659544,
+        0.854924792173539
       ],
-      "ci_trials_pop_weighted": 0.8906469174294515,
+      "ci_analytic_hc3_se": 0.6241715228385275,
+      "ci_analytic_hc3_ci95": [
+        -0.3987896072485305,
+        2.0479627622784973
+      ],
+      "ci_analytic_delta_se": 0.0240318132777755,
+      "ci_analytic_delta_ci95": [
+        0.7774842234905434,
+        0.8716889315394233
+      ],
+      "ci_trials_pop_weighted": 0.8938673061517234,
       "ci_trials_pop_weighted_ci95": [
-        0.689763752788552,
-        0.9195522516406218
-      ],
-      "ci_mortality_pop_weighted": 0.31026065621995147,
-      "ci_mortality_pop_weighted_ci95": [
-        0.21193252064749832,
-        0.36191414181954623
-      ],
-      "kakwani_k": 0.5803862612095,
-      "kakwani_k_ci95": [
-        0.41648324758168925,
-        0.6379147098318801
-      ]
-    },
-    "phase3_global": {
-      "n_countries": 179,
-      "gini": 0.711477152526081,
-      "gini_ci95": [
-        0.539585958385034,
-        0.7535926897164759
-      ],
-      "ci_mortality_weighted": 0.6788714876903906,
-      "ci_mortality_weighted_ci95": [
-        0.476873633625682,
-        0.7274069432604209
-      ],
-      "ci_trials_pop_weighted": 0.812613405704337,
-      "ci_trials_pop_weighted_ci95": [
-        0.6696780647840935,
-        0.8611229281391779
-      ],
-      "ci_mortality_pop_weighted": 0.31026065621995147,
-      "ci_mortality_pop_weighted_ci95": [
-        0.2106238664118782,
-        0.3623913184954439
-      ],
-      "kakwani_k": 0.5023527494843856,
-      "kakwani_k_ci95": [
-        0.38460288553546484,
-        0.5753491029637827
-      ]
-    },
-    "phase3_excl_china": {
-      "n_countries": 178,
-      "gini": 0.6921080443066274,
-      "gini_ci95": [
-        0.5260233845201383,
-        0.7517996148586755
-      ],
-      "ci_mortality_weighted": 0.6605335218172648,
-      "ci_mortality_weighted_ci95": [
-        0.4530723150965079,
-        0.7295731175438287
-      ],
-      "ci_trials_pop_weighted": 0.8266430686886131,
-      "ci_trials_pop_weighted_ci95": [
-        0.7024939530870747,
-        0.8697578082664532
-      ],
-      "ci_mortality_pop_weighted": 0.3310316463995498,
-      "ci_mortality_pop_weighted_ci95": [
-        0.2688192623475486,
-        0.3764678406206558
-      ],
-      "kakwani_k": 0.49561142228906335,
-      "kakwani_k_ci95": [
-        0.3704963092237326,
-        0.5864709742542544
-      ]
-    },
-    "phase1_global": {
-      "n_countries": 179,
-      "gini": 0.7472277057118767,
-      "gini_ci95": [
-        0.498668139266987,
-        0.8066547097760475
-      ],
-      "ci_mortality_weighted": 0.7105876801872784,
-      "ci_mortality_weighted_ci95": [
-        0.44255541981453095,
-        0.7779639171565371
-      ],
-      "ci_trials_pop_weighted": 0.830612861915381,
-      "ci_trials_pop_weighted_ci95": [
-        0.626308874336553,
-        0.8915559205730466
+        0.6731999014410248,
+        0.9215319887201957
       ],
       "ci_mortality_pop_weighted": 0.31026065621995147,
       "ci_mortality_pop_weighted_ci95": [
         0.2108124413591976,
         0.3602409246468018
       ],
-      "kakwani_k": 0.5203522056954295,
+      "kakwani_k": 0.5836066499317719,
       "kakwani_k_ci95": [
-        0.36641558541183883,
-        0.5978584182699339
+        0.4079696295947333,
+        0.6375431845803916
+      ],
+      "ci_stratified_boot_ci95": [
+        0.5469361881820934,
+        0.8529220072562059
+      ],
+      "gini_stratified_boot_ci95": [
+        0.6150883297133823,
+        0.8695016647078226
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.4262880164970897,
+        0.6384769358326378
       ]
     },
-    "multinational_global": {
+    "academic_excl_unknown": {
       "n_countries": 179,
-      "gini": 0.7374660289066783,
+      "gini": 0.8502159919088196,
       "gini_ci95": [
-        0.5847917639773055,
-        0.7758556324397579
+        0.6037354245274954,
+        0.8725526642707313
       ],
-      "ci_mortality_weighted": 0.6988514906488256,
+      "ci_mortality_weighted": 0.824637348489655,
       "ci_mortality_weighted_ci95": [
-        0.5217553353275742,
-        0.7487496444377875
+        0.5316378540237411,
+        0.8548214282520278
       ],
-      "ci_trials_pop_weighted": 0.8252625577761888,
+      "ci_analytic_hc3_se": 0.6242010291004777,
+      "ci_analytic_hc3_ci95": [
+        -0.39879666854728124,
+        2.0480713655265914
+      ],
+      "ci_analytic_delta_se": 0.024020009337949646,
+      "ci_analytic_delta_ci95": [
+        0.7775581301872737,
+        0.8717165667920362
+      ],
+      "ci_trials_pop_weighted": 0.8938970689620451,
       "ci_trials_pop_weighted_ci95": [
-        0.7067725434925402,
-        0.8717898928031432
-      ],
-      "ci_mortality_pop_weighted": 0.31026065621995147,
-      "ci_mortality_pop_weighted_ci95": [
-        0.2078705689039846,
-        0.3635743390204132
-      ],
-      "kakwani_k": 0.5150019015562374,
-      "kakwani_k_ci95": [
-        0.40354233328192096,
-        0.5912311787192199
-      ]
-    },
-    "domestic_global": {
-      "n_countries": 179,
-      "gini": 0.7684514686371229,
-      "gini_ci95": [
-        0.4319662086141085,
-        0.8360062571694054
-      ],
-      "ci_mortality_weighted": 0.7200686157653787,
-      "ci_mortality_weighted_ci95": [
-        0.3040802994507578,
-        0.8127116461857105
-      ],
-      "ci_trials_pop_weighted": 0.831805157187737,
-      "ci_trials_pop_weighted_ci95": [
-        0.5146440331785507,
-        0.9028312764342187
+        0.6825182281922918,
+        0.923774770734819
       ],
       "ci_mortality_pop_weighted": 0.31026065621995147,
       "ci_mortality_pop_weighted_ci95": [
         0.20930377904716826,
         0.3645317451222721
       ],
-      "kakwani_k": 0.5215445009677855,
+      "kakwani_k": 0.5836364127420937,
       "kakwani_k_ci95": [
-        0.26048974712974604,
-        0.6077928079720704
+        0.42146499189299574,
+        0.644109231746468
+      ],
+      "ci_stratified_boot_ci95": [
+        0.5269712423795782,
+        0.8510561714305555
+      ],
+      "gini_stratified_boot_ci95": [
+        0.6034384412410014,
+        0.86846907582946
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.4192878627883676,
+        0.6380495668233472
+      ]
+    },
+    "phase3_global": {
+      "n_countries": 179,
+      "gini": 0.7151932029908665,
+      "gini_ci95": [
+        0.5256346827580363,
+        0.756828577411369
+      ],
+      "ci_mortality_weighted": 0.6823214386306451,
+      "ci_mortality_weighted_ci95": [
+        0.45909542452704416,
+        0.7332053260394145
+      ],
+      "ci_analytic_hc3_se": 0.3374117021421891,
+      "ci_analytic_hc3_ci95": [
+        0.020994502431954443,
+        1.3436483748293355
+      ],
+      "ci_analytic_delta_se": 0.049483862966236185,
+      "ci_analytic_delta_ci95": [
+        0.5853330672168221,
+        0.7793098100444679
+      ],
+      "ci_trials_pop_weighted": 0.8146296051479761,
+      "ci_trials_pop_weighted_ci95": [
+        0.6634891742338378,
+        0.8631604483562256
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.2160054330578214,
+        0.3608996467068545
+      ],
+      "kakwani_k": 0.5043689489280246,
+      "kakwani_k_ci95": [
+        0.37155906610874906,
+        0.5760401616445467
+      ],
+      "ci_stratified_boot_ci95": [
+        0.4754079476030106,
+        0.7344564476436786
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5423524842615253,
+        0.7590987723030668
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.38801847678069196,
+        0.5753368469954668
+      ]
+    },
+    "phase3_strict_global": {
+      "n_countries": 179,
+      "gini": 0.7061743460483909,
+      "gini_ci95": [
+        0.540634472625547,
+        0.7469315758046483
+      ],
+      "ci_mortality_weighted": 0.6715469946371027,
+      "ci_mortality_weighted_ci95": [
+        0.4737565650667219,
+        0.7214336598776199
+      ],
+      "ci_analytic_hc3_se": 0.311238168785554,
+      "ci_analytic_hc3_ci95": [
+        0.06152018381741686,
+        1.2815738054567885
+      ],
+      "ci_analytic_delta_se": 0.04913917985523854,
+      "ci_analytic_delta_ci95": [
+        0.5752342021208351,
+        0.7678597871533702
+      ],
+      "ci_trials_pop_weighted": 0.8086107684401567,
+      "ci_trials_pop_weighted_ci95": [
+        0.6594971690022655,
+        0.8587377835137752
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21508367412148321,
+        0.35790098327820996
+      ],
+      "kakwani_k": 0.4983501122202052,
+      "kakwani_k_ci95": [
+        0.38175383677156105,
+        0.5664173518762308
+      ],
+      "ci_stratified_boot_ci95": [
+        0.4748086386016591,
+        0.721063138444444
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5409167257484215,
+        0.7426851938385395
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.38628339684320484,
+        0.5622549495417359
+      ]
+    },
+    "phase3_excl_china": {
+      "n_countries": 178,
+      "gini": 0.6932558473667181,
+      "gini_ci95": [
+        0.5291585060481299,
+        0.7594990972151888
+      ],
+      "ci_mortality_weighted": 0.6619585501557238,
+      "ci_mortality_weighted_ci95": [
+        0.46224635358262145,
+        0.7379238881779254
+      ],
+      "ci_analytic_hc3_se": 0.3221382451519027,
+      "ci_analytic_hc3_ci95": [
+        0.030567589657994887,
+        1.2933495106534534
+      ],
+      "ci_analytic_delta_se": 0.053158323342975614,
+      "ci_analytic_delta_ci95": [
+        0.5577682364034919,
+        0.7661488639079563
+      ],
+      "ci_trials_pop_weighted": 0.8273507138826603,
+      "ci_trials_pop_weighted_ci95": [
+        0.7128697511487883,
+        0.8747257508309808
+      ],
+      "ci_mortality_pop_weighted": 0.3310316463995498,
+      "ci_mortality_pop_weighted_ci95": [
+        0.26534579673408926,
+        0.3808771602110886
+      ],
+      "kakwani_k": 0.49631906748311055,
+      "kakwani_k_ci95": [
+        0.37384459553197846,
+        0.5908018740511064
+      ],
+      "ci_stratified_boot_ci95": [
+        0.4569573132156561,
+        0.7315729756163204
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5245653662273104,
+        0.7518218885093152
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.3757028202111013,
+        0.5848263875559273
+      ]
+    },
+    "phase1_global": {
+      "n_countries": 179,
+      "gini": 0.7513209318124898,
+      "gini_ci95": [
+        0.5227814237942371,
+        0.8045849696546443
+      ],
+      "ci_mortality_weighted": 0.715948535897569,
+      "ci_mortality_weighted_ci95": [
+        0.4652611376685552,
+        0.7751416145252945
+      ],
+      "ci_analytic_hc3_se": 0.3844228897605988,
+      "ci_analytic_hc3_ci95": [
+        -0.03752032803320471,
+        1.4694173998283424
+      ],
+      "ci_analytic_delta_se": 0.05363482481182599,
+      "ci_analytic_delta_ci95": [
+        0.6108242792663899,
+        0.8210727925287479
+      ],
+      "ci_trials_pop_weighted": 0.8337421275022605,
+      "ci_trials_pop_weighted_ci95": [
+        0.6505710541369318,
+        0.8906723123399605
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21485579926351306,
+        0.36221280871523803
+      ],
+      "kakwani_k": 0.523481471282309,
+      "kakwani_k_ci95": [
+        0.3729591005921261,
+        0.5903194485753538
+      ],
+      "ci_stratified_boot_ci95": [
+        0.4677116211894565,
+        0.7715665622928853
+      ],
+      "gini_stratified_boot_ci95": [
+        0.531656390739024,
+        0.8029506518479541
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.38393276406482313,
+        0.5893074783104011
+      ]
+    },
+    "multinational_global": {
+      "n_countries": 179,
+      "gini": 0.7395302073722048,
+      "gini_ci95": [
+        0.5776790802095602,
+        0.7759193826704575
+      ],
+      "ci_mortality_weighted": 0.7010805619099715,
+      "ci_mortality_weighted_ci95": [
+        0.5110008236737346,
+        0.7491009257137587
+      ],
+      "ci_analytic_hc3_se": 0.31382715858878824,
+      "ci_analytic_hc3_ci95": [
+        0.08597933107594646,
+        1.3161817927439963
+      ],
+      "ci_analytic_delta_se": 0.046134664770998035,
+      "ci_analytic_delta_ci95": [
+        0.6106566189588152,
+        0.7915045048611276
+      ],
+      "ci_trials_pop_weighted": 0.8265433794663516,
+      "ci_trials_pop_weighted_ci95": [
+        0.6930757614501835,
+        0.8714336989603948
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21677024802222997,
+        0.36230871735923686
+      ],
+      "kakwani_k": 0.5162827232464001,
+      "kakwani_k_ci95": [
+        0.4016721388824538,
+        0.5886183322819056
+      ],
+      "ci_stratified_boot_ci95": [
+        0.5286926097893451,
+        0.7483028369408137
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5845874544938834,
+        0.7739793534375788
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.4086898160143761,
+        0.58559774990479
+      ]
+    },
+    "domestic_global": {
+      "n_countries": 179,
+      "gini": 0.7749624257397305,
+      "gini_ci95": [
+        0.4299152077773248,
+        0.831001878646625
+      ],
+      "ci_mortality_weighted": 0.7292463780873115,
+      "ci_mortality_weighted_ci95": [
+        0.30305345374755427,
+        0.8087139087093551
+      ],
+      "ci_analytic_hc3_se": 0.5192020506783643,
+      "ci_analytic_hc3_ci95": [
+        -0.2883896412422826,
+        1.7468823974169057
+      ],
+      "ci_analytic_delta_se": 0.08389258836038646,
+      "ci_analytic_delta_ci95": [
+        0.564816904900954,
+        0.893675851273669
+      ],
+      "ci_trials_pop_weighted": 0.8372721510957165,
+      "ci_trials_pop_weighted_ci95": [
+        0.5134555512893033,
+        0.8988419129727047
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21778240874233618,
+        0.36635915684906817
+      ],
+      "kakwani_k": 0.527011494875765,
+      "kakwani_k_ci95": [
+        0.26041927116013897,
+        0.5980374266680207
+      ],
+      "ci_stratified_boot_ci95": [
+        0.2955991229253493,
+        0.8102359442378303
+      ],
+      "gini_stratified_boot_ci95": [
+        0.4185118000093879,
+        0.8329678896201413
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.254830496109488,
+        0.59786417954284
+      ]
+    },
+    "unique_trials_global": {
+      "n_countries": 179,
+      "gini": 0.621467232082725,
+      "gini_ci95": [
+        0.4902011027968649,
+        0.7248525760148653
+      ],
+      "ci_mortality_weighted": 0.5754478789145462,
+      "ci_mortality_weighted_ci95": [
+        0.44291378599294845,
+        0.681874871871497
+      ],
+      "ci_analytic_hc3_se": 0.10472174956077314,
+      "ci_analytic_hc3_ci95": [
+        0.3701932497754307,
+        0.7807025080536614
+      ],
+      "ci_analytic_delta_se": 0.049668886080178345,
+      "ci_analytic_delta_ci95": [
+        0.4780968621973965,
+        0.6727988956316956
+      ],
+      "ci_trials_pop_weighted": 0.749819705285169,
+      "ci_trials_pop_weighted_ci95": [
+        0.6061506241807875,
+        0.852500216485361
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.2132426606450878,
+        0.36226222025158666
+      ],
+      "kakwani_k": 0.4395590490652175,
+      "kakwani_k_ci95": [
+        0.3538556693324569,
+        0.5552564999683476
+      ],
+      "ci_stratified_boot_ci95": [
+        0.44427016627289634,
+        0.6606854614481358
+      ],
+      "gini_stratified_boot_ci95": [
+        0.4871261503421287,
+        0.7068830850501837
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.3499997566771658,
+        0.5370419408781701
+      ]
+    },
+    "sw_enroll_global": {
+      "n_countries": 179,
+      "gini": 0.6950921326104595,
+      "gini_ci95": [
+        0.48821982708002143,
+        0.79696725917481
+      ],
+      "ci_mortality_weighted": 0.6214451127158248,
+      "ci_mortality_weighted_ci95": [
+        0.37772622345416024,
+        0.7356620093617429
+      ],
+      "ci_analytic_hc3_se": 0.2320602374239749,
+      "ci_analytic_hc3_ci95": [
+        0.1666070473648339,
+        1.0762831780668156
+      ],
+      "ci_analytic_delta_se": 0.08503588081609205,
+      "ci_analytic_delta_ci95": [
+        0.4547747863162843,
+        0.7881154391153651
+      ],
+      "ci_trials_pop_weighted": 0.7678938115928925,
+      "ci_trials_pop_weighted_ci95": [
+        0.5688975470687228,
+        0.8566422401098576
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21292249203460303,
+        0.3596002965818996
+      ],
+      "kakwani_k": 0.457633155372941,
+      "kakwani_k_ci95": [
+        0.3129585728028637,
+        0.5605792446040517
+      ],
+      "ci_stratified_boot_ci95": [
+        0.38204493881152113,
+        0.7348394980455816
+      ],
+      "gini_stratified_boot_ci95": [
+        0.48689119201024167,
+        0.8011818333088166
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.30495955130477054,
+        0.5590448886347846
+      ]
+    }
+  },
+  "inequality_pooled": {
+    "all_global": {
+      "n_countries": 179,
+      "gini": 0.7310827113287994,
+      "gini_ci95": [
+        0.5309641983712261,
+        0.7708139687869221
+      ],
+      "ci_mortality_weighted": 0.7060346846137067,
+      "ci_mortality_weighted_ci95": [
+        0.48763913655924646,
+        0.7552133741716015
+      ],
+      "ci_analytic_hc3_se": 0.3765679831622081,
+      "ci_analytic_hc3_ci95": [
+        -0.0320385623842212,
+        1.4441079316116345
+      ],
+      "ci_analytic_delta_se": 0.04607407256156402,
+      "ci_analytic_delta_ci95": [
+        0.6157295023930411,
+        0.7963398668343722
+      ],
+      "ci_trials_pop_weighted": 0.8274775968236328,
+      "ci_trials_pop_weighted_ci95": [
+        0.6646764967542536,
+        0.8752784393034905
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21083872035162424,
+        0.36743428526718486
+      ],
+      "kakwani_k": 0.5172169406036813,
+      "kakwani_k_ci95": [
+        0.3883413239000106,
+        0.5837629977829261
+      ],
+      "ci_stratified_boot_ci95": [
+        0.49010976964743036,
+        0.7471989707349287
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5248040576801368,
+        0.7664149612211091
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.3952505969508895,
+        0.5703524326001427
+      ]
+    },
+    "excl_china": {
+      "n_countries": 178,
+      "gini": 0.7294805369903715,
+      "gini_ci95": [
+        0.5684866893239757,
+        0.7840675061523854
+      ],
+      "ci_mortality_weighted": 0.6987427108489926,
+      "ci_mortality_weighted_ci95": [
+        0.5017194247439447,
+        0.7605559099923915
+      ],
+      "ci_analytic_hc3_se": 0.3689993293034489,
+      "ci_analytic_hc3_ci95": [
+        -0.024495974585767244,
+        1.4219813962837526
+      ],
+      "ci_analytic_delta_se": 0.04747170825437782,
+      "ci_analytic_delta_ci95": [
+        0.6056981626704121,
+        0.7917872590275732
+      ],
+      "ci_trials_pop_weighted": 0.8446060236685697,
+      "ci_trials_pop_weighted_ci95": [
+        0.7188033270490033,
+        0.8832829737380643
+      ],
+      "ci_mortality_pop_weighted": 0.3310316463995498,
+      "ci_mortality_pop_weighted_ci95": [
+        0.26153348489712097,
+        0.37478178940982587
+      ],
+      "kakwani_k": 0.51357437726902,
+      "kakwani_k_ci95": [
+        0.393316097586095,
+        0.607745193395129
+      ],
+      "ci_stratified_boot_ci95": [
+        0.5152806348074106,
+        0.7509084735518181
+      ],
+      "gini_stratified_boot_ci95": [
+        0.579148613894543,
+        0.7779396504986175
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.40225688291582445,
+        0.5960189833189677
+      ]
+    },
+    "industry_global": {
+      "n_countries": 179,
+      "gini": 0.6469892960710366,
+      "gini_ci95": [
+        0.5016819688305891,
+        0.7050227697544534
+      ],
+      "ci_mortality_weighted": 0.604640009963243,
+      "ci_mortality_weighted_ci95": [
+        0.45237669856983115,
+        0.6672555868015326
+      ],
+      "ci_analytic_hc3_se": 0.1661833483460239,
+      "ci_analytic_hc3_ci95": [
+        0.278920647205036,
+        0.9303593727214496
+      ],
+      "ci_analytic_delta_se": 0.04285407617351051,
+      "ci_analytic_delta_ci95": [
+        0.5206460206631622,
+        0.6886339992633235
+      ],
+      "ci_trials_pop_weighted": 0.7708949989735067,
+      "ci_trials_pop_weighted_ci95": [
+        0.628183329979396,
+        0.8428703343633361
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21445595435410153,
+        0.36415819714536596
+      ],
+      "kakwani_k": 0.4606343427535552,
+      "kakwani_k_ci95": [
+        0.36223766735881446,
+        0.5440663142120356
+      ],
+      "ci_stratified_boot_ci95": [
+        0.45616816539664296,
+        0.663743412621365
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5136656843066799,
+        0.7047920709988228
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.3730985557269086,
+        0.5393995641650396
+      ]
+    },
+    "academic_global": {
+      "n_countries": 179,
+      "gini": 0.8461534778921507,
+      "gini_ci95": [
+        0.5897139002733769,
+        0.86891545724391
+      ],
+      "ci_mortality_weighted": 0.8192326103731995,
+      "ci_mortality_weighted_ci95": [
+        0.5177685397902353,
+        0.8463480808224364
+      ],
+      "ci_analytic_hc3_se": 0.6160890708415319,
+      "ci_analytic_hc3_ci95": [
+        -0.388301968476203,
+        2.026767189222602
+      ],
+      "ci_analytic_delta_se": 0.025368419811452332,
+      "ci_analytic_delta_ci95": [
+        0.769510507542753,
+        0.868954713203646
+      ],
+      "ci_trials_pop_weighted": 0.8906469174294515,
+      "ci_trials_pop_weighted_ci95": [
+        0.6607725285074368,
+        0.9209641179940466
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21269883673348286,
+        0.3631085490419073
+      ],
+      "kakwani_k": 0.5803862612095,
+      "kakwani_k_ci95": [
+        0.4130765938393214,
+        0.6309987749050741
+      ],
+      "ci_stratified_boot_ci95": [
+        0.520799774675466,
+        0.8496468384455791
+      ],
+      "gini_stratified_boot_ci95": [
+        0.6037498722925102,
+        0.8673417137506446
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.4084706845338497,
+        0.6380196930428614
+      ]
+    },
+    "phase3_global": {
+      "n_countries": 179,
+      "gini": 0.711477152526081,
+      "gini_ci95": [
+        0.5389886100168155,
+        0.7582508036485925
+      ],
+      "ci_mortality_weighted": 0.6788714876903906,
+      "ci_mortality_weighted_ci95": [
+        0.4646121887373325,
+        0.7362694372289621
+      ],
+      "ci_analytic_hc3_se": 0.33244679133622973,
+      "ci_analytic_hc3_ci95": [
+        0.02727577667138037,
+        1.330467198709401
+      ],
+      "ci_analytic_delta_se": 0.04975163028290191,
+      "ci_analytic_delta_ci95": [
+        0.5813582923359029,
+        0.7763846830448784
+      ],
+      "ci_trials_pop_weighted": 0.812613405704337,
+      "ci_trials_pop_weighted_ci95": [
+        0.674441129876618,
+        0.8603622529220455
+      ],
+      "ci_mortality_pop_weighted": 0.31026065621995147,
+      "ci_mortality_pop_weighted_ci95": [
+        0.21840765716221855,
+        0.3605242160491405
+      ],
+      "kakwani_k": 0.5023527494843856,
+      "kakwani_k_ci95": [
+        0.37723414782883213,
+        0.5714100451396323
+      ],
+      "ci_stratified_boot_ci95": [
+        0.48024027717077106,
+        0.7249396714844012
+      ],
+      "gini_stratified_boot_ci95": [
+        0.5457342141965955,
+        0.745326263994045
+      ],
+      "kakwani_k_stratified_boot_ci95": [
+        0.38525779286553885,
+        0.5643677004951708
       ]
     }
   },
   "annual_trends": {
     "ci_all": {
+      "df": 15,
       "val_start": 0.781621596961048,
       "val_end": 0.5994592583546844,
       "val_2010": 0.781621596961048,
@@ -1638,14 +2476,31 @@
       "delta": -0.18216233860636366,
       "slope_per_yr": -0.011334913047506369,
       "slope_se": 0.0010256436662070066,
-      "slope_p": 2.155540332540041e-28,
+      "slope_p": 1.3206159617915467e-08,
+      "slope_ci95_t": [
+        -0.01352102077374909,
+        -0.009148805321263647
+      ],
+      "slope_se_hac1": 0.0010658441635611109,
+      "slope_p_hac1": 2.2106992884220464e-08,
+      "slope_ci95_hac1": [
+        -0.013606706105565755,
+        -0.009063119989446982
+      ],
+      "slope_se_hac2": 0.001171915734056206,
+      "slope_p_hac2": 7.73395495306447e-08,
+      "slope_ci95_hac2": [
+        -0.013832792306294289,
+        -0.00883703378871845
+      ],
       "covid_shift": -0.043953772148453474,
       "covid_se": 0.02104250838918859,
-      "covid_p": 0.036724957410064415,
+      "covid_p": 0.056957063153097204,
       "post_covid_shift": -0.06408510348246423,
-      "post_covid_p": 0.0157899958025019
+      "post_covid_p": 0.031270261747207095
     },
     "ci_excl_china": {
+      "df": 15,
       "val_start": 0.7355032977510266,
       "val_end": 0.6591111505450843,
       "val_2010": 0.7355032977510266,
@@ -1654,14 +2509,97 @@
       "delta": -0.07639214720594234,
       "slope_per_yr": -0.004889371428000231,
       "slope_se": 0.0006162633109226673,
-      "slope_p": 2.1236926917220107e-15,
+      "slope_p": 9.535899327968184e-07,
+      "slope_ci95_t": [
+        -0.006202905582011234,
+        -0.0035758372739892277
+      ],
+      "slope_se_hac1": 0.0006469936427945053,
+      "slope_p_hac1": 1.7240992992627897e-06,
+      "slope_ci95_hac1": [
+        -0.006268405733914351,
+        -0.0035103371220861113
+      ],
+      "slope_se_hac2": 0.0006516552173138763,
+      "slope_p_hac2": 1.8797819353180153e-06,
+      "slope_ci95_hac2": [
+        -0.006278341644805254,
+        -0.0035004012111952074
+      ],
       "covid_shift": -0.025979920976556437,
       "covid_se": 0.017677533895219397,
-      "covid_p": 0.14165452788802624,
+      "covid_p": 0.16543702018183523,
       "post_covid_shift": -0.0343787737680475,
-      "post_covid_p": 0.16152264668438654
+      "post_covid_p": 0.18493317816648855
+    },
+    "ci_all_tv_gdp": {
+      "df": 15,
+      "val_start": 0.758513272138974,
+      "val_end": 0.5990809070493273,
+      "val_2010": 0.758513272138974,
+      "val_2025": 0.6309993935234893,
+      "val_2026": 0.5990809070493273,
+      "delta": -0.15943236508964675,
+      "slope_per_yr": -0.00968211721685398,
+      "slope_se": 0.0012304221288523209,
+      "slope_p": 1.0547283988944674e-06,
+      "slope_ci95_t": [
+        -0.012304699904242393,
+        -0.007059534529465566
+      ],
+      "slope_se_hac1": 0.0013208469068147816,
+      "slope_p_hac1": 2.4843312244327964e-06,
+      "slope_ci95_hac1": [
+        -0.012497435756137784,
+        -0.006866798677570176
+      ],
+      "slope_se_hac2": 0.0014157704332618212,
+      "slope_p_hac2": 5.611930620158564e-06,
+      "slope_ci95_hac2": [
+        -0.012699760463446215,
+        -0.006664473970261745
+      ],
+      "covid_shift": -0.054145894963259555,
+      "covid_se": 0.019822971357674572,
+      "covid_p": 0.017133567498790404,
+      "post_covid_shift": -0.07000920525247839,
+      "post_covid_p": 0.019097339084340175
+    },
+    "ci_excl_china_tv_gdp": {
+      "df": 15,
+      "val_start": 0.6962437336579276,
+      "val_end": 0.6585740831623644,
+      "val_2010": 0.6962437336579276,
+      "val_2025": 0.6598340521905304,
+      "val_2026": 0.6585740831623644,
+      "delta": -0.037669650495563145,
+      "slope_per_yr": -0.00204388810959482,
+      "slope_se": 0.0010576277662868838,
+      "slope_p": 0.0724040318889051,
+      "slope_ci95_t": [
+        -0.004298168331417921,
+        0.00021039211222828027
+      ],
+      "slope_se_hac1": 0.00113485295105595,
+      "slope_p_hac1": 0.09183550716323982,
+      "slope_ci95_hac1": [
+        -0.004462769916399681,
+        0.0003749936972100411
+      ],
+      "slope_se_hac2": 0.0011409356562672108,
+      "slope_p_hac2": 0.09342108907310229,
+      "slope_ci95_hac2": [
+        -0.004475734895657994,
+        0.0003879586764683543
+      ],
+      "covid_shift": -0.040520708645841536,
+      "covid_se": 0.01653113836094694,
+      "covid_p": 0.029148565872604566,
+      "post_covid_shift": -0.052367257497581816,
+      "post_covid_p": 0.047772338900731896
     },
     "ci_p3": {
+      "df": 15,
       "val_start": 0.7468857479329069,
       "val_end": 0.5891673572093942,
       "val_2010": 0.7468857479329069,
@@ -1670,14 +2608,31 @@
       "delta": -0.15771839072351268,
       "slope_per_yr": -0.009838899696758245,
       "slope_se": 0.0013998290774997826,
-      "slope_p": 2.085509082658638e-12,
+      "slope_p": 4.0805003814942155e-06,
+      "slope_ci95_t": [
+        -0.012822564747855883,
+        -0.0068552346456606066
+      ],
+      "slope_se_hac1": 0.0010065115468765816,
+      "slope_p_hac1": 6.733245724153021e-08,
+      "slope_ci95_hac1": [
+        -0.011984228275948547,
+        -0.007693571117567943
+      ],
+      "slope_se_hac2": 0.0009562187424737086,
+      "slope_p_hac2": 3.428757196280155e-08,
+      "slope_ci95_hac2": [
+        -0.011877031700859138,
+        -0.007800767692657352
+      ],
       "covid_shift": -0.03813170638872765,
       "covid_se": 0.04820439632373188,
-      "covid_p": 0.4289194307613604,
+      "covid_p": 0.4431127603351732,
       "post_covid_shift": -0.03571110151314119,
-      "post_covid_p": 0.611515271955789
+      "post_covid_p": 0.6200232197562984
     },
     "ci_p3_excl_china": {
+      "df": 15,
       "val_start": 0.6970131116629605,
       "val_end": 0.6197573211129993,
       "val_2010": 0.6970131116629605,
@@ -1686,14 +2641,31 @@
       "delta": -0.07725579054996123,
       "slope_per_yr": -0.005236371510482743,
       "slope_se": 0.001240764070278684,
-      "slope_p": 2.4399931572857284e-05,
+      "slope_p": 0.0007418959438814613,
+      "slope_ci95_t": [
+        -0.00788099752422458,
+        -0.002591745496740906
+      ],
+      "slope_se_hac1": 0.0009592704117164134,
+      "slope_p_hac1": 6.597402072986986e-05,
+      "slope_ci95_hac1": [
+        -0.007281007993604197,
+        -0.003191735027361289
+      ],
+      "slope_se_hac2": 0.0007990911626568347,
+      "slope_p_hac2": 9.151192935814939e-06,
+      "slope_ci95_hac2": [
+        -0.006939594005988124,
+        -0.0035331490149773616
+      ],
       "covid_shift": -0.03157470465220186,
       "covid_se": 0.04569831626932678,
-      "covid_p": 0.48960448516271116,
+      "covid_p": 0.5017562897279273,
       "post_covid_shift": -0.026831783126659528,
-      "post_covid_p": 0.6878610731347062
+      "post_covid_p": 0.6943878783843004
     },
     "ci_ind": {
+      "df": 15,
       "val_start": 0.6551217730718973,
       "val_end": 0.5611184124240471,
       "val_2010": 0.6551217730718973,
@@ -1702,14 +2674,31 @@
       "delta": -0.0940033606478502,
       "slope_per_yr": -0.00891899766890246,
       "slope_se": 0.001159618057886937,
-      "slope_p": 1.4562066878765897e-14,
+      "slope_p": 1.393233568932486e-06,
+      "slope_ci95_t": [
+        -0.011390665051407955,
+        -0.006447330286396963
+      ],
+      "slope_se_hac1": 0.0011790286578824648,
+      "slope_p_hac1": 1.7032225450008057e-06,
+      "slope_ci95_hac1": [
+        -0.011432037765947457,
+        -0.006405957571857461
+      ],
+      "slope_se_hac2": 0.0011995018453108599,
+      "slope_p_hac2": 2.0948968752549923e-06,
+      "slope_ci95_hac2": [
+        -0.01147567533198786,
+        -0.006362320005817058
+      ],
       "covid_shift": -0.03925695149486902,
       "covid_se": 0.025120948731950105,
-      "covid_p": 0.11811900676644671,
+      "covid_p": 0.14212615167059503,
       "post_covid_shift": -0.031085159947269493,
-      "post_covid_p": 0.3831703139654915
+      "post_covid_p": 0.3989906736071319
     },
     "ci_acad": {
+      "df": 15,
       "val_start": 0.8723337183178986,
       "val_end": 0.6609675717555702,
       "val_2010": 0.8723337183178986,
@@ -1718,14 +2707,31 @@
       "delta": -0.21136614656232844,
       "slope_per_yr": -0.009756563973273033,
       "slope_se": 0.002075644521260051,
-      "slope_p": 2.59527153715476e-06,
+      "slope_p": 0.0002844416566801137,
+      "slope_ci95_t": [
+        -0.014180695544855466,
+        -0.005332432401690599
+      ],
+      "slope_se_hac1": 0.0018957399494843661,
+      "slope_p_hac1": 0.00011937028332790689,
+      "slope_ci95_hac1": [
+        -0.013797238027100138,
+        -0.0057158899194459266
+      ],
+      "slope_se_hac2": 0.0020111596717392144,
+      "slope_p_hac2": 0.00021156928090622118,
+      "slope_ci95_hac2": [
+        -0.014043249341648818,
+        -0.005469878604897247
+      ],
       "covid_shift": -0.014595200133344532,
       "covid_se": 0.03104928488411071,
-      "covid_p": 0.6383081640219875,
+      "covid_p": 0.6460961714423334,
       "post_covid_shift": -0.06131121074798028,
-      "post_covid_p": 0.12315154923771189
+      "post_covid_p": 0.14713502203694948
     },
     "ci_multi": {
+      "df": 15,
       "val_start": 0.7384143865458495,
       "val_end": 0.6366215514442808,
       "val_2010": 0.7384143865458495,
@@ -1734,16 +2740,33 @@
       "delta": -0.10179283510156867,
       "slope_per_yr": -0.007194510052062621,
       "slope_se": 0.0008485893025946933,
-      "slope_p": 2.287040543580907e-17,
+      "slope_p": 4.1822808264544105e-07,
+      "slope_ci95_t": [
+        -0.009003235335444584,
+        -0.005385784768680659
+      ],
+      "slope_se_hac1": 0.0008113504385375348,
+      "slope_p_hac1": 2.3708572128766444e-07,
+      "slope_ci95_hac1": [
+        -0.008923862575572808,
+        -0.005465157528552435
+      ],
+      "slope_se_hac2": 0.0008590986372913051,
+      "slope_p_hac2": 4.879959513919322e-07,
+      "slope_ci95_hac2": [
+        -0.009025635452107807,
+        -0.005363384652017435
+      ],
       "covid_shift": -0.03880145359766518,
       "covid_se": 0.021331948095877674,
-      "covid_p": 0.06892115714130884,
+      "covid_p": 0.09202274161209908,
       "post_covid_shift": -0.04565409909793607,
-      "post_covid_p": 0.1309188416630566
+      "post_covid_p": 0.15483814744561827
     }
   },
   "annual_trends_2010_2025": {
     "ci_all": {
+      "df": 14,
       "val_start": 0.781621596961048,
       "val_end": 0.6315324027552808,
       "val_2010": 0.781621596961048,
@@ -1752,14 +2775,31 @@
       "delta": -0.15008919420576727,
       "slope_per_yr": -0.010890323389534872,
       "slope_se": 0.0010737535204173281,
-      "slope_p": 3.585801126031363e-24,
+      "slope_p": 7.839405771331488e-08,
+      "slope_ci95_t": [
+        -0.013193295646229893,
+        -0.00858735113283985
+      ],
+      "slope_se_hac1": 0.0011662285073119293,
+      "slope_p_hac1": 2.1669007995829034e-07,
+      "slope_ci95_hac1": [
+        -0.013391634767086727,
+        -0.008389012011983017
+      ],
+      "slope_se_hac2": 0.0012715624762573703,
+      "slope_p_hac2": 6.137989443261852e-07,
+      "slope_ci95_hac2": [
+        -0.013617553661466364,
+        -0.00816309311760338
+      ],
       "covid_shift": -0.046502863823304014,
       "covid_se": 0.021202208034438366,
-      "covid_p": 0.02828556470029551,
+      "covid_p": 0.04871853710542874,
       "post_covid_shift": -0.0621569443950776,
-      "post_covid_p": 0.015870347550990836
+      "post_covid_p": 0.03279982818391054
     },
     "ci_excl_china": {
+      "df": 14,
       "val_start": 0.7355032977510266,
       "val_end": 0.6606066618805153,
       "val_2010": 0.7355032977510266,
@@ -1768,14 +2808,97 @@
       "delta": -0.07489663587051132,
       "slope_per_yr": -0.004892471089071248,
       "slope_se": 0.000723306038462023,
-      "slope_p": 1.3419586331122828e-11,
+      "slope_p": 9.110254337141823e-06,
+      "slope_ci95_t": [
+        -0.006443808251654523,
+        -0.003341133926487972
+      ],
+      "slope_se_hac1": 0.0007450593033530749,
+      "slope_p_hac1": 1.2564035635455795e-05,
+      "slope_ci95_hac1": [
+        -0.006490464364611582,
+        -0.003294477813530913
+      ],
+      "slope_se_hac2": 0.000756034886018635,
+      "slope_p_hac2": 1.4700826964617722e-05,
+      "slope_ci95_hac2": [
+        -0.006514004648204808,
+        -0.0032709375299376877
+      ],
       "covid_shift": -0.02602232961989967,
       "covid_se": 0.01820324279441204,
-      "covid_p": 0.1528480467208152,
+      "covid_p": 0.1783624763164087,
       "post_covid_shift": -0.03434669543526234,
-      "post_covid_p": 0.16626893609402849
+      "post_covid_p": 0.19147150422629872
+    },
+    "ci_all_tv_gdp": {
+      "df": 14,
+      "val_start": 0.758513272138974,
+      "val_end": 0.6309993935234893,
+      "val_2010": 0.758513272138974,
+      "val_2025": 0.6309993935234893,
+      "val_2026": 0.5990809070493273,
+      "delta": -0.1275138786154847,
+      "slope_per_yr": -0.009234153180589365,
+      "slope_se": 0.0012962990024965933,
+      "slope_p": 5.144147905213512e-06,
+      "slope_ci95_t": [
+        -0.01201443802470405,
+        -0.0064538683364746795
+      ],
+      "slope_se_hac1": 0.0014317912886380115,
+      "slope_p_hac1": 1.5242458845085082e-05,
+      "slope_ci95_hac1": [
+        -0.012305040076335594,
+        -0.006163266284843135
+      ],
+      "slope_se_hac2": 0.001530150601830886,
+      "slope_p_hac2": 3.066003377863594e-05,
+      "slope_ci95_hac2": [
+        -0.012515999821904324,
+        -0.005952306539274406
+      ],
+      "covid_shift": -0.0570289483409018,
+      "covid_se": 0.02019871162850697,
+      "covid_p": 0.015362856694230188,
+      "post_covid_shift": -0.06782843410785175,
+      "post_covid_p": 0.021095087856837856
+    },
+    "ci_excl_china_tv_gdp": {
+      "df": 14,
+      "val_start": 0.6962437336579276,
+      "val_end": 0.6598340521905304,
+      "val_2010": 0.6962437336579276,
+      "val_2025": 0.6598340521905304,
+      "val_2026": 0.6585740831623644,
+      "delta": -0.036409681467397204,
+      "slope_per_yr": -0.0019498463915935491,
+      "slope_se": 0.0011999094961888067,
+      "slope_p": 0.12645592847751075,
+      "slope_ci95_t": [
+        -0.004523396305724408,
+        0.0006237035225373105
+      ],
+      "slope_se_hac1": 0.0012718669700782915,
+      "slope_p_hac1": 0.14754436763757248,
+      "slope_ci95_hac1": [
+        -0.004677729737818706,
+        0.0007780369546316074
+      ],
+      "slope_se_hac2": 0.0012780901279011174,
+      "slope_p_hac2": 0.1493809151439061,
+      "slope_ci95_hac2": [
+        -0.004691077083873909,
+        0.0007913843006868105
+      ],
+      "covid_shift": -0.04122925804342223,
+      "covid_se": 0.017060250518210363,
+      "covid_p": 0.032513610833272796,
+      "post_covid_shift": -0.051831303466078726,
+      "post_covid_p": 0.05176709837544028
     },
     "ci_p3": {
+      "df": 14,
       "val_start": 0.7468857479329069,
       "val_end": 0.6466914819235213,
       "val_2010": 0.7468857479329069,
@@ -1784,14 +2907,31 @@
       "delta": -0.10019426600938552,
       "slope_per_yr": -0.009570127034704614,
       "slope_se": 0.0017324020498664752,
-      "slope_p": 3.3099936550717765e-08,
+      "slope_p": 7.492034621846666e-05,
+      "slope_ci95_t": [
+        -0.013285759889378227,
+        -0.0058544941800310005
+      ],
+      "slope_se_hac1": 0.001224398205590708,
+      "slope_p_hac1": 1.7930918424004792e-06,
+      "slope_ci95_hac1": [
+        -0.012196200006764937,
+        -0.006944054062644291
+      ],
+      "slope_se_hac2": 0.0011351729921415788,
+      "slope_p_hac2": 7.40073811314459e-07,
+      "slope_ci95_hac2": [
+        -0.012004830956732698,
+        -0.007135423112676529
+      ],
       "covid_shift": -0.040402021278651945,
       "covid_se": 0.04951966651814739,
-      "covid_p": 0.41456974505015964,
+      "covid_p": 0.4304674002093688,
       "post_covid_shift": -0.03399381204512181,
-      "post_covid_p": 0.6326518554804679
+      "post_covid_p": 0.6412414668339357
     },
     "ci_p3_excl_china": {
+      "df": 14,
       "val_start": 0.6970131116629605,
       "val_end": 0.6470442232977953,
       "val_2010": 0.6970131116629605,
@@ -1800,14 +2940,31 @@
       "delta": -0.04996888836516522,
       "slope_per_yr": -0.005329392101892167,
       "slope_se": 0.0015689009739729405,
-      "slope_p": 0.000681550772222687,
+      "slope_p": 0.0043396107123037445,
+      "slope_ci95_t": [
+        -0.008694350025529232,
+        -0.0019644341782551027
+      ],
+      "slope_se_hac1": 0.001088564961657694,
+      "slope_p_hac1": 0.00023614283587477082,
+      "slope_ci95_hac1": [
+        -0.0076641317405883895,
+        -0.0029946524631959447
+      ],
+      "slope_se_hac2": 0.0009143059503869306,
+      "slope_p_hac2": 4.3768928352559504e-05,
+      "slope_ci95_hac2": [
+        -0.00729038333296529,
+        -0.0033684008708190437
+      ],
       "covid_shift": -0.031662430699131355,
       "covid_se": 0.0472673392066775,
-      "covid_p": 0.502947973349254,
+      "covid_p": 0.5156312100817118,
       "post_covid_shift": -0.026765426245007884,
-      "post_covid_p": 0.6935941036214284
+      "post_covid_p": 0.7005054559701509
     },
     "ci_ind": {
+      "df": 14,
       "val_start": 0.6551217730718973,
       "val_end": 0.57000382734816,
       "val_2010": 0.6551217730718973,
@@ -1816,14 +2973,31 @@
       "delta": -0.08511794572373732,
       "slope_per_yr": -0.009404136443761934,
       "slope_se": 0.0013412035853677898,
-      "slope_p": 2.3541544848267487e-12,
+      "slope_p": 6.1332488858971944e-06,
+      "slope_ci95_t": [
+        -0.012280732039445224,
+        -0.006527540848078644
+      ],
+      "slope_se_hac1": 0.0012580351283032701,
+      "slope_p_hac1": 2.989112246648197e-06,
+      "slope_ci95_hac1": [
+        -0.01210235343987865,
+        -0.006705919447645216
+      ],
+      "slope_se_hac2": 0.0012542680290539635,
+      "slope_p_hac2": 2.8888868960874772e-06,
+      "slope_ci95_hac2": [
+        -0.012094273815556677,
+        -0.006713999071967191
+      ],
       "covid_shift": -0.03723198364026975,
       "covid_se": 0.02533253207688071,
-      "covid_p": 0.14163488065640148,
+      "covid_p": 0.16736027639236548,
       "post_covid_shift": -0.03261686640138964,
-      "post_covid_p": 0.3514558746569463
+      "post_covid_p": 0.3698237186290484
     },
     "ci_acad": {
+      "df": 14,
       "val_start": 0.8723337183178986,
       "val_end": 0.7377662186408437,
       "val_2010": 0.8723337183178986,
@@ -1832,14 +3006,31 @@
       "delta": -0.13456749967705495,
       "slope_per_yr": -0.007944245882837882,
       "slope_se": 0.0012978109642964298,
-      "slope_p": 9.283488734824922e-10,
+      "slope_p": 2.6449422213170476e-05,
+      "slope_ci95_t": [
+        -0.010727773562493496,
+        -0.005160718203182269
+      ],
+      "slope_se_hac1": 0.0013142367889397532,
+      "slope_p_hac1": 3.01411408720945e-05,
+      "slope_ci95_hac1": [
+        -0.010763003452526553,
+        -0.005125488313149211
+      ],
+      "slope_se_hac2": 0.001385151378901339,
+      "slope_p_hac2": 5.1556731278728265e-05,
+      "slope_ci95_hac2": [
+        -0.01091510012105525,
+        -0.004973391644620514
+      ],
       "covid_shift": -0.023915467156609083,
       "covid_se": 0.027864763596337484,
-      "covid_p": 0.3907438564138642,
+      "covid_p": 0.40756035260250634,
       "post_covid_shift": -0.05426126517910082,
-      "post_covid_p": 0.07876984155100121
+      "post_covid_p": 0.10422453335062395
     },
     "ci_multi": {
+      "df": 14,
       "val_start": 0.7384143865458495,
       "val_end": 0.6547181419601161,
       "val_2010": 0.7384143865458495,
@@ -1848,12 +3039,28 @@
       "delta": -0.08369624458573333,
       "slope_per_yr": -0.007050375025822293,
       "slope_se": 0.0009626813755997443,
-      "slope_p": 2.4125284714939973e-13,
+      "slope_p": 3.7694108200419084e-06,
+      "slope_ci95_t": [
+        -0.009115121224914181,
+        -0.004985628826730406
+      ],
+      "slope_se_hac1": 0.0009101923053387825,
+      "slope_p_hac1": 1.9895664713834095e-06,
+      "slope_ci95_hac1": [
+        -0.009002543365757332,
+        -0.005098206685887253
+      ],
+      "slope_se_hac2": 0.000946889135434572,
+      "slope_p_hac2": 3.1260716782907186e-06,
+      "slope_ci95_hac2": [
+        -0.00908125023843553,
+        -0.005019499813209055
+      ],
       "covid_shift": -0.039977121350174005,
       "covid_se": 0.021927566616757675,
-      "covid_p": 0.06828151606123418,
+      "covid_p": 0.09327505933324941,
       "post_covid_shift": -0.04476481195180765,
-      "post_covid_p": 0.140542142691914
+      "post_covid_p": 0.16628531813959208
     }
   },
   "longitudinal_summary": {
@@ -1862,6 +3069,15 @@
     "site_drop_2026_vs_2025_pct": 41.212110443836394,
     "china_share_ci_decline_2010_2026_pct": 56.86449990830877,
     "china_share_ci_decline_2010_2025_pct": 55.07506146444925,
+    "china_share_ci_decline_2010_2025_ci95_block": [
+      50.1,
+      61.3
+    ],
+    "china_share_ci_decline_2010_2025_ci95_pairs": [
+      50.2,
+      62.1
+    ],
+    "china_share_ci_decline_2010_2025_tv_gdp_pct": 78.88440495342637,
     "leave_one_out_2010_2025": {
       "CHN": {
         "ci_2010": 0.7355,
@@ -2042,10 +3258,13 @@
     "lmic_site_share_pct": 11.63,
     "lic_sites": 87,
     "hic_sites_per_1k_deaths": 214.0,
+    "hic_sites_per_1k_deaths_exact": 214.00507583818117,
     "lmic_sites_per_1k_deaths": 14.1,
     "lic_sites_per_1k_deaths": 0.247,
+    "lic_sites_per_1k_deaths_exact": 0.24726937867173712,
     "hic_to_lmic_ratio": 15.2,
     "hic_to_lic_ratio": 865.0,
+    "hic_to_lic_ratio_exact": 865.4734241164732,
     "zero_any_trial_countries": 46,
     "zero_any_trial_pop_m": 325.2,
     "zero_any_trial_deaths": 153015,
@@ -2053,10 +3272,26 @@
     "zero_p3_pop_m": 783.2,
     "zero_p3_deaths": 406665,
     "zero_p3_ssa_countries": 35,
+    "zero_p3_strict_countries": 69,
+    "zero_p3_strict_deaths": 406665,
+    "zero_p3_strict_ssa_countries": 35,
     "ci_all_pooled": 0.711,
     "gini_all_pooled": 0.736,
     "ci_ind_pooled": 0.607,
     "ci_p3_pooled": 0.682,
+    "ci_p3_strict_pooled": 0.672,
+    "ci_nonind_pooled": 0.825,
+    "ci_nonind_excl_unknown_pooled": 0.825,
+    "unknown_sponsor_2010_2025": {
+      "trials": 24,
+      "sites": 53
+    },
+    "phase_breakdown_2010_2025": {
+      "phase3_strict_trials": 5357,
+      "phase3_strict_sites": 362205,
+      "phase2_3_trials": 927,
+      "phase2_3_sites": 36044
+    },
     "sites_2025": 56282,
     "sites_2026": 33087
   },
@@ -2068,6 +3303,8 @@
       "gini_all": 0.8099672023662814,
       "ci_excl_china": 0.7355032977510266,
       "gini_excl_china": 0.7626144305167746,
+      "ci_all_tv_gdp": 0.758513272138974,
+      "ci_excl_china_tv_gdp": 0.6962437336579276,
       "ci_ind": 0.6551217730718973,
       "ci_acad": 0.8723337183178986,
       "ci_p3": 0.7468857479329069,
@@ -2091,6 +3328,8 @@
       "gini_all": 0.7943666911535856,
       "ci_excl_china": 0.7194748127650334,
       "gini_excl_china": 0.7477909912288185,
+      "ci_all_tv_gdp": 0.725251585077278,
+      "ci_excl_china_tv_gdp": 0.6585385249771016,
       "ci_ind": 0.6655135931599718,
       "ci_acad": 0.8585975579774635,
       "ci_p3": 0.7412022558410103,
@@ -2114,6 +3353,8 @@
       "gini_all": 0.7821384463651118,
       "ci_excl_china": 0.7071504454721067,
       "gini_excl_china": 0.7339256037911174,
+      "ci_all_tv_gdp": 0.7227191158221508,
+      "ci_excl_china_tv_gdp": 0.6571577056896093,
       "ci_ind": 0.6688093880740956,
       "ci_acad": 0.840678878490026,
       "ci_p3": 0.7091295423494416,
@@ -2137,6 +3378,8 @@
       "gini_all": 0.78268170243597,
       "ci_excl_china": 0.7167203783587471,
       "gini_excl_china": 0.7457284373460792,
+      "ci_all_tv_gdp": 0.7429745658217751,
+      "ci_excl_china_tv_gdp": 0.6942997514133263,
       "ci_ind": 0.6761371173208824,
       "ci_acad": 0.8448872538014732,
       "ci_p3": 0.7250763742827352,
@@ -2160,6 +3403,8 @@
       "gini_all": 0.8103425950319455,
       "ci_excl_china": 0.7449418328337589,
       "gini_excl_china": 0.7685323757003684,
+      "ci_all_tv_gdp": 0.7706163901786578,
+      "ci_excl_china_tv_gdp": 0.7202049261065177,
       "ci_ind": 0.6704511156384904,
       "ci_acad": 0.8724944811645932,
       "ci_p3": 0.7740563362554088,
@@ -2183,6 +3428,8 @@
       "gini_all": 0.7769189591948575,
       "ci_excl_china": 0.7146289891346621,
       "gini_excl_china": 0.7407131315833979,
+      "ci_all_tv_gdp": 0.7406732922281196,
+      "ci_excl_china_tv_gdp": 0.697758653630006,
       "ci_ind": 0.6458586780259392,
       "ci_acad": 0.8447576945277445,
       "ci_p3": 0.7162923243650786,
@@ -2206,6 +3453,8 @@
       "gini_all": 0.7668896214762351,
       "ci_excl_china": 0.7126372082271029,
       "gini_excl_china": 0.7406950934540416,
+      "ci_all_tv_gdp": 0.7302299658124061,
+      "ci_excl_china_tv_gdp": 0.6929944019066112,
       "ci_ind": 0.6783754356703717,
       "ci_acad": 0.8149186882628481,
       "ci_p3": 0.6975003634604807,
@@ -2229,6 +3478,8 @@
       "gini_all": 0.7720996932165314,
       "ci_excl_china": 0.7165212750638403,
       "gini_excl_china": 0.7461033031152917,
+      "ci_all_tv_gdp": 0.7362961719945328,
+      "ci_excl_china_tv_gdp": 0.7018778924088099,
       "ci_ind": 0.6287193121095905,
       "ci_acad": 0.8499114938888622,
       "ci_p3": 0.7027176641656344,
@@ -2252,6 +3503,8 @@
       "gini_all": 0.7329449977920045,
       "ci_excl_china": 0.6872698745531399,
       "gini_excl_china": 0.7197265876308802,
+      "ci_all_tv_gdp": 0.6914157338801883,
+      "ci_excl_china_tv_gdp": 0.6754179426720037,
       "ci_ind": 0.5878492224079712,
       "ci_acad": 0.8294402808736359,
       "ci_p3": 0.6203216706670672,
@@ -2275,6 +3528,8 @@
       "gini_all": 0.7695751941438844,
       "ci_excl_china": 0.7273032182494751,
       "gini_excl_china": 0.7596131380252961,
+      "ci_all_tv_gdp": 0.7270753948330944,
+      "ci_excl_china_tv_gdp": 0.7105514372902558,
       "ci_ind": 0.608755464056894,
       "ci_acad": 0.8505892746050396,
       "ci_p3": 0.7397015093970615,
@@ -2298,6 +3553,8 @@
       "gini_all": 0.7157585767361305,
       "ci_excl_china": 0.6884404169163625,
       "gini_excl_china": 0.7224396365805242,
+      "ci_all_tv_gdp": 0.6698210075093765,
+      "ci_excl_china_tv_gdp": 0.6707255038551183,
       "ci_ind": 0.5639793915296742,
       "ci_acad": 0.8295911563081747,
       "ci_p3": 0.6408936699410652,
@@ -2321,6 +3578,8 @@
       "gini_all": 0.7022109984350835,
       "ci_excl_china": 0.6789227860346421,
       "gini_excl_china": 0.7191816697790336,
+      "ci_all_tv_gdp": 0.6589090415284171,
+      "ci_excl_china_tv_gdp": 0.6660342034897241,
       "ci_ind": 0.5697951195784456,
       "ci_acad": 0.8030748093676592,
       "ci_p3": 0.6384986077554791,
@@ -2344,6 +3603,8 @@
       "gini_all": 0.6827130435369628,
       "ci_excl_china": 0.667895559701348,
       "gini_excl_china": 0.710841813208893,
+      "ci_all_tv_gdp": 0.6340480571433087,
+      "ci_excl_china_tv_gdp": 0.6558397216596645,
       "ci_ind": 0.575725654529937,
       "ci_acad": 0.7593445111373713,
       "ci_p3": 0.6269977322792231,
@@ -2367,6 +3628,8 @@
       "gini_all": 0.6885184337695648,
       "ci_excl_china": 0.6758797816488654,
       "gini_excl_china": 0.7188360815410086,
+      "ci_all_tv_gdp": 0.6450973295301052,
+      "ci_excl_china_tv_gdp": 0.6684186093883244,
       "ci_ind": 0.5442983658591877,
       "ci_acad": 0.785978990029576,
       "ci_p3": 0.6423535221541503,
@@ -2390,6 +3653,8 @@
       "gini_all": 0.6622186560136335,
       "ci_excl_china": 0.6547286148104458,
       "gini_excl_china": 0.6967929629522703,
+      "ci_all_tv_gdp": 0.6220376819194224,
+      "ci_excl_china_tv_gdp": 0.6532054214080476,
       "ci_ind": 0.55159045646952,
       "ci_acad": 0.7403851425569219,
       "ci_p3": 0.5792146815356144,
@@ -2413,6 +3678,8 @@
       "gini_all": 0.6708056365184791,
       "ci_excl_china": 0.6606066618805153,
       "gini_excl_china": 0.7032040147457599,
+      "ci_all_tv_gdp": 0.6309993935234893,
+      "ci_excl_china_tv_gdp": 0.6598340521905304,
       "ci_ind": 0.57000382734816,
       "ci_acad": 0.7377662186408437,
       "ci_p3": 0.6466914819235213,
@@ -2436,6 +3703,8 @@
       "gini_all": 0.6428722736648402,
       "ci_excl_china": 0.6591111505450843,
       "gini_excl_china": 0.7035031389397575,
+      "ci_all_tv_gdp": 0.5990809070493273,
+      "ci_excl_china_tv_gdp": 0.6585740831623644,
       "ci_ind": 0.5611184124240471,
       "ci_acad": 0.6609675717555702,
       "ci_p3": 0.5891673572093942,
@@ -2473,6 +3742,147 @@
     "r_log1p_phys_log_che": 0.8400922588430892
   },
   "radiotherapy_prerequisite_hurdle": {
+    "all_sites": {
+      "mv0_with_sites": 5,
+      "mv0_total": 29,
+      "mv0_pct": 17.24137931034483,
+      "mvpos_with_sites": 126,
+      "mvpos_total": 144,
+      "mvpos_pct": 87.5,
+      "fisher_p": 1.4393216538508684e-13
+    },
+    "industry_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 29,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 102,
+      "mvpos_total": 144,
+      "mvpos_pct": 70.83333333333333,
+      "fisher_p": 9.09805355963777e-14
+    },
+    "academic_sites": {
+      "mv0_with_sites": 5,
+      "mv0_total": 29,
+      "mv0_pct": 17.24137931034483,
+      "mvpos_with_sites": 120,
+      "mvpos_total": 144,
+      "mvpos_pct": 83.33333333333333,
+      "fisher_p": 1.0461299408955716e-11
+    },
+    "phase3_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 29,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 111,
+      "mvpos_total": 144,
+      "mvpos_pct": 77.08333333333333,
+      "fisher_p": 5.447208601873991e-16
+    },
+    "phase3_strict_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 29,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 111,
+      "mvpos_total": 144,
+      "mvpos_pct": 77.08333333333333,
+      "fisher_p": 5.447208601873991e-16
+    }
+  },
+  "radiotherapy_hurdle_non_hic_2025": {
+    "all_sites": {
+      "mv0_with_sites": 5,
+      "mv0_total": 29,
+      "mv0_pct": 17.24137931034483,
+      "mvpos_with_sites": 75,
+      "mvpos_total": 89,
+      "mvpos_pct": 84.26966292134831,
+      "fisher_p": 7.516710785637308e-11
+    },
+    "industry_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 29,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 53,
+      "mvpos_total": 89,
+      "mvpos_pct": 59.550561797752806,
+      "fisher_p": 1.430746629937662e-09
+    },
+    "academic_sites": {
+      "mv0_with_sites": 5,
+      "mv0_total": 29,
+      "mv0_pct": 17.24137931034483,
+      "mvpos_with_sites": 71,
+      "mvpos_total": 89,
+      "mvpos_pct": 79.7752808988764,
+      "fisher_p": 2.1415405164138237e-09
+    },
+    "phase3_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 29,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 61,
+      "mvpos_total": 89,
+      "mvpos_pct": 68.53932584269663,
+      "fisher_p": 4.684145883125408e-12
+    },
+    "phase3_strict_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 29,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 61,
+      "mvpos_total": 89,
+      "mvpos_pct": 68.53932584269663,
+      "fisher_p": 4.684145883125408e-12
+    }
+  },
+  "radiotherapy_hurdle_lic_lmic_2025": {
+    "all_sites": {
+      "mv0_with_sites": 5,
+      "mv0_total": 22,
+      "mv0_pct": 22.727272727272727,
+      "mvpos_with_sites": 36,
+      "mvpos_total": 45,
+      "mvpos_pct": 80.0,
+      "fisher_p": 1.014416373116139e-05
+    },
+    "industry_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 22,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 18,
+      "mvpos_total": 45,
+      "mvpos_pct": 40.0,
+      "fisher_p": 0.00025347321247223354
+    },
+    "academic_sites": {
+      "mv0_with_sites": 5,
+      "mv0_total": 22,
+      "mv0_pct": 22.727272727272727,
+      "mvpos_with_sites": 35,
+      "mvpos_total": 45,
+      "mvpos_pct": 77.77777777777777,
+      "fisher_p": 3.561326657547243e-05
+    },
+    "phase3_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 22,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 25,
+      "mvpos_total": 45,
+      "mvpos_pct": 55.55555555555556,
+      "fisher_p": 2.1001832490435755e-06
+    },
+    "phase3_strict_sites": {
+      "mv0_with_sites": 0,
+      "mv0_total": 22,
+      "mv0_pct": 0.0,
+      "mvpos_with_sites": 25,
+      "mvpos_total": 45,
+      "mvpos_pct": 55.55555555555556,
+      "fisher_p": 2.1001832490435755e-06
+    }
+  },
+  "radiotherapy_hurdle_2026_sens": {
     "all_sites": {
       "mv0_with_sites": 6,
       "mv0_total": 29,
@@ -3212,7 +4622,380 @@
     }
   },
   "oaxaca_blinder": {
+    "window": "2010-2025_complete_years",
     "all_sites": {
+      "gap": 2.8213009493435264,
+      "mean_hic": 3.71282444237636,
+      "mean_lmic": 0.8915234930328335,
+      "expl_total": 2.0781286100320844,
+      "expl_infra": 0.21717509479107555,
+      "expl_econ": 1.8609535152410088,
+      "unexplained": 0.743172339311442,
+      "pct_expl_total": 73.65852304822828,
+      "pct_expl_infra": 7.697693322706636,
+      "pct_expl_econ": 65.96082972552163,
+      "pct_unexplained": 26.34147695177173,
+      "var_contribs": {
+        "log1p_mv_1k": 0.06642618909943308,
+        "log1p_phys": 0.15261506011089404,
+        "uhc_index": -0.0018661544192515866,
+        "log_che": 1.8609535152410088
+      },
+      "hic_ref_pct_infra": -3.332550439852371,
+      "hic_ref_pct_econ": 150.89520405794025,
+      "hic_ref_pct_unexplained": -47.56265361808788,
+      "n_hic": 55,
+      "n_lmic": 118,
+      "ci95": {
+        "gap": [
+          2.3588607016902743,
+          3.275623855825068
+        ],
+        "expl_total": [
+          1.5666302790370978,
+          2.644629380225007
+        ],
+        "expl_infra": [
+          -0.2842326544537379,
+          0.7432935655834371
+        ],
+        "expl_econ": [
+          1.0847380311405235,
+          2.668321594516917
+        ],
+        "unexplained": [
+          0.014624557178262268,
+          1.5023311128824872
+        ],
+        "pct_expl_total": [
+          52.26400080071415,
+          99.41112669026049
+        ],
+        "pct_expl_infra": [
+          -10.819726653978302,
+          25.33462806053798
+        ],
+        "pct_expl_econ": [
+          35.91578115376651,
+          98.65687573814293
+        ],
+        "pct_unexplained": [
+          0.5888733097395119,
+          47.73599919928585
+        ]
+      }
+    },
+    "phase3_sites": {
+      "gap": 2.6006837099101205,
+      "mean_hic": 3.223248256720103,
+      "mean_lmic": 0.6225645468099822,
+      "expl_total": 1.8074497716171176,
+      "expl_infra": 0.20935618868048075,
+      "expl_econ": 1.598093582936637,
+      "unexplained": 0.7932339382930029,
+      "pct_expl_total": 69.4990230734203,
+      "pct_expl_infra": 8.050044220399107,
+      "pct_expl_econ": 61.448978853021195,
+      "pct_unexplained": 30.500976926579703,
+      "var_contribs": {
+        "log1p_mv_1k": 0.04323442364541603,
+        "log1p_phys": 0.31378145080405045,
+        "uhc_index": -0.14765968576898572,
+        "log_che": 1.598093582936637
+      },
+      "hic_ref_pct_infra": 29.292643523655194,
+      "hic_ref_pct_econ": 121.02416704364133,
+      "hic_ref_pct_unexplained": -50.31681056729652,
+      "n_hic": 55,
+      "n_lmic": 118,
+      "ci95": {
+        "gap": [
+          2.1235427649616345,
+          3.0351635344295884
+        ],
+        "expl_total": [
+          1.3455002043298403,
+          2.327814299215906
+        ],
+        "expl_infra": [
+          -0.2327057084234085,
+          0.6852720210266461
+        ],
+        "expl_econ": [
+          0.9048929465753959,
+          2.3262767369444974
+        ],
+        "unexplained": [
+          0.05400160284694514,
+          1.462082299958318
+        ],
+        "pct_expl_total": [
+          48.61530030235783,
+          97.53445998775142
+        ],
+        "pct_expl_infra": [
+          -8.982999776067576,
+          26.136346089823284
+        ],
+        "pct_expl_econ": [
+          33.713632253451955,
+          97.3266106822323
+        ],
+        "pct_unexplained": [
+          2.4655400122485758,
+          51.38469969764215
+        ]
+      }
+    },
+    "phase3_strict_sites": {
+      "gap": 2.576014100897988,
+      "mean_hic": 3.1866303829510683,
+      "mean_lmic": 0.6106162820530804,
+      "expl_total": 1.7820323818358905,
+      "expl_infra": 0.19558158145878152,
+      "expl_econ": 1.586450800377109,
+      "unexplained": 0.7939817190620975,
+      "pct_expl_total": 69.17789701596281,
+      "pct_expl_infra": 7.592411135894116,
+      "pct_expl_econ": 61.585485880068696,
+      "pct_unexplained": 30.822102984037183,
+      "var_contribs": {
+        "log1p_mv_1k": 0.037445221556546386,
+        "log1p_phys": 0.3127501209686478,
+        "uhc_index": -0.15461376106641267,
+        "log_che": 1.586450800377109
+      },
+      "hic_ref_pct_infra": 28.221426284134925,
+      "hic_ref_pct_econ": 120.80907954539296,
+      "hic_ref_pct_unexplained": -49.03050582952789,
+      "n_hic": 55,
+      "n_lmic": 118,
+      "ci95": {
+        "gap": [
+          2.127780017333904,
+          3.0103343116015226
+        ],
+        "expl_total": [
+          1.3016775552751134,
+          2.2589097742791746
+        ],
+        "expl_infra": [
+          -0.26031118647389034,
+          0.6243570822341503
+        ],
+        "expl_econ": [
+          0.9091536581008388,
+          2.319336401480625
+        ],
+        "unexplained": [
+          0.13997935963719416,
+          1.503955428984612
+        ],
+        "pct_expl_total": [
+          47.60884835401764,
+          93.91195118727643
+        ],
+        "pct_expl_infra": [
+          -10.23337857392139,
+          24.353239090661287
+        ],
+        "pct_expl_econ": [
+          34.177819329492856,
+          97.18687442232141
+        ],
+        "pct_unexplained": [
+          6.088048812723569,
+          52.39115164598236
+        ]
+      }
+    },
+    "excl_china": {
+      "gap": 2.8398235861192798,
+      "mean_hic": 3.71282444237636,
+      "mean_lmic": 0.8730008562570801,
+      "expl_total": 2.0672275617265403,
+      "expl_infra": 0.2087280333779085,
+      "expl_econ": 1.8584995283486316,
+      "unexplained": 0.7725960243927394,
+      "pct_expl_total": 72.79422467757867,
+      "pct_expl_infra": 7.350035206346842,
+      "pct_expl_econ": 65.44418947123182,
+      "pct_unexplained": 27.20577532242133,
+      "var_contribs": {
+        "log1p_mv_1k": 0.07887403269404988,
+        "log1p_phys": 0.15780524820420555,
+        "uhc_index": -0.027951247520346934,
+        "log_che": 1.8584995283486316
+      },
+      "hic_ref_pct_infra": -3.1382153307099343,
+      "hic_ref_pct_econ": 150.5997978549625,
+      "hic_ref_pct_unexplained": -47.46158252425257,
+      "n_hic": 55,
+      "n_lmic": 117,
+      "ci95": {
+        "gap": [
+          2.312385178668846,
+          3.3357710551481965
+        ],
+        "expl_total": [
+          1.549965825164057,
+          2.6043307734746284
+        ],
+        "expl_infra": [
+          -0.3108682782754558,
+          0.7016542835163789
+        ],
+        "expl_econ": [
+          1.1855090542636333,
+          2.654336506788663
+        ],
+        "unexplained": [
+          -0.03505687289536331,
+          1.5398501576368926
+        ],
+        "pct_expl_total": [
+          51.40486692679126,
+          101.50345468932048
+        ],
+        "pct_expl_infra": [
+          -10.949681685345897,
+          24.00648917828184
+        ],
+        "pct_expl_econ": [
+          38.661456583585,
+          101.48925160780011
+        ],
+        "pct_unexplained": [
+          -1.503454689320472,
+          48.595133073208736
+        ]
+      }
+    },
+    "gdp_sens": {
+      "gap": 2.8213009493435264,
+      "mean_hic": 3.71282444237636,
+      "mean_lmic": 0.8915234930328335,
+      "expl_total": 1.6208887302491088,
+      "expl_infra": 0.7740244742215635,
+      "expl_econ": 0.8468642560275453,
+      "unexplained": 1.2004122190944175,
+      "pct_expl_total": 57.451819545386144,
+      "pct_expl_infra": 27.43501980537267,
+      "pct_expl_econ": 30.01679974001348,
+      "pct_unexplained": 42.54818045461386,
+      "var_contribs": {
+        "log1p_mv_1k": 0.15146100602173365,
+        "log1p_phys": 0.37657872463876924,
+        "uhc_index": 0.2459847435610606,
+        "log_gdp": 0.8468642560275453
+      },
+      "hic_ref_pct_infra": 110.89791822310931,
+      "hic_ref_pct_econ": 91.87967876932282,
+      "hic_ref_pct_unexplained": -102.77759699243214,
+      "n_hic": 55,
+      "n_lmic": 118,
+      "ci95": {
+        "gap": [
+          2.285419102344987,
+          3.3011776830965864
+        ],
+        "expl_total": [
+          1.170226450253595,
+          2.1669186829484963
+        ],
+        "expl_infra": [
+          0.2477527895915337,
+          1.2335592004796279
+        ],
+        "expl_econ": [
+          0.13777040526333284,
+          1.5609194560418294
+        ],
+        "unexplained": [
+          0.3525882123436899,
+          1.8752095942465659
+        ],
+        "pct_expl_total": [
+          38.45854477902097,
+          86.12149730537674
+        ],
+        "pct_expl_infra": [
+          8.76429838536882,
+          46.986518110782654
+        ],
+        "pct_expl_econ": [
+          4.591638706045561,
+          60.53908524786627
+        ],
+        "pct_unexplained": [
+          13.878502694623247,
+          61.541455220979
+        ]
+      }
+    },
+    "gho_devices22_sens": {
+      "gap": 2.7671418692322103,
+      "mean_hic": 3.71282444237636,
+      "mean_lmic": 0.9456825731441495,
+      "expl_total": 2.378511499166665,
+      "expl_infra": 1.1995919960970098,
+      "expl_econ": 1.1789195030696549,
+      "unexplained": 0.38863037006554535,
+      "pct_expl_total": 85.95553143166536,
+      "pct_expl_infra": 43.351300829033995,
+      "pct_expl_econ": 42.60423060263136,
+      "pct_unexplained": 14.044468568334638,
+      "var_contribs": {
+        "log1p_gho_rt": 1.3310686816357615,
+        "log1p_phys": -0.16573016786206532,
+        "uhc_index": 0.03425348232331366,
+        "log_che": 1.1789195030696549
+      },
+      "hic_ref_pct_infra": 57.36898980010304,
+      "hic_ref_pct_econ": 124.0500242190507,
+      "hic_ref_pct_unexplained": -81.41901401915375,
+      "n_hic": 55,
+      "n_lmic": 110,
+      "ci95": {
+        "gap": [
+          2.22334632659839,
+          3.203207710786422
+        ],
+        "expl_total": [
+          1.8321561944515898,
+          2.994758780218842
+        ],
+        "expl_infra": [
+          0.35180340606343063,
+          1.9084144583611582
+        ],
+        "expl_econ": [
+          0.40636528498447483,
+          2.092825597612037
+        ],
+        "unexplained": [
+          -0.3538373115952551,
+          1.08768190713473
+        ],
+        "pct_expl_total": [
+          63.68982852485614,
+          114.07632149283035
+        ],
+        "pct_expl_infra": [
+          13.909620363593163,
+          70.73631480250289
+        ],
+        "pct_expl_econ": [
+          14.23305234387045,
+          79.88950939272806
+        ],
+        "pct_unexplained": [
+          -14.07632149283035,
+          36.310171475143854
+        ]
+      }
+    },
+    "all_sites_2010_2026_sens": {
       "gap": 2.8376231428419163,
       "mean_hic": 3.757671519192789,
       "mean_lmic": 0.9200483763508726,
@@ -3237,44 +5020,44 @@
       "n_lmic": 118,
       "ci95": {
         "gap": [
-          2.3369785374641783,
-          3.316405694144971
+          2.3673618819068536,
+          3.2976823455858644
         ],
         "expl_total": [
-          1.5377707487190782,
-          2.613857958081062
+          1.5882026015618012,
+          2.585536604307733
         ],
         "expl_infra": [
-          -0.3350563791231291,
-          0.7440198218368671
+          -0.24887777105500408,
+          0.7481448164421273
         ],
         "expl_econ": [
-          1.068085997709994,
-          2.70467412866597
+          1.0294888765961272,
+          2.5890856465228786
         ],
         "unexplained": [
-          -0.0588750441880772,
-          1.5549278274219354
+          -0.030491430514651155,
+          1.545487952637406
         ],
         "pct_expl_total": [
-          51.03127646373886,
-          102.48986438797449
+          52.37329051799059,
+          101.1957628074155
         ],
         "pct_expl_infra": [
-          -12.804611174820945,
-          25.842373159353208
+          -8.962827663250767,
+          26.73482572061787
         ],
         "pct_expl_econ": [
-          34.76487553141645,
-          101.45310138423771
+          35.429924141945726,
+          97.3487496654983
         ],
         "pct_unexplained": [
-          -2.4898643879745017,
-          48.96872353626113
+          -1.195762807415517,
+          47.62670948200941
         ]
       }
     },
-    "phase3_sites": {
+    "phase3_sites_2010_2026_sens": {
       "gap": 2.6227679138115816,
       "mean_hic": 3.251723612716148,
       "mean_lmic": 0.6289556989045668,
@@ -3299,226 +5082,40 @@
       "n_lmic": 118,
       "ci95": {
         "gap": [
-          2.1776965529058234,
-          3.0929012134674703
+          2.1688717512046463,
+          3.0788316954785526
         ],
         "expl_total": [
-          1.3246013064170634,
-          2.365045743054877
+          1.3423573861592957,
+          2.2896012602549263
         ],
         "expl_infra": [
-          -0.24595424503330046,
-          0.6711791043527688
+          -0.22823551171869375,
+          0.6581966867244817
         ],
         "expl_econ": [
-          0.921048765675492,
-          2.4099988506475607
+          0.9442059778289862,
+          2.341524514993645
         ],
         "unexplained": [
-          0.05023896505655804,
-          1.5517149767909446
+          0.053370412524648705,
+          1.483080735432152
         ],
         "pct_expl_total": [
-          47.00209839894306,
-          97.94583114707889
+          48.48918300274913,
+          97.55510714078831
         ],
         "pct_expl_infra": [
-          -9.494205180475156,
-          25.032689144180264
+          -8.259765773467795,
+          25.19054624068963
         ],
         "pct_expl_econ": [
-          33.09083444229552,
-          98.92868452537232
+          33.72708551630026,
+          96.480670980304
         ],
         "pct_unexplained": [
-          2.0541688529210957,
-          52.99790160105693
-        ]
-      }
-    },
-    "excl_china": {
-      "gap": 2.8567484892043025,
-      "mean_hic": 3.757671519192789,
-      "mean_lmic": 0.9009230299884863,
-      "expl_total": 2.055550363342637,
-      "expl_infra": 0.23533351153630408,
-      "expl_econ": 1.8202168518063329,
-      "unexplained": 0.8011981258616654,
-      "pct_expl_total": 71.95419446656206,
-      "pct_expl_infra": 8.237809958616698,
-      "pct_expl_econ": 63.71638450794534,
-      "pct_unexplained": 28.045805533437957,
-      "var_contribs": {
-        "log1p_mv_1k": 0.10050712559536447,
-        "log1p_phys": 0.1295026364315058,
-        "uhc_index": 0.005323749509433786,
-        "log_che": 1.8202168518063329
-      },
-      "hic_ref_pct_infra": -8.518634905407815,
-      "hic_ref_pct_econ": 151.3777401277121,
-      "hic_ref_pct_unexplained": -42.85910522230426,
-      "n_hic": 55,
-      "n_lmic": 117,
-      "ci95": {
-        "gap": [
-          2.3836535660186278,
-          3.331464671439637
-        ],
-        "expl_total": [
-          1.5412310360829977,
-          2.6322336924084313
-        ],
-        "expl_infra": [
-          -0.3171065710844002,
-          0.7966590237169966
-        ],
-        "expl_econ": [
-          1.0837781472188144,
-          2.6109583216472365
-        ],
-        "unexplained": [
-          0.030550496798538156,
-          1.5788663424676253
-        ],
-        "pct_expl_total": [
-          50.2618136065675,
-          98.7892618361255
-        ],
-        "pct_expl_infra": [
-          -10.935019623040168,
-          27.574184624860703
-        ],
-        "pct_expl_econ": [
-          35.87521109384108,
-          97.07038314834152
-        ],
-        "pct_unexplained": [
-          1.210738163874497,
-          49.7381863934325
-        ]
-      }
-    },
-    "gdp_sens": {
-      "gap": 2.8376231428419163,
-      "mean_hic": 3.757671519192789,
-      "mean_lmic": 0.9200483763508726,
-      "expl_total": 1.613104484701154,
-      "expl_infra": 0.7971977709524103,
-      "expl_econ": 0.8159067137487437,
-      "unexplained": 1.2245186581407623,
-      "pct_expl_total": 56.84703019040115,
-      "pct_expl_infra": 28.09385640103028,
-      "pct_expl_econ": 28.75317378937087,
-      "pct_unexplained": 43.15296980959885,
-      "var_contribs": {
-        "log1p_mv_1k": 0.1722448221582265,
-        "log1p_phys": 0.3459773013776404,
-        "uhc_index": 0.2789756474165435,
-        "log_gdp": 0.8159067137487437
-      },
-      "hic_ref_pct_infra": 107.06110683576108,
-      "hic_ref_pct_econ": 91.28385718705943,
-      "hic_ref_pct_unexplained": -98.3449640228205,
-      "n_hic": 55,
-      "n_lmic": 118,
-      "ci95": {
-        "gap": [
-          2.269241359202788,
-          3.305417246133163
-        ],
-        "expl_total": [
-          1.1367534315970107,
-          2.1306738193841332
-        ],
-        "expl_infra": [
-          0.2828245841242119,
-          1.2877013658549359
-        ],
-        "expl_econ": [
-          0.12715918729580963,
-          1.6431417981871401
-        ],
-        "unexplained": [
-          0.4450158784109795,
-          1.9171537613047773
-        ],
-        "pct_expl_total": [
-          38.990414269486294,
-          81.14639010752425
-        ],
-        "pct_expl_infra": [
-          9.934595220901047,
-          48.04035692952169
-        ],
-        "pct_expl_econ": [
-          4.389682939334309,
-          61.217187395135376
-        ],
-        "pct_unexplained": [
-          18.853609892475713,
-          61.009585730513706
-        ]
-      }
-    },
-    "gho_devices22_sens": {
-      "gap": 2.781389525762016,
-      "mean_hic": 3.757671519192789,
-      "mean_lmic": 0.9762819934307732,
-      "expl_total": 2.3590932492280756,
-      "expl_infra": 1.1927782475301416,
-      "expl_econ": 1.166315001697934,
-      "unexplained": 0.4222962765339404,
-      "pct_expl_total": 84.8170753279067,
-      "pct_expl_infra": 42.88425754401864,
-      "pct_expl_econ": 41.93281778388804,
-      "pct_unexplained": 15.182924672093316,
-      "var_contribs": {
-        "log1p_gho_rt": 1.3116152279549118,
-        "log1p_phys": -0.18674467083828666,
-        "uhc_index": 0.06790769041351649,
-        "log_che": 1.166315001697934
-      },
-      "hic_ref_pct_infra": 48.48142951383422,
-      "hic_ref_pct_econ": 128.5754755296835,
-      "hic_ref_pct_unexplained": -77.05690504351774,
-      "n_hic": 55,
-      "n_lmic": 110,
-      "ci95": {
-        "gap": [
-          2.3038288406071272,
-          3.29312964473613
-        ],
-        "expl_total": [
-          1.8041852141815913,
-          2.9594228855654205
-        ],
-        "expl_infra": [
-          0.4308979650763614,
-          1.90367188447304
-        ],
-        "expl_econ": [
-          0.32548984743533554,
-          2.102802291630749
-        ],
-        "unexplained": [
-          -0.4228236807521575,
-          1.1947041326866743
-        ],
-        "pct_expl_total": [
-          62.0970628261554,
-          116.67610028907312
-        ],
-        "pct_expl_infra": [
-          15.508081341089868,
-          69.59614954894552
-        ],
-        "pct_expl_econ": [
-          11.229968439510944,
-          80.39590878173402
-        ],
-        "pct_unexplained": [
-          -16.676100289073148,
-          37.90293717384459
+          2.4448928592116523,
+          51.51081699725087
         ]
       }
     }
@@ -3678,218 +5275,425 @@
     }
   },
   "multiverse_20": {
-    "ci_min": 0.4064438207760903,
-    "ci_max": 0.7060346846137067,
-    "ci_median": 0.6004937590398738,
-    "gini_min": 0.502854363448789,
-    "gini_max": 0.7494721192916466,
-    "hic_lmic_fold_min": 2.9357608508241464,
-    "hic_lmic_fold_max": 20.72596791371701,
+    "window": "2010-2025_complete_years",
+    "ci_min": 0.4129351470861594,
+    "ci_max": 0.7105059527299818,
+    "ci_median": 0.602997041076856,
+    "gini_min": 0.5065218761956497,
+    "gini_max": 0.7534043841615286,
+    "hic_lmic_fold_min": 3.0735927983135536,
+    "hic_lmic_fold_max": 21.019241812603813,
     "all_positive_ci_count": 20,
-    "ci_incl_withdrawn_benign_sens": 0.7059650641029525,
-    "ci_merge_hkg_twn_into_chn_sens": 0.6974195570124911,
+    "ci_incl_withdrawn_benign_sens": 0.7104029066971369,
+    "ci_merge_hkg_twn_into_chn_sens": 0.7019147760822689,
     "specs": [
       {
         "spec_id": 1,
-        "scope": "All Active Malignant (2010-2026)",
+        "scope": "All Active Malignant (2010-2025)",
         "metric": "Site-Weighted Count / Mortality",
         "n_countries": 179,
-        "ci": 0.7060346846137067,
-        "gini": 0.7310827113287994,
-        "lmic_to_hic_ratio": 0.06956119556529403,
-        "hic_to_lmic_fold": 14.375831120690616
+        "ci": 0.7105059527299818,
+        "gini": 0.7357789490129574,
+        "lmic_to_hic_ratio": 0.06648755199845785,
+        "hic_to_lmic_fold": 15.04040936900782
       },
       {
         "spec_id": 2,
-        "scope": "All Active Malignant (2010-2026)",
+        "scope": "All Active Malignant (2010-2025)",
         "metric": "Site-Weighted Enrollment / Mortality",
         "n_countries": 179,
-        "ci": 0.6056964396831043,
-        "gini": 0.6843393139204332,
-        "lmic_to_hic_ratio": 0.15112459993012628,
-        "hic_to_lmic_fold": 6.617056392290589
+        "ci": 0.6214451127158248,
+        "gini": 0.6950921326104595,
+        "lmic_to_hic_ratio": 0.1379863789818951,
+        "hic_to_lmic_fold": 7.247092121543445
       },
       {
         "spec_id": 3,
-        "scope": "All Active Malignant (2010-2026)",
+        "scope": "All Active Malignant (2010-2025)",
         "metric": "Fractional Country (1/k) / Mortality",
         "n_countries": 179,
-        "ci": 0.556998160456856,
-        "gini": 0.6330985157418584,
-        "lmic_to_hic_ratio": 0.2089460062012503,
-        "hic_to_lmic_fold": 4.785925408101991
+        "ci": 0.5660349399358385,
+        "gini": 0.638611886042822,
+        "lmic_to_hic_ratio": 0.1973536598053889,
+        "hic_to_lmic_fold": 5.0670456326277575
       },
       {
         "spec_id": 4,
-        "scope": "All Active Malignant (2010-2026)",
+        "scope": "All Active Malignant (2010-2025)",
         "metric": "Unique Trial Presence / Mortality",
         "n_countries": 179,
-        "ci": 0.5703079319515093,
-        "gini": 0.616977330939629,
-        "lmic_to_hic_ratio": 0.1462296333770722,
-        "hic_to_lmic_fold": 6.838559168245806
+        "ci": 0.5754478789145462,
+        "gini": 0.621467232082725,
+        "lmic_to_hic_ratio": 0.13971880890381513,
+        "hic_to_lmic_fold": 7.157232500374501
       },
       {
         "spec_id": 5,
-        "scope": "All Active Malignant (2010-2026)",
+        "scope": "All Active Malignant (2010-2025)",
         "metric": "Site-Weighted Count / Incidence",
         "n_countries": 179,
-        "ci": 0.604076172299199,
-        "gini": 0.6336312317890547,
-        "lmic_to_hic_ratio": 0.0992455460676959,
-        "hic_to_lmic_fold": 10.076018920968956
+        "ci": 0.6089814516591061,
+        "gini": 0.6388088245305419,
+        "lmic_to_hic_ratio": 0.09486026442138225,
+        "hic_to_lmic_fold": 10.541821763830042
       },
       {
         "spec_id": 6,
-        "scope": "Phase III Only",
+        "scope": "Phase 2/3 or Phase 3",
         "metric": "Site-Weighted Count / Mortality",
         "n_countries": 179,
-        "ci": 0.6788714876903906,
-        "gini": 0.711477152526081,
-        "lmic_to_hic_ratio": 0.07848876910382502,
-        "hic_to_lmic_fold": 12.74067629570288
+        "ci": 0.6823214386306451,
+        "gini": 0.7151932029908665,
+        "lmic_to_hic_ratio": 0.07615401788035739,
+        "hic_to_lmic_fold": 13.131283520339807
       },
       {
         "spec_id": 7,
-        "scope": "Phase III Only",
+        "scope": "Phase 2/3 or Phase 3",
         "metric": "Site-Weighted Enrollment / Mortality",
         "n_countries": 179,
-        "ci": 0.4810342448941107,
-        "gini": 0.5418920700453272,
-        "lmic_to_hic_ratio": 0.2788813145061617,
-        "hic_to_lmic_fold": 3.585754756537859
+        "ci": 0.48548322119490267,
+        "gini": 0.5425645863081292,
+        "lmic_to_hic_ratio": 0.2698237036751308,
+        "hic_to_lmic_fold": 3.706123614714018
       },
       {
         "spec_id": 8,
-        "scope": "Phase III Only",
+        "scope": "Phase 2/3 or Phase 3",
         "metric": "Fractional Country (1/k) / Mortality",
         "n_countries": 179,
-        "ci": 0.4064438207760903,
-        "gini": 0.502854363448789,
-        "lmic_to_hic_ratio": 0.34062720051576184,
-        "hic_to_lmic_fold": 2.9357608508241464
+        "ci": 0.4129351470861594,
+        "gini": 0.5065218761956497,
+        "lmic_to_hic_ratio": 0.3253521418154965,
+        "hic_to_lmic_fold": 3.0735927983135536
       },
       {
         "spec_id": 9,
-        "scope": "Phase III Only",
+        "scope": "Phase 2/3 or Phase 3",
         "metric": "Unique Trial Presence / Mortality",
         "n_countries": 179,
-        "ci": 0.5050952877733397,
-        "gini": 0.6483447039704342,
-        "lmic_to_hic_ratio": 0.14970135831367395,
-        "hic_to_lmic_fold": 6.679966108955863
+        "ci": 0.5057059125643192,
+        "gini": 0.6521871109223994,
+        "lmic_to_hic_ratio": 0.1478263829585446,
+        "hic_to_lmic_fold": 6.764692336958775
       },
       {
         "spec_id": 10,
-        "scope": "Phase III Only",
+        "scope": "Phase 2/3 or Phase 3",
         "metric": "Site-Weighted Count / Incidence",
         "n_countries": 179,
-        "ci": 0.5727675516475436,
-        "gini": 0.6113075825387033,
-        "lmic_to_hic_ratio": 0.1119828474278968,
-        "hic_to_lmic_fold": 8.929939030563384
+        "ci": 0.5766278443338481,
+        "gini": 0.6153915994048618,
+        "lmic_to_hic_ratio": 0.10865177098186637,
+        "hic_to_lmic_fold": 9.203715604110096
       },
       {
         "spec_id": 11,
         "scope": "Multinational (>=2 Countries)",
         "metric": "Site-Weighted Count / Mortality",
         "n_countries": 179,
-        "ci": 0.6988514906488256,
-        "gini": 0.7374660289066783,
-        "lmic_to_hic_ratio": 0.05867470392234228,
-        "hic_to_lmic_fold": 17.04311966062121
+        "ci": 0.7010805619099715,
+        "gini": 0.7395302073722048,
+        "lmic_to_hic_ratio": 0.0574705766028184,
+        "hic_to_lmic_fold": 17.400208230222617
       },
       {
         "spec_id": 12,
         "scope": "Multinational (>=2 Countries)",
         "metric": "Site-Weighted Enrollment / Mortality",
         "n_countries": 179,
-        "ci": 0.6558894293925617,
-        "gini": 0.7079479813211502,
-        "lmic_to_hic_ratio": 0.07008561526169135,
-        "hic_to_lmic_fold": 14.268263127406657
+        "ci": 0.6653345794883371,
+        "gini": 0.7101538988360516,
+        "lmic_to_hic_ratio": 0.06644048135072947,
+        "hic_to_lmic_fold": 15.051064948207525
       },
       {
         "spec_id": 13,
         "scope": "Multinational (>=2 Countries)",
         "metric": "Fractional Country (1/k) / Mortality",
         "n_countries": 179,
-        "ci": 0.6597176122034694,
-        "gini": 0.7413915358131873,
-        "lmic_to_hic_ratio": 0.05110458615839102,
-        "hic_to_lmic_fold": 19.567715447311315
+        "ci": 0.6615166516396904,
+        "gini": 0.7434858808052236,
+        "lmic_to_hic_ratio": 0.04981602338892217,
+        "hic_to_lmic_fold": 20.073862423598726
       },
       {
         "spec_id": 14,
         "scope": "Multinational (>=2 Countries)",
         "metric": "Unique Trial Presence / Mortality",
         "n_countries": 179,
-        "ci": 0.5969113457805487,
-        "gini": 0.7230474412490377,
-        "lmic_to_hic_ratio": 0.07757372069568784,
-        "hic_to_lmic_fold": 12.890963473608245
+        "ci": 0.597012630494606,
+        "gini": 0.7240428538827794,
+        "lmic_to_hic_ratio": 0.07723647725074184,
+        "hic_to_lmic_fold": 12.947250257848797
       },
       {
         "spec_id": 15,
         "scope": "Multinational (>=2 Countries)",
         "metric": "Site-Weighted Count / Incidence",
         "n_countries": 179,
-        "ci": 0.5915733994569785,
-        "gini": 0.6374123679917518,
-        "lmic_to_hic_ratio": 0.08371338335706512,
-        "hic_to_lmic_fold": 11.945521252374558
+        "ci": 0.5941381760956448,
+        "gini": 0.6395224312017842,
+        "lmic_to_hic_ratio": 0.08199541010502398,
+        "hic_to_lmic_fold": 12.195804603198496
       },
       {
         "spec_id": 16,
         "scope": "Excluding China (Non-China Global)",
         "metric": "Site-Weighted Count / Mortality",
         "n_countries": 178,
-        "ci": 0.6987427108489926,
-        "gini": 0.7294805369903715,
-        "lmic_to_hic_ratio": 0.04824865136156911,
-        "hic_to_lmic_fold": 20.72596791371701
+        "ci": 0.7002155586043572,
+        "gini": 0.7306322392272646,
+        "lmic_to_hic_ratio": 0.04757545533352055,
+        "hic_to_lmic_fold": 21.019241812603813
       },
       {
         "spec_id": 17,
         "scope": "Excluding China (Non-China Global)",
         "metric": "Site-Weighted Enrollment / Mortality",
         "n_countries": 178,
-        "ci": 0.6833329096208584,
-        "gini": 0.7494721192916466,
-        "lmic_to_hic_ratio": 0.052006711172564064,
-        "hic_to_lmic_fold": 19.22828760853361
+        "ci": 0.6904720134389372,
+        "gini": 0.7534043841615286,
+        "lmic_to_hic_ratio": 0.04787983156626442,
+        "hic_to_lmic_fold": 20.885620673414994
       },
       {
         "spec_id": 18,
         "scope": "Excluding China (Non-China Global)",
         "metric": "Fractional Country (1/k) / Mortality",
         "n_countries": 178,
-        "ci": 0.6665960680559139,
-        "gini": 0.7166337946318113,
-        "lmic_to_hic_ratio": 0.07436394849383297,
-        "hic_to_lmic_fold": 13.447376319493449
+        "ci": 0.6681812557675962,
+        "gini": 0.7172699211344882,
+        "lmic_to_hic_ratio": 0.07147220286493487,
+        "hic_to_lmic_fold": 13.991453459042777
       },
       {
         "spec_id": 19,
         "scope": "Excluding China (Non-China Global)",
         "metric": "Unique Trial Presence / Mortality",
         "n_countries": 178,
-        "ci": 0.58758276795146,
-        "gini": 0.6449079079849321,
-        "lmic_to_hic_ratio": 0.09502203880801709,
-        "hic_to_lmic_fold": 10.523874382661944
+        "ci": 0.5871307748621944,
+        "gini": 0.6448466684428853,
+        "lmic_to_hic_ratio": 0.09403390040042688,
+        "hic_to_lmic_fold": 10.634462632536515
       },
       {
         "spec_id": 20,
         "scope": "Excluding China (Non-China Global)",
         "metric": "Site-Weighted Count / Incidence",
         "n_countries": 178,
-        "ci": 0.5720692994957022,
-        "gini": 0.6093664634252318,
-        "lmic_to_hic_ratio": 0.07255687860675547,
-        "hic_to_lmic_fold": 13.782290793128112
+        "ci": 0.5738451794422073,
+        "gini": 0.6108036427607917,
+        "lmic_to_hic_ratio": 0.07154451865249203,
+        "hic_to_lmic_fold": 13.977311174001002
       }
-    ]
+    ],
+    "full_2010_2026_sens": {
+      "ci_min": 0.4064438207760903,
+      "ci_max": 0.7060346846137067,
+      "specs": [
+        {
+          "spec_id": 1,
+          "scope": "All Active Malignant (2010-2026)",
+          "metric": "Site-Weighted Count / Mortality",
+          "n_countries": 179,
+          "ci": 0.7060346846137067,
+          "gini": 0.7310827113287994,
+          "lmic_to_hic_ratio": 0.06956119556529403,
+          "hic_to_lmic_fold": 14.375831120690616
+        },
+        {
+          "spec_id": 2,
+          "scope": "All Active Malignant (2010-2026)",
+          "metric": "Site-Weighted Enrollment / Mortality",
+          "n_countries": 179,
+          "ci": 0.6056964396831043,
+          "gini": 0.6843393139204332,
+          "lmic_to_hic_ratio": 0.15112459993012628,
+          "hic_to_lmic_fold": 6.617056392290589
+        },
+        {
+          "spec_id": 3,
+          "scope": "All Active Malignant (2010-2026)",
+          "metric": "Fractional Country (1/k) / Mortality",
+          "n_countries": 179,
+          "ci": 0.556998160456856,
+          "gini": 0.6330985157418584,
+          "lmic_to_hic_ratio": 0.2089460062012503,
+          "hic_to_lmic_fold": 4.785925408101991
+        },
+        {
+          "spec_id": 4,
+          "scope": "All Active Malignant (2010-2026)",
+          "metric": "Unique Trial Presence / Mortality",
+          "n_countries": 179,
+          "ci": 0.5703079319515093,
+          "gini": 0.616977330939629,
+          "lmic_to_hic_ratio": 0.1462296333770722,
+          "hic_to_lmic_fold": 6.838559168245806
+        },
+        {
+          "spec_id": 5,
+          "scope": "All Active Malignant (2010-2026)",
+          "metric": "Site-Weighted Count / Incidence",
+          "n_countries": 179,
+          "ci": 0.604076172299199,
+          "gini": 0.6336312317890547,
+          "lmic_to_hic_ratio": 0.0992455460676959,
+          "hic_to_lmic_fold": 10.076018920968956
+        },
+        {
+          "spec_id": 6,
+          "scope": "Phase 2/3 or Phase 3",
+          "metric": "Site-Weighted Count / Mortality",
+          "n_countries": 179,
+          "ci": 0.6788714876903906,
+          "gini": 0.711477152526081,
+          "lmic_to_hic_ratio": 0.07848876910382502,
+          "hic_to_lmic_fold": 12.74067629570288
+        },
+        {
+          "spec_id": 7,
+          "scope": "Phase 2/3 or Phase 3",
+          "metric": "Site-Weighted Enrollment / Mortality",
+          "n_countries": 179,
+          "ci": 0.4810342448941107,
+          "gini": 0.5418920700453272,
+          "lmic_to_hic_ratio": 0.2788813145061617,
+          "hic_to_lmic_fold": 3.585754756537859
+        },
+        {
+          "spec_id": 8,
+          "scope": "Phase 2/3 or Phase 3",
+          "metric": "Fractional Country (1/k) / Mortality",
+          "n_countries": 179,
+          "ci": 0.4064438207760903,
+          "gini": 0.502854363448789,
+          "lmic_to_hic_ratio": 0.34062720051576184,
+          "hic_to_lmic_fold": 2.9357608508241464
+        },
+        {
+          "spec_id": 9,
+          "scope": "Phase 2/3 or Phase 3",
+          "metric": "Unique Trial Presence / Mortality",
+          "n_countries": 179,
+          "ci": 0.5050952877733397,
+          "gini": 0.6483447039704342,
+          "lmic_to_hic_ratio": 0.14970135831367395,
+          "hic_to_lmic_fold": 6.679966108955863
+        },
+        {
+          "spec_id": 10,
+          "scope": "Phase 2/3 or Phase 3",
+          "metric": "Site-Weighted Count / Incidence",
+          "n_countries": 179,
+          "ci": 0.5727675516475436,
+          "gini": 0.6113075825387033,
+          "lmic_to_hic_ratio": 0.1119828474278968,
+          "hic_to_lmic_fold": 8.929939030563384
+        },
+        {
+          "spec_id": 11,
+          "scope": "Multinational (>=2 Countries)",
+          "metric": "Site-Weighted Count / Mortality",
+          "n_countries": 179,
+          "ci": 0.6988514906488256,
+          "gini": 0.7374660289066783,
+          "lmic_to_hic_ratio": 0.05867470392234228,
+          "hic_to_lmic_fold": 17.04311966062121
+        },
+        {
+          "spec_id": 12,
+          "scope": "Multinational (>=2 Countries)",
+          "metric": "Site-Weighted Enrollment / Mortality",
+          "n_countries": 179,
+          "ci": 0.6558894293925617,
+          "gini": 0.7079479813211502,
+          "lmic_to_hic_ratio": 0.07008561526169135,
+          "hic_to_lmic_fold": 14.268263127406657
+        },
+        {
+          "spec_id": 13,
+          "scope": "Multinational (>=2 Countries)",
+          "metric": "Fractional Country (1/k) / Mortality",
+          "n_countries": 179,
+          "ci": 0.6597176122034694,
+          "gini": 0.7413915358131873,
+          "lmic_to_hic_ratio": 0.05110458615839102,
+          "hic_to_lmic_fold": 19.567715447311315
+        },
+        {
+          "spec_id": 14,
+          "scope": "Multinational (>=2 Countries)",
+          "metric": "Unique Trial Presence / Mortality",
+          "n_countries": 179,
+          "ci": 0.5969113457805487,
+          "gini": 0.7230474412490377,
+          "lmic_to_hic_ratio": 0.07757372069568784,
+          "hic_to_lmic_fold": 12.890963473608245
+        },
+        {
+          "spec_id": 15,
+          "scope": "Multinational (>=2 Countries)",
+          "metric": "Site-Weighted Count / Incidence",
+          "n_countries": 179,
+          "ci": 0.5915733994569785,
+          "gini": 0.6374123679917518,
+          "lmic_to_hic_ratio": 0.08371338335706512,
+          "hic_to_lmic_fold": 11.945521252374558
+        },
+        {
+          "spec_id": 16,
+          "scope": "Excluding China (Non-China Global)",
+          "metric": "Site-Weighted Count / Mortality",
+          "n_countries": 178,
+          "ci": 0.6987427108489926,
+          "gini": 0.7294805369903715,
+          "lmic_to_hic_ratio": 0.04824865136156911,
+          "hic_to_lmic_fold": 20.72596791371701
+        },
+        {
+          "spec_id": 17,
+          "scope": "Excluding China (Non-China Global)",
+          "metric": "Site-Weighted Enrollment / Mortality",
+          "n_countries": 178,
+          "ci": 0.6833329096208584,
+          "gini": 0.7494721192916466,
+          "lmic_to_hic_ratio": 0.052006711172564064,
+          "hic_to_lmic_fold": 19.22828760853361
+        },
+        {
+          "spec_id": 18,
+          "scope": "Excluding China (Non-China Global)",
+          "metric": "Fractional Country (1/k) / Mortality",
+          "n_countries": 178,
+          "ci": 0.6665960680559139,
+          "gini": 0.7166337946318113,
+          "lmic_to_hic_ratio": 0.07436394849383297,
+          "hic_to_lmic_fold": 13.447376319493449
+        },
+        {
+          "spec_id": 19,
+          "scope": "Excluding China (Non-China Global)",
+          "metric": "Unique Trial Presence / Mortality",
+          "n_countries": 178,
+          "ci": 0.58758276795146,
+          "gini": 0.6449079079849321,
+          "lmic_to_hic_ratio": 0.09502203880801709,
+          "hic_to_lmic_fold": 10.523874382661944
+        },
+        {
+          "spec_id": 20,
+          "scope": "Excluding China (Non-China Global)",
+          "metric": "Site-Weighted Count / Incidence",
+          "n_countries": 178,
+          "ci": 0.5720692994957022,
+          "gini": 0.6093664634252318,
+          "lmic_to_hic_ratio": 0.07255687860675547,
+          "hic_to_lmic_fold": 13.782290793128112
+        }
+      ]
+    }
   },
   "top_15_countries_by_sites": [
     {
@@ -3897,9 +5701,9 @@
       "country": "United States of America",
       "income_group": "HIC",
       "cancer_deaths": 632166,
-      "sites_all": 409657,
-      "sites_p3": 189380,
-      "sites_per_1k_deaths": 648.0212475837043,
+      "sites_all_2010_2025": 397277,
+      "sites_p3_2010_2025": 184242,
+      "sites25_per_1k_deaths": 628.4377837466741,
       "parity_ratio": 7.693686617774181,
       "mir": 0.25669328618780224,
       "dirac_mv_units": 3898
@@ -3909,9 +5713,9 @@
       "country": "China",
       "income_group": "UMIC",
       "cancer_deaths": 2582164,
-      "sites_all": 58142,
-      "sites_p3": 26112,
-      "sites_per_1k_deaths": 22.51677275339599,
+      "sites_all_2010_2025": 52416,
+      "sites_p3_2010_2025": 23879,
+      "sites25_per_1k_deaths": 20.299252874720583,
       "parity_ratio": 0.26733227321514347,
       "mir": 0.5013353856620196,
       "dirac_mv_units": 2932
@@ -3921,9 +5725,9 @@
       "country": "France (metropolitan)",
       "income_group": "HIC",
       "cancer_deaths": 182173,
-      "sites_all": 44109,
-      "sites_p3": 18911,
-      "sites_per_1k_deaths": 242.12698918061403,
+      "sites_all_2010_2025": 42156,
+      "sites_p3_2010_2025": 18173,
+      "sites25_per_1k_deaths": 231.40641039012368,
       "parity_ratio": 2.8746729885893463,
       "mir": 0.43204278379243694,
       "dirac_mv_units": 570
@@ -3933,9 +5737,9 @@
       "country": "Spain",
       "income_group": "HIC",
       "cancer_deaths": 115696,
-      "sites_all": 34327,
-      "sites_p3": 15745,
-      "sites_per_1k_deaths": 296.69997234130824,
+      "sites_all_2010_2025": 32655,
+      "sites_p3_2010_2025": 14993,
+      "sites25_per_1k_deaths": 282.2483059051307,
       "parity_ratio": 3.5225953087308857,
       "mir": 0.42551250836710824,
       "dirac_mv_units": 262
@@ -3945,9 +5749,9 @@
       "country": "Germany",
       "income_group": "HIC",
       "cancer_deaths": 256954,
-      "sites_all": 28441,
-      "sites_p3": 15994,
-      "sites_per_1k_deaths": 110.68518100516046,
+      "sites_all_2010_2025": 27437,
+      "sites_p3_2010_2025": 15402,
+      "sites25_per_1k_deaths": 106.77786685554612,
       "parity_ratio": 1.3141190957250493,
       "mir": 0.45351199374500295,
       "dirac_mv_units": 723
@@ -3957,9 +5761,9 @@
       "country": "Italy",
       "income_group": "HIC",
       "cancer_deaths": 182212,
-      "sites_all": 27556,
-      "sites_p3": 14524,
-      "sites_per_1k_deaths": 151.23043487805413,
+      "sites_all_2010_2025": 26515,
+      "sites_p3_2010_2025": 14005,
+      "sites25_per_1k_deaths": 145.5173095076065,
       "parity_ratio": 1.795496023255262,
       "mir": 0.4240496165885105,
       "dirac_mv_units": 567
@@ -3969,9 +5773,9 @@
       "country": "Japan",
       "income_group": "HIC",
       "cancer_deaths": 455037,
-      "sites_all": 22850,
-      "sites_p3": 15509,
-      "sites_per_1k_deaths": 50.215696745539375,
+      "sites_all_2010_2025": 21601,
+      "sites_p3_2010_2025": 14713,
+      "sites25_per_1k_deaths": 47.47086500658188,
       "parity_ratio": 0.5961900716896772,
       "mir": 0.42652707711169974,
       "dirac_mv_units": 834
@@ -3981,9 +5785,9 @@
       "country": "United Kingdom",
       "income_group": "HIC",
       "cancer_deaths": 183607,
-      "sites_all": 20073,
-      "sites_p3": 10098,
-      "sites_per_1k_deaths": 109.32589716078363,
+      "sites_all_2010_2025": 19450,
+      "sites_p3_2010_2025": 9704,
+      "sites25_per_1k_deaths": 105.93278034061882,
       "parity_ratio": 1.2979808842663458,
       "mir": 0.4005571808481628,
       "dirac_mv_units": 358
@@ -3993,9 +5797,9 @@
       "country": "Canada",
       "income_group": "HIC",
       "cancer_deaths": 91998,
-      "sites_all": 16704,
-      "sites_p3": 8560,
-      "sites_per_1k_deaths": 181.56916454705538,
+      "sites_all_2010_2025": 16173,
+      "sites_p3_2010_2025": 8260,
+      "sites25_per_1k_deaths": 175.79729994130307,
       "parity_ratio": 2.1556951360544345,
       "mir": 0.30489061811288487,
       "dirac_mv_units": 296
@@ -4005,9 +5809,9 @@
       "country": "Korea, Republic of",
       "income_group": "HIC",
       "cancer_deaths": 101333,
-      "sites_all": 16064,
-      "sites_p3": 7906,
-      "sites_per_1k_deaths": 158.5268372593331,
+      "sites_all_2010_2025": 15314,
+      "sites_p3_2010_2025": 7480,
+      "sites25_per_1k_deaths": 151.1254971233458,
       "parity_ratio": 1.8821231725471386,
       "mir": 0.4049319272558712,
       "dirac_mv_units": 190
@@ -4017,9 +5821,9 @@
       "country": "Australia",
       "income_group": "HIC",
       "cancer_deaths": 54551,
-      "sites_all": 15188,
-      "sites_p3": 7678,
-      "sites_per_1k_deaths": 278.41836079998535,
+      "sites_all_2010_2025": 14317,
+      "sites_p3_2010_2025": 7301,
+      "sites25_per_1k_deaths": 262.4516507488405,
       "parity_ratio": 3.305545342250189,
       "mir": 0.2425955244058631,
       "dirac_mv_units": 224
@@ -4029,9 +5833,9 @@
       "country": "Belgium",
       "income_group": "HIC",
       "cancer_deaths": 28692,
-      "sites_all": 9662,
-      "sites_p3": 5100,
-      "sites_per_1k_deaths": 336.74891955945907,
+      "sites_all_2010_2025": 9351,
+      "sites_p3_2010_2025": 4934,
+      "sites25_per_1k_deaths": 325.90966122961106,
       "parity_ratio": 3.998079793872604,
       "mir": 0.35856484085029805,
       "dirac_mv_units": 99
@@ -4041,9 +5845,9 @@
       "country": "Brazil",
       "income_group": "UMIC",
       "cancer_deaths": 286654,
-      "sites_all": 9387,
-      "sites_p3": 7166,
-      "sites_per_1k_deaths": 32.74679578865113,
+      "sites_all_2010_2025": 8934,
+      "sites_p3_2010_2025": 6829,
+      "sites25_per_1k_deaths": 31.166493403196885,
       "parity_ratio": 0.3887890797926124,
       "mir": 0.4474948288646919,
       "dirac_mv_units": 370
@@ -4053,9 +5857,9 @@
       "country": "Poland",
       "income_group": "HIC",
       "cancer_deaths": 114190,
-      "sites_all": 9148,
-      "sites_p3": 6177,
-      "sites_per_1k_deaths": 80.11209387862334,
+      "sites_all_2010_2025": 8743,
+      "sites_p3_2010_2025": 5908,
+      "sites25_per_1k_deaths": 76.5653735003065,
       "parity_ratio": 0.9511375543534457,
       "mir": 0.5630753906615975,
       "dirac_mv_units": 173
@@ -4065,9 +5869,9 @@
       "country": "The Netherlands",
       "income_group": "HIC",
       "cancer_deaths": 51051,
-      "sites_all": 8897,
-      "sites_p3": 4215,
-      "sites_per_1k_deaths": 174.2767036884684,
+      "sites_all_2010_2025": 8600,
+      "sites_p3_2010_2025": 4058,
+      "sites25_per_1k_deaths": 168.45899198840377,
       "parity_ratio": 2.0691147828213325,
       "mir": 0.3890963690131398,
       "dirac_mv_units": 154
@@ -4079,9 +5883,9 @@
       "country": "Myanmar",
       "income_group": "LMIC",
       "cancer_deaths": 53412,
-      "sites_all": 1,
-      "sites_p3": 1,
-      "sites_per_1k_deaths": 0.018722384482887742,
+      "sites_all_2010_2025": 1,
+      "sites_p3_2010_2025": 1,
+      "sites25_per_1k_deaths": 0.018722384482887742,
       "parity_ratio": 0.00022228308020133295,
       "mir": 0.7130822530472745,
       "dirac_mv_units": 23
@@ -4091,9 +5895,9 @@
       "country": "Korea, Democratic People's Republic of",
       "income_group": "LIC",
       "cancer_deaths": 51108,
-      "sites_all": 1,
-      "sites_p3": 0,
-      "sites_per_1k_deaths": 0.019566408390075916,
+      "sites_all_2010_2025": 1,
+      "sites_p3_2010_2025": 0,
+      "sites25_per_1k_deaths": 0.019566408390075916,
       "parity_ratio": 0.00023230382483590818,
       "mir": 0.7247305728871242,
       "dirac_mv_units": 2
@@ -4103,9 +5907,9 @@
       "country": "Congo, Democratic Republic of",
       "income_group": "LIC",
       "cancer_deaths": 44261,
-      "sites_all": 2,
-      "sites_p3": 1,
-      "sites_per_1k_deaths": 0.04518650730891756,
+      "sites_all_2010_2025": 2,
+      "sites_p3_2010_2025": 1,
+      "sites25_per_1k_deaths": 0.04518650730891756,
       "parity_ratio": 0.0005364805982564151,
       "mir": 0.6346663990019932,
       "dirac_mv_units": 1
@@ -4115,9 +5919,9 @@
       "country": "Sudan",
       "income_group": "LIC",
       "cancer_deaths": 25766,
-      "sites_all": 5,
-      "sites_p3": 0,
-      "sites_per_1k_deaths": 0.19405417992703564,
+      "sites_all_2010_2025": 5,
+      "sites_p3_2010_2025": 0,
+      "sites25_per_1k_deaths": 0.19405417992703564,
       "parity_ratio": 0.0023039245283927646,
       "mir": 0.6281019940519721,
       "dirac_mv_units": 6
@@ -4127,21 +5931,33 @@
       "country": "Ethiopia",
       "income_group": "LIC",
       "cancer_deaths": 46841,
-      "sites_all": 12,
-      "sites_p3": 0,
-      "sites_per_1k_deaths": 0.25618582011485663,
+      "sites_all_2010_2025": 10,
+      "sites_p3_2010_2025": 0,
+      "sites25_per_1k_deaths": 0.2134881834290472,
       "parity_ratio": 0.003041587638106854,
       "mir": 0.5911356781382905,
       "dirac_mv_units": 3
+    },
+    {
+      "iso3": "UZB",
+      "country": "Uzbekistan",
+      "income_group": "LMIC",
+      "cancer_deaths": 22509,
+      "sites_all_2010_2025": 6,
+      "sites_p3_2010_2025": 1,
+      "sites25_per_1k_deaths": 0.2665600426496068,
+      "parity_ratio": 0.004219675287116653,
+      "mir": 0.5851813336799688,
+      "dirac_mv_units": 20
     },
     {
       "iso3": "LKA",
       "country": "Sri Lanka",
       "income_group": "UMIC",
       "cancer_deaths": 27165,
-      "sites_all": 8,
-      "sites_p3": 3,
-      "sites_per_1k_deaths": 0.2944965948831217,
+      "sites_all_2010_2025": 8,
+      "sites_p3_2010_2025": 3,
+      "sites25_per_1k_deaths": 0.2944965948831217,
       "parity_ratio": 0.0034964355250398957,
       "mir": 0.6255180989223542,
       "dirac_mv_units": 29
@@ -4151,33 +5967,21 @@
       "country": "Bangladesh",
       "income_group": "LMIC",
       "cancer_deaths": 138906,
-      "sites_all": 44,
-      "sites_p3": 9,
-      "sites_per_1k_deaths": 0.3167609750478741,
+      "sites_all_2010_2025": 42,
+      "sites_p3_2010_2025": 9,
+      "sites25_per_1k_deaths": 0.30236274890933434,
       "parity_ratio": 0.0037607712460757505,
       "mir": 0.7417695967703177,
       "dirac_mv_units": 31
-    },
-    {
-      "iso3": "UZB",
-      "country": "Uzbekistan",
-      "income_group": "LMIC",
-      "cancer_deaths": 22509,
-      "sites_all": 8,
-      "sites_p3": 1,
-      "sites_per_1k_deaths": 0.35541339019947576,
-      "parity_ratio": 0.004219675287116653,
-      "mir": 0.5851813336799688,
-      "dirac_mv_units": 20
     },
     {
       "iso3": "VEN",
       "country": "Venezuela",
       "income_group": "LMIC",
       "cancer_deaths": 30883,
-      "sites_all": 14,
-      "sites_p3": 10,
-      "sites_per_1k_deaths": 0.45332383511964514,
+      "sites_all_2010_2025": 14,
+      "sites_p3_2010_2025": 10,
+      "sites25_per_1k_deaths": 0.45332383511964514,
       "parity_ratio": 0.005382125257131442,
       "mir": 0.5008839223445838,
       "dirac_mv_units": 59
@@ -4187,9 +5991,9 @@
       "country": "Nigeria",
       "income_group": "LMIC",
       "cancer_deaths": 90795,
-      "sites_all": 51,
-      "sites_p3": 4,
-      "sites_per_1k_deaths": 0.5617049396993227,
+      "sites_all_2010_2025": 49,
+      "sites_p3_2010_2025": 3,
+      "sites25_per_1k_deaths": 0.5396772950052315,
       "parity_ratio": 0.006668889012229675,
       "mir": 0.5963115965348973,
       "dirac_mv_units": 18
@@ -4199,9 +6003,9 @@
       "country": "Indonesia",
       "income_group": "UMIC",
       "cancer_deaths": 283299,
-      "sites_all": 174,
-      "sites_p3": 72,
-      "sites_per_1k_deaths": 0.6141920726864549,
+      "sites_all_2010_2025": 158,
+      "sites_p3_2010_2025": 71,
+      "sites25_per_1k_deaths": 0.5577146407152866,
       "parity_ratio": 0.007292046901225085,
       "mir": 0.5975725769538245,
       "dirac_mv_units": 87
@@ -4211,9 +6015,9 @@
       "country": "Algeria",
       "income_group": "UMIC",
       "cancer_deaths": 37135,
-      "sites_all": 26,
-      "sites_p3": 23,
-      "sites_per_1k_deaths": 0.700148108253669,
+      "sites_all_2010_2025": 26,
+      "sites_p3_2010_2025": 23,
+      "sites25_per_1k_deaths": 0.700148108253669,
       "parity_ratio": 0.008312567143464478,
       "mir": 0.5099210435976657,
       "dirac_mv_units": 64
@@ -4223,9 +6027,9 @@
       "country": "Cuba",
       "income_group": "UMIC",
       "cancer_deaths": 28127,
-      "sites_all": 21,
-      "sites_p3": 7,
-      "sites_per_1k_deaths": 0.7466135741458385,
+      "sites_all_2010_2025": 21,
+      "sites_p3_2010_2025": 7,
+      "sites25_per_1k_deaths": 0.7466135741458385,
       "parity_ratio": 0.008864232284779233,
       "mir": 0.5659128405295561,
       "dirac_mv_units": 20
@@ -4235,9 +6039,9 @@
       "country": "Morocco",
       "income_group": "LMIC",
       "cancer_deaths": 26459,
-      "sites_all": 27,
-      "sites_p3": 21,
-      "sites_per_1k_deaths": 1.020446728901319,
+      "sites_all_2010_2025": 26,
+      "sites_p3_2010_2025": 21,
+      "sites25_per_1k_deaths": 0.9826524056086776,
       "parity_ratio": 0.01211533938366027,
       "mir": 0.5518730185216085,
       "dirac_mv_units": 91
@@ -4247,9 +6051,9 @@
       "country": "Pakistan",
       "income_group": "LMIC",
       "cancer_deaths": 119742,
-      "sites_all": 179,
-      "sites_p3": 18,
-      "sites_per_1k_deaths": 1.4948806600858513,
+      "sites_all_2010_2025": 140,
+      "sites_p3_2010_2025": 16,
+      "sites25_per_1k_deaths": 1.16918040453642,
       "parity_ratio": 0.017748096027030893,
       "mir": 0.6292010845576644,
       "dirac_mv_units": 84

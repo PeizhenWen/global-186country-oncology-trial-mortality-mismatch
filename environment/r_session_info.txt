@@ -1,21 +1,25 @@
-R version: R version 4.5.3 (2026-03-11)
+R version 4.5.3 (2026-03-11)
 Platform: aarch64-apple-darwin25.3.0
-OS: Darwin 27.4.0
-Locale: C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+Running under: macOS 27.4
 
-Base packages:
-  base, compiler, datasets, graphics, grDevices, grid, methods, parallel, splines, stats, stats4, tcltk, tools, utils
+Matrix products: default
+BLAS:   /opt/homebrew/Cellar/openblas/0.3.32/lib/libopenblasp-r0.3.32.dylib 
+LAPACK: /opt/homebrew/Cellar/r/4.5.3/lib/R/lib/libRlapack.dylib;  LAPACK version 3.12.1
 
-Core analytical packages:
-  MASS: 7.3-65
-  boot: 1.3-32
-  cmprsk: 2.2-12
-  dplyr: 1.2.0
-  fixest: 0.14.2
-  jsonlite: 2.0.0
-  lme4: 2.0-1
-  lmtest: 0.9-40
-  quantreg: 6.1
-  sandwich: 3.1-1
-  survival: 3.8-6
-  tidyr: 1.3.2
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] jsonlite_2.0.0 lmtest_0.9-40  zoo_1.8-15     sandwich_3.1-1 fixest_0.14.2 
+
+loaded via a namespace (and not attached):
+ [1] compiler_4.5.3      tools_4.5.3         dreamerr_1.5.0     
+ [4] Rcpp_1.1.1          nlme_3.1-168        grid_4.5.3         
+ [7] Formula_1.2-5       numDeriv_2016.8-1.1 stringmagic_1.3.0  
+[10] lattice_0.22-9     

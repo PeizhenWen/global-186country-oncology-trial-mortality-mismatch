@@ -1,174 +1,501 @@
 {
   "fixest_version": "0.14.2",
-  "panel_window": "2010-2025 complete calendar years",
+  "panel_window": "2010-2025 complete calendar years (cleaned ICD-10 25-tumor crosswalk)",
   "offset": "log(cancer_deaths)",
   "fixed_effects": "tumor_code (25 GLOBOCAN 2024 tumor types)",
   "clustering": "country (iso3)",
   "all_sites": {
     "outcome": "sites_all",
+    "formula": "sites_all ~ log_che_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
     "n_cells": 4192,
     "n_countries_clusters": 173,
     "n_tumors_fe": 25,
-    "n_zero_site_cells": 2638,
-    "pseudo_r2": 0.9624,
+    "n_zero_site_cells": 2669,
+    "pseudo_r2": 0.9625,
+    "within_pseudo_r2": 0.8801,
+    "within_mcfadden_r2_vs_fe_offset": 0.8801,
     "coefs": {
       "log_che_z": {
-        "beta": 0.9256,
-        "se_cluster_iso3": 0.208,
-        "irr": 2.523,
-        "irr_ci_low": 1.679,
-        "irr_ci_high": 3.793,
-        "p": 8.5551e-06
+        "beta": 0.9236,
+        "se_cluster_iso3": 0.2067,
+        "irr": 2.5182,
+        "irr_ci_low": 1.6795,
+        "irr_ci_high": 3.7759,
+        "p": 7.8731e-06
       },
       "log1p_mv_1k_z": {
-        "beta": 0.7788,
-        "se_cluster_iso3": 0.1622,
-        "irr": 2.179,
-        "irr_ci_low": 1.585,
-        "irr_ci_high": 2.995,
-        "p": 1.5846e-06
+        "beta": 0.7791,
+        "se_cluster_iso3": 0.1616,
+        "irr": 2.1796,
+        "irr_ci_low": 1.5879,
+        "irr_ci_high": 2.9918,
+        "p": 1.4249e-06
       },
       "log1p_phys_z": {
-        "beta": 0.2097,
-        "se_cluster_iso3": 0.2152,
-        "irr": 1.233,
-        "irr_ci_low": 0.809,
-        "irr_ci_high": 1.88,
-        "p": 0.3299
+        "beta": 0.2035,
+        "se_cluster_iso3": 0.2143,
+        "irr": 1.2256,
+        "irr_ci_low": 0.8053,
+        "irr_ci_high": 1.8654,
+        "p": 0.3424
       },
       "uhc_index_z": {
-        "beta": 0.1492,
-        "se_cluster_iso3": 0.2219,
-        "irr": 1.161,
-        "irr_ci_low": 0.751,
-        "irr_ci_high": 1.794,
-        "p": 0.5014
+        "beta": 0.1516,
+        "se_cluster_iso3": 0.2202,
+        "irr": 1.1636,
+        "irr_ci_low": 0.7558,
+        "irr_ci_high": 1.7915,
+        "p": 0.4912
       }
     }
   },
   "industry_sites": {
     "outcome": "sites_ind",
+    "formula": "sites_ind ~ log_che_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
     "n_cells": 4192,
     "n_countries_clusters": 173,
     "n_tumors_fe": 25,
-    "n_zero_site_cells": 2843,
-    "pseudo_r2": 0.9354,
+    "n_zero_site_cells": 2872,
+    "pseudo_r2": 0.9362,
+    "within_pseudo_r2": 0.7498,
+    "within_mcfadden_r2_vs_fe_offset": 0.7498,
     "coefs": {
       "log_che_z": {
-        "beta": 0.8355,
-        "se_cluster_iso3": 0.2174,
-        "irr": 2.306,
-        "irr_ci_low": 1.506,
-        "irr_ci_high": 3.531,
+        "beta": 0.8312,
+        "se_cluster_iso3": 0.2178,
+        "irr": 2.2961,
+        "irr_ci_low": 1.4981,
+        "irr_ci_high": 3.519,
         "p": 0.0001
       },
       "log1p_mv_1k_z": {
-        "beta": 0.3354,
-        "se_cluster_iso3": 0.1576,
-        "irr": 1.398,
-        "irr_ci_low": 1.027,
+        "beta": 0.3342,
+        "se_cluster_iso3": 0.1583,
+        "irr": 1.3968,
+        "irr_ci_low": 1.0241,
         "irr_ci_high": 1.905,
-        "p": 0.0334
+        "p": 0.0348
       },
       "log1p_phys_z": {
-        "beta": 0.6419,
-        "se_cluster_iso3": 0.2176,
-        "irr": 1.9,
-        "irr_ci_low": 1.24,
-        "irr_ci_high": 2.911,
-        "p": 0.0032
+        "beta": 0.6381,
+        "se_cluster_iso3": 0.2172,
+        "irr": 1.8928,
+        "irr_ci_low": 1.2366,
+        "irr_ci_high": 2.8973,
+        "p": 0.0033
       },
       "uhc_index_z": {
-        "beta": 0.0495,
-        "se_cluster_iso3": 0.2286,
-        "irr": 1.051,
-        "irr_ci_low": 0.671,
-        "irr_ci_high": 1.645,
-        "p": 0.8285
+        "beta": 0.0526,
+        "se_cluster_iso3": 0.2287,
+        "irr": 1.054,
+        "irr_ci_low": 0.6733,
+        "irr_ci_high": 1.6502,
+        "p": 0.818
       }
     }
   },
   "academic_sites": {
     "outcome": "sites_acad",
+    "formula": "sites_acad ~ log_che_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
     "n_cells": 4192,
     "n_countries_clusters": 173,
     "n_tumors_fe": 25,
-    "n_zero_site_cells": 3053,
-    "pseudo_r2": 0.9702,
+    "n_zero_site_cells": 3083,
+    "pseudo_r2": 0.9703,
+    "within_pseudo_r2": 0.9243,
+    "within_mcfadden_r2_vs_fe_offset": 0.9243,
     "coefs": {
       "log_che_z": {
-        "beta": 1.4361,
-        "se_cluster_iso3": 0.6314,
-        "irr": 4.204,
-        "irr_ci_low": 1.22,
-        "irr_ci_high": 14.493,
-        "p": 0.0229
+        "beta": 1.4407,
+        "se_cluster_iso3": 0.6302,
+        "irr": 4.2235,
+        "irr_ci_low": 1.2282,
+        "irr_ci_high": 14.5239,
+        "p": 0.0222
       },
       "log1p_mv_1k_z": {
-        "beta": 1.1599,
-        "se_cluster_iso3": 0.3282,
-        "irr": 3.19,
-        "irr_ci_low": 1.677,
-        "irr_ci_high": 6.068,
+        "beta": 1.1588,
+        "se_cluster_iso3": 0.3268,
+        "irr": 3.1861,
+        "irr_ci_low": 1.6791,
+        "irr_ci_high": 6.0458,
         "p": 0.0004
       },
       "log1p_phys_z": {
-        "beta": -0.2153,
-        "se_cluster_iso3": 0.3841,
-        "irr": 0.806,
-        "irr_ci_low": 0.38,
-        "irr_ci_high": 1.712,
-        "p": 0.575
+        "beta": -0.2257,
+        "se_cluster_iso3": 0.3834,
+        "irr": 0.798,
+        "irr_ci_low": 0.3764,
+        "irr_ci_high": 1.6919,
+        "p": 0.5562
       },
       "uhc_index_z": {
-        "beta": -0.0698,
-        "se_cluster_iso3": 0.8858,
-        "irr": 0.933,
-        "irr_ci_low": 0.164,
-        "irr_ci_high": 5.293,
-        "p": 0.9372
+        "beta": -0.0708,
+        "se_cluster_iso3": 0.8823,
+        "irr": 0.9316,
+        "irr_ci_low": 0.1653,
+        "irr_ci_high": 5.2514,
+        "p": 0.936
+      }
+    }
+  },
+  "academic_nounk_sites": {
+    "outcome": "sites_acad_nounk",
+    "formula": "sites_acad_nounk ~ log_che_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 3083,
+    "pseudo_r2": 0.9703,
+    "within_pseudo_r2": 0.9244,
+    "within_mcfadden_r2_vs_fe_offset": 0.9244,
+    "coefs": {
+      "log_che_z": {
+        "beta": 1.442,
+        "se_cluster_iso3": 0.6298,
+        "irr": 4.229,
+        "irr_ci_low": 1.2306,
+        "irr_ci_high": 14.533,
+        "p": 0.0221
+      },
+      "log1p_mv_1k_z": {
+        "beta": 1.1586,
+        "se_cluster_iso3": 0.3267,
+        "irr": 3.1855,
+        "irr_ci_low": 1.679,
+        "irr_ci_high": 6.0438,
+        "p": 0.0004
+      },
+      "log1p_phys_z": {
+        "beta": -0.2255,
+        "se_cluster_iso3": 0.3834,
+        "irr": 0.7981,
+        "irr_ci_low": 0.3765,
+        "irr_ci_high": 1.692,
+        "p": 0.5564
+      },
+      "uhc_index_z": {
+        "beta": -0.0726,
+        "se_cluster_iso3": 0.8817,
+        "irr": 0.9299,
+        "irr_ci_low": 0.1652,
+        "irr_ci_high": 5.2358,
+        "p": 0.9343
       }
     }
   },
   "phase3_sites": {
     "outcome": "sites_p3",
+    "formula": "sites_p3 ~ log_che_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
     "n_cells": 4192,
     "n_countries_clusters": 173,
     "n_tumors_fe": 25,
-    "n_zero_site_cells": 2928,
-    "pseudo_r2": 0.9525,
+    "n_zero_site_cells": 2956,
+    "pseudo_r2": 0.9527,
+    "within_pseudo_r2": 0.8419,
+    "within_mcfadden_r2_vs_fe_offset": 0.8419,
     "coefs": {
       "log_che_z": {
-        "beta": 0.8578,
-        "se_cluster_iso3": 0.1751,
-        "irr": 2.358,
-        "irr_ci_low": 1.673,
-        "irr_ci_high": 3.323,
-        "p": 9.6163e-07
+        "beta": 0.8524,
+        "se_cluster_iso3": 0.1748,
+        "irr": 2.3452,
+        "irr_ci_low": 1.6651,
+        "irr_ci_high": 3.3032,
+        "p": 1.0739e-06
       },
       "log1p_mv_1k_z": {
-        "beta": 0.7258,
-        "se_cluster_iso3": 0.1373,
-        "irr": 2.066,
-        "irr_ci_low": 1.579,
-        "irr_ci_high": 2.704,
-        "p": 1.2401e-07
+        "beta": 0.7287,
+        "se_cluster_iso3": 0.1375,
+        "irr": 2.0723,
+        "irr_ci_low": 1.5828,
+        "irr_ci_high": 2.7132,
+        "p": 1.1602e-07
       },
       "log1p_phys_z": {
-        "beta": 0.2675,
-        "se_cluster_iso3": 0.1733,
-        "irr": 1.307,
-        "irr_ci_low": 0.93,
-        "irr_ci_high": 1.835,
-        "p": 0.1226
+        "beta": 0.2621,
+        "se_cluster_iso3": 0.1728,
+        "irr": 1.2997,
+        "irr_ci_low": 0.9263,
+        "irr_ci_high": 1.8235,
+        "p": 0.1292
       },
       "uhc_index_z": {
-        "beta": 0.0783,
-        "se_cluster_iso3": 0.1648,
-        "irr": 1.081,
-        "irr_ci_low": 0.783,
-        "irr_ci_high": 1.494,
-        "p": 0.6347
+        "beta": 0.0852,
+        "se_cluster_iso3": 0.1643,
+        "irr": 1.0889,
+        "irr_ci_low": 0.7891,
+        "irr_ci_high": 1.5025,
+        "p": 0.6041
+      }
+    }
+  },
+  "phase3_strict_sites": {
+    "outcome": "sites_p3_strict",
+    "formula": "sites_p3_strict ~ log_che_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2994,
+    "pseudo_r2": 0.9518,
+    "within_pseudo_r2": 0.8345,
+    "within_mcfadden_r2_vs_fe_offset": 0.8344,
+    "coefs": {
+      "log_che_z": {
+        "beta": 0.8524,
+        "se_cluster_iso3": 0.1794,
+        "irr": 2.3452,
+        "irr_ci_low": 1.6498,
+        "irr_ci_high": 3.3337,
+        "p": 2.0337e-06
+      },
+      "log1p_mv_1k_z": {
+        "beta": 0.6799,
+        "se_cluster_iso3": 0.139,
+        "irr": 1.9738,
+        "irr_ci_low": 1.5031,
+        "irr_ci_high": 2.5919,
+        "p": 1.0001e-06
+      },
+      "log1p_phys_z": {
+        "beta": 0.3265,
+        "se_cluster_iso3": 0.1714,
+        "irr": 1.3861,
+        "irr_ci_low": 0.9906,
+        "irr_ci_high": 1.9394,
+        "p": 0.0568
+      },
+      "uhc_index_z": {
+        "beta": 0.0668,
+        "se_cluster_iso3": 0.1705,
+        "irr": 1.0691,
+        "irr_ci_low": 0.7654,
+        "irr_ci_high": 1.4932,
+        "p": 0.6952
+      }
+    }
+  },
+  "mv_per_m_pop_sens": {
+    "outcome": "sites_all",
+    "formula": "sites_all ~ log_che_z + log1p_mv_per_m_pop_z + log1p_phys_z + uhc_index_z | tumor_code",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2669,
+    "pseudo_r2": 0.9557,
+    "within_pseudo_r2": 0.8584,
+    "within_mcfadden_r2_vs_fe_offset": 0.8584,
+    "coefs": {
+      "log_che_z": {
+        "beta": 1.5467,
+        "se_cluster_iso3": 0.4559,
+        "irr": 4.696,
+        "irr_ci_low": 1.9216,
+        "irr_ci_high": 11.4761,
+        "p": 0.0007
+      },
+      "log1p_mv_per_m_pop_z": {
+        "beta": 0.3725,
+        "se_cluster_iso3": 0.4055,
+        "irr": 1.4514,
+        "irr_ci_low": 0.6556,
+        "irr_ci_high": 3.2132,
+        "p": 0.3583
+      },
+      "log1p_phys_z": {
+        "beta": -0.3547,
+        "se_cluster_iso3": 0.3181,
+        "irr": 0.7014,
+        "irr_ci_low": 0.376,
+        "irr_ci_high": 1.3084,
+        "p": 0.2649
+      },
+      "uhc_index_z": {
+        "beta": -0.1511,
+        "se_cluster_iso3": 0.3306,
+        "irr": 0.8598,
+        "irr_ci_low": 0.4498,
+        "irr_ci_high": 1.6436,
+        "p": 0.6477
+      }
+    }
+  },
+  "gdp_sens": {
+    "outcome": "sites_all",
+    "formula": "sites_all ~ log_gdp_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2669,
+    "pseudo_r2": 0.9618,
+    "within_pseudo_r2": 0.8777,
+    "within_mcfadden_r2_vs_fe_offset": 0.8777,
+    "coefs": {
+      "log_gdp_z": {
+        "beta": 0.9809,
+        "se_cluster_iso3": 0.2213,
+        "irr": 2.6668,
+        "irr_ci_low": 1.7284,
+        "irr_ci_high": 4.1148,
+        "p": 9.2998e-06
+      },
+      "log1p_mv_1k_z": {
+        "beta": 0.8671,
+        "se_cluster_iso3": 0.1356,
+        "irr": 2.38,
+        "irr_ci_low": 1.8246,
+        "irr_ci_high": 3.1045,
+        "p": 1.604e-10
+      },
+      "log1p_phys_z": {
+        "beta": 0.1215,
+        "se_cluster_iso3": 0.221,
+        "irr": 1.1292,
+        "irr_ci_low": 0.7323,
+        "irr_ci_high": 1.7413,
+        "p": 0.5823
+      },
+      "uhc_index_z": {
+        "beta": 0.3452,
+        "se_cluster_iso3": 0.2342,
+        "irr": 1.4123,
+        "irr_ci_low": 0.8925,
+        "irr_ci_high": 2.235,
+        "p": 0.1404
+      }
+    }
+  },
+  "who_region_fe_sens": {
+    "outcome": "sites_all",
+    "formula": "sites_all ~ log_che_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code + who_region",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2669,
+    "pseudo_r2": 0.9649,
+    "within_pseudo_r2": 0.7615,
+    "within_mcfadden_r2_vs_fe_offset": 0.7615,
+    "coefs": {
+      "log_che_z": {
+        "beta": 0.7326,
+        "se_cluster_iso3": 0.2067,
+        "irr": 2.0805,
+        "irr_ci_low": 1.3875,
+        "irr_ci_high": 3.1198,
+        "p": 0.0004
+      },
+      "log1p_mv_1k_z": {
+        "beta": 0.9212,
+        "se_cluster_iso3": 0.1387,
+        "irr": 2.5124,
+        "irr_ci_low": 1.9144,
+        "irr_ci_high": 3.2971,
+        "p": 3.0732e-11
+      },
+      "log1p_phys_z": {
+        "beta": -0.1401,
+        "se_cluster_iso3": 0.2025,
+        "irr": 0.8692,
+        "irr_ci_low": 0.5844,
+        "irr_ci_high": 1.2928,
+        "p": 0.489
+      },
+      "uhc_index_z": {
+        "beta": 0.1365,
+        "se_cluster_iso3": 0.2846,
+        "irr": 1.1463,
+        "irr_ci_low": 0.6562,
+        "irr_ci_high": 2.0024,
+        "p": 0.6314
+      }
+    }
+  },
+  "lagged_che2015_2016_2025_sens": {
+    "outcome": "sites_all",
+    "formula": "sites_all ~ log_che_2015_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
+    "n_cells": 4167,
+    "n_countries_clusters": 172,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2753,
+    "pseudo_r2": 0.9547,
+    "within_pseudo_r2": 0.8489,
+    "within_mcfadden_r2_vs_fe_offset": 0.8488,
+    "coefs": {
+      "log_che_2015_z": {
+        "beta": 0.441,
+        "se_cluster_iso3": 0.1986,
+        "irr": 1.5543,
+        "irr_ci_low": 1.0531,
+        "irr_ci_high": 2.2941,
+        "p": 0.0264
+      },
+      "log1p_mv_1k_z": {
+        "beta": 0.952,
+        "se_cluster_iso3": 0.1586,
+        "irr": 2.5908,
+        "irr_ci_low": 1.8984,
+        "irr_ci_high": 3.5358,
+        "p": 1.9667e-09
+      },
+      "log1p_phys_z": {
+        "beta": 0.2945,
+        "se_cluster_iso3": 0.2298,
+        "irr": 1.3425,
+        "irr_ci_low": 0.8557,
+        "irr_ci_high": 2.1062,
+        "p": 0.1999
+      },
+      "uhc_index_z": {
+        "beta": 0.6445,
+        "se_cluster_iso3": 0.2933,
+        "irr": 1.9051,
+        "irr_ci_low": 1.0721,
+        "irr_ci_high": 3.3854,
+        "p": 0.028
+      }
+    }
+  },
+  "recent_2020_2025_sens": {
+    "outcome": "sites_all",
+    "formula": "sites_all ~ log_che_z + log1p_mv_1k_z + log1p_phys_z + uhc_index_z | tumor_code",
+    "n_cells": 4192,
+    "n_countries_clusters": 173,
+    "n_tumors_fe": 25,
+    "n_zero_site_cells": 2894,
+    "pseudo_r2": 0.9475,
+    "within_pseudo_r2": 0.8144,
+    "within_mcfadden_r2_vs_fe_offset": 0.8143,
+    "coefs": {
+      "log_che_z": {
+        "beta": 0.6207,
+        "se_cluster_iso3": 0.2712,
+        "irr": 1.8602,
+        "irr_ci_low": 1.0931,
+        "irr_ci_high": 3.1655,
+        "p": 0.0221
+      },
+      "log1p_mv_1k_z": {
+        "beta": 0.7519,
+        "se_cluster_iso3": 0.1926,
+        "irr": 2.1211,
+        "irr_ci_low": 1.4543,
+        "irr_ci_high": 3.0937,
+        "p": 0.0001
+      },
+      "log1p_phys_z": {
+        "beta": 0.2032,
+        "se_cluster_iso3": 0.2541,
+        "irr": 1.2253,
+        "irr_ci_low": 0.7446,
+        "irr_ci_high": 2.0164,
+        "p": 0.424
+      },
+      "uhc_index_z": {
+        "beta": 0.5028,
+        "se_cluster_iso3": 0.3192,
+        "irr": 1.6534,
+        "irr_ci_low": 0.8844,
+        "irr_ci_high": 3.0909,
+        "p": 0.1152
       }
     }
   }

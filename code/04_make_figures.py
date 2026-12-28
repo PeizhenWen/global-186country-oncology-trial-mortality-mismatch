@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Article 71 (A71) — JAMA Network Open Publication-Grade Vector PDF Figure Generator (v4.1)
+Global Oncology Trial Footprint Study — JAMA Network Open Publication-Grade Vector PDF Figure Generator (v4.1)
 Strict 3F+2T main layout (Figure_1..Figure_3) + 2 Supplement 1 eFigures (Figure_S1..Figure_S2).
 170.00 mm width, TrueType vector PDF (Type 3 = 0), zero background gridlines, <2.5 MB, min font >= 6.0 pt.
 Closes R_A71 findings:
@@ -25,11 +25,11 @@ from matplotlib.ticker import NullFormatter
 import numpy as np
 import pandas as pd
 
-BASE = Path(__file__).resolve().parents[2]
-AN_DIR = BASE / "_WORK" / "03_analysis"
-FIG_DIR = BASE / "_WORK" / "04_figures"
+BASE = Path(__file__).resolve().parent.parent
+AN_DIR = BASE / "results"
+FIG_DIR = BASE / "figures"
 PREV_DIR = FIG_DIR / "previews"
-SUB_FIG = BASE / "SUBMISSION" / "00_" / "Figure"
+SUB_FIG = FIG_DIR
 for d in (FIG_DIR, PREV_DIR, SUB_FIG):
     d.mkdir(parents=True, exist_ok=True)
 
@@ -71,7 +71,8 @@ C_SLATE = "#64748B"
 US_TUMOR_LABELS = {
     "Oesophagus": "Esophagus",
     "Leukaemia": "Leukemia",
-    "Lip & oral cavity": "Lip and oral cavity",
+    "Lip & oral cavity": "Lip and oral cavity*",
+    "Larynx": "Larynx*",
     "Brain & CNS": "Brain and CNS",
 }
 
@@ -85,7 +86,7 @@ def save_fig(fig, stem, is_main=True):
         check=True,
     )
     if is_main:
-        shutil.copy2(pdf_p, SUB_FIG / f"{stem}.pdf")
+        if SUB_FIG != FIG_DIR: shutil.copy2(pdf_p, SUB_FIG / f"{stem}.pdf")
     print(f"  [SAVED] {pdf_p.name} ({pdf_p.stat().st_size:,} B)")
 
 
@@ -114,16 +115,17 @@ def make_figure_1():
     for col, lbl, clr, ls in [
         (s_all_col, f"All trials (C = {c25['ci_all_pooled']:.3f})", C_NAVY, "-"),
         (s_ind_col, f"Industry (C = {c25['ci_ind_pooled']:.3f})", C_RED, "--"),
-        (s_p3_col, f"Phase 3 (C = {c25['ci_p3_pooled']:.3f})", C_TEAL, "-."),
+        (s_p3_col, f"Phase 2/3 or 3 (C = {c25['ci_p3_pooled']:.3f})", C_TEAL, "-."),
     ]:
         cum_s = np.concatenate([[0.0], np.cumsum(df_g[col].values) / df_g[col].sum() * 100.0])
         ax_a.plot(cum_d, cum_s, color=clr, lw=1.8, ls=ls, label=lbl)
     ax_a.plot([0, 100], [0, 100], color="#666666", lw=0.9, ls=":", label="Line of equity")
     ax_a.text(
         3.5,
-        66.5,
+        61.5,
+        f"All 186 countries (2010–2025):\n"
         f"{c25['zero_any_trial_countries']}/186: 0 ClinicalTrials.gov sites\n"
-        f"{c25['zero_p3_countries']}/186: 0 phase 3 sites\n"
+        f"{c25['zero_p3_countries']}/186: 0 phase 2/3 or 3 sites\n"
         f"HICs: {c25['hic_site_share_pct']:.1f}% sites / 33.4% deaths",
         fontsize=6.0,
         color="#222222",
@@ -208,7 +210,7 @@ def make_figure_2():
         label=f"Industry ({fmt_slope(tr25['ci_ind']['slope_per_yr'])})",
     )
 
-    # All three provisional 2026 open markers in right-censored zone (A71-R2-03 fix)
+    # All three provisional 2026 open markers in right-censored zone (Study-R2-03 fix)
     ax_a.scatter(ann26["year"], ann26["ci_all"], facecolors="white", edgecolors=C_NAVY, marker="o", s=26, lw=1.2, zorder=4)
     ax_a.scatter(ann26["year"], ann26["ci_excl_china"], facecolors="white", edgecolors=C_VERM, marker="s", s=24, lw=1.2, zorder=4)
     ax_a.scatter(ann26["year"], ann26["ci_ind"], facecolors="white", edgecolors=C_TEAL, marker="^", s=26, lw=1.2, zorder=4)
@@ -285,7 +287,7 @@ def make_figure_3():
     models = [
         ("all_sites", "All 25-cancer sites", C_NAVY, "o", +0.20),
         ("industry_sites", "Industry", C_RED, "s", +0.07),
-        ("phase3_sites", "Phase 3", C_TEAL, "D", -0.07),
+        ("phase3_sites", "Phase 2/3 or 3", C_TEAL, "D", -0.07),
         ("academic_sites", "Nonindustry", C_ORANGE, "^", -0.20),
     ]
     yc = np.arange(len(covs))[::-1]
@@ -346,18 +348,18 @@ def make_figure_3():
         zorder=5,
     )
     ax_b.text(
-        1.30,
-        25.6,
+        1.32,
+        25.7,
         f"{cal['per_trial_share_mae_reduction_pct']:.1f}% error reduction\n"
         f"(95% CI, {cal['per_trial_share_mae_reduction_ci95'][0]:.1f}%–{cal['per_trial_share_mae_reduction_ci95'][1]:.1f}%)\n"
-        f"26 of 29 trials improved\n"
-        f"Wilcoxon P < .001",
+        f"26 of 29 improved; P < .001\n"
+        f"r = {cal['median_within_trial_r']:.2f}; ρ = {cal['median_within_trial_spearman_rho']:.2f}",
         ha="right",
         va="top",
         fontsize=6.0,
         color=C_NAVY,
         fontweight="bold",
-        bbox=dict(boxstyle="round,pad=0.32", facecolor="#F0F9FF", edgecolor="#BAE6FD", lw=0.6),
+        bbox=dict(boxstyle="round,pad=0.30", facecolor="#F0F9FF", edgecolor="#BAE6FD", lw=0.6),
     )
     ax_b.set_xlim(-0.35, 1.38)
     ax_b.set_ylim(0, 26.5)
@@ -388,19 +390,15 @@ def make_efigure_1():
     panel_tag(fig, 0.565, 0.975, "B")
 
     tr = RES["triangulation"]
-    # Exact numerator-denominator alignment (A71-R2-02 fix):
-    # CT.gov 2010-2026: 87.9% of 821,772 mapped facility sites
-    # EU CTIS: 100.0% of 11,705 member-state authorizations (3,201 trials)
-    # ISRCTN All: 90.2% of 5,207 country mentions (3,049 studies)
-    # ISRCTN Non-CT.gov: 89.0% of 3,472 country mentions (2,415 studies)
+    c25 = RES["complete_2010_2025_summary"]
     labels_a = [
-        "CT.gov (2010–26)\nFacility sites\n(821,772)",
-        "EU CTIS\nMember auth.\n(11,705; 3,201 tr.)",
+        f"CT.gov (2010–25)\nFacility sites\n({c25['total_mapped_sites']:,})",
+        "EU CTIS (EU/EEA)\nMember auth.\n(11,705; 3,201 tr.)",
         "ISRCTN All\nCountry mentions\n(5,207; 3,049 st.)",
         "ISRCTN Non-CT\nCountry mentions\n(3,472; 2,415 st.)",
     ]
     hic_vals = [
-        87.9,
+        c25["hic_site_share_pct"],
         tr["eu_ctis"]["hic_member_state_share_pct"],
         tr["isrctn_all"]["hic_mention_pct"],
         tr["isrctn_non_ctgov"]["hic_mention_pct"],
@@ -414,10 +412,10 @@ def make_efigure_1():
     ax_a.set_xticks(xa)
     ax_a.set_xticklabels(labels_a, fontsize=6.0)
     ax_a.set_ylabel("High-Income Country Share (%)", fontsize=6.9)
-    ax_a.set_title("Unit-Separated Registry Triangulation", fontsize=7.5, fontweight="bold", pad=10)
+    ax_a.set_title("Scale-Specific Registry Comparison", fontsize=7.5, fontweight="bold", pad=10)
 
     rh = RES["radiotherapy_prerequisite_hurdle"]
-    cats = ["Any trial", "Industry", "Nonindustry", "Phase 3"]
+    cats = ["Any trial", "Industry", "Nonindustry", "Phase 2/3–3"]
     ks = ["all_sites", "industry_sites", "academic_sites", "phase3_sites"]
     mv0 = [rh[k]["mv0_pct"] for k in ks]
     mv1 = [rh[k]["mvpos_pct"] for k in ks]
@@ -429,22 +427,21 @@ def make_efigure_1():
         ax_b.text(x + 0.18, v1 + 1.8, f"{v1:.0f}%", ha="center", va="bottom", fontsize=6.2, color=C_NAVY)
     ax_b.set_ylim(0, 114)
     ax_b.set_xticks(xb)
-    ax_b.set_xticklabels(cats, fontsize=6.3)
+    ax_b.set_xticklabels(cats, fontsize=6.2)
     ax_b.set_ylabel("Countries Hosting ≥1 Site (%)", fontsize=6.9)
-    ax_b.set_title("IAEA DIRAC Hurdle (2010–2026; N = 173)", fontsize=7.5, fontweight="bold", pad=10)
+    ax_b.set_title("IAEA DIRAC Hurdle (2010–2025; N = 173)", fontsize=7.5, fontweight="bold", pad=10)
     ax_b.legend(loc="upper right", fontsize=6.0, frameon=True, facecolor="white", edgecolor="#CCCCCC")
 
     save_fig(fig, "Figure_S1", is_main=False)
 
 
 # ==============================================================================
-# SUPPLEMENT 1 eFigure 2: All 20 Multiverse Specs & Oaxaca-Blinder (2010-2026)
+# SUPPLEMENT 1 eFigure 2: All 20 Multiverse Specs & Oaxaca-Blinder (2010-2025)
 # ==============================================================================
 def make_efigure_2():
     H_IN = 136.0 * MM
     fig = plt.figure(figsize=(W_IN, H_IN))
-    # Balanced margins & exact vertically aligned panel titles (A71-R2-10 fix)
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 1.0], left=0.275, right=0.98, top=0.80, bottom=0.11, wspace=0.28)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.12, 1.0], left=0.285, right=0.98, top=0.80, bottom=0.11, wspace=0.28)
     ax_a = fig.add_subplot(gs[0, 0])
     ax_b = fig.add_subplot(gs[0, 1])
     panel_tag(fig, 0.015, 0.975, "A")
@@ -457,8 +454,10 @@ def make_efigure_2():
         sc = str(row["scope"])
         mt = str(row["metric"])
         sc_map = {
+            "All Active Malignant (2010-2025)": "All",
             "All Active Malignant (2010-2026)": "All",
-            "Phase III Only": "Ph 3",
+            "Phase 2/3 or Phase 3": "Ph 2/3–3",
+            "Phase III Only": "Ph 2/3–3",
             "Industry-Sponsored": "Industry",
             "Academic-Sponsored": "Academic",
         }
@@ -467,8 +466,6 @@ def make_efigure_2():
             sc_s = "Multinat."
         elif "China" in sc:
             sc_s = "Excl. CHN"
-        elif "2010-2025" in sc:
-            sc_s = "2010–25"
         mt_s = (
             mt.replace("Site-Weighted Count", "Sites")
             .replace("Site-Weighted Enrollment", "Enroll.")
@@ -479,18 +476,18 @@ def make_efigure_2():
         )
         return f"S{int(row['spec_id']):02d}: {sc_s} ({mt_s})"
 
-    ax_a.axvline(RES["inequality_pooled"]["all_global"]["ci_mortality_weighted"], color=C_RED, lw=0.9, ls="--")
+    ax_a.axvline(RES["inequality_2010_2025"]["all_global"]["ci_mortality_weighted"], color=C_RED, lw=0.9, ls="--")
     ax_a.barh(ym, mv20["ci"].values, height=0.66, color=C_NAVY, alpha=0.86)
     ax_a.set_yticks(ym)
     ax_a.set_yticklabels([_short_mv(r) for _, r in mv20.iterrows()], fontsize=6.0)
     ax_a.set_xlim(0, 0.90)
     ax_a.set_xlabel("Wagstaff Concentration Index (C)", fontsize=6.9)
-    ax_a.set_title("Multiverse Sensitivity (2010–2026; 20 Specs)", fontsize=7.4, fontweight="bold", pad=28)
+    ax_a.set_title("Multiverse Sensitivity (2010–2025; 20 Specs)", fontsize=7.4, fontweight="bold", pad=28)
 
     ob = RES["oaxaca_blinder"]
     ob_specs = [
         ("All sites\n(CHE)", ob["all_sites"]),
-        ("Phase 3\n(CHE)", ob["phase3_sites"]),
+        ("Phase 2/3–3\n(CHE)", ob["phase3_sites"]),
         ("Excl. China\n(CHE)", ob["excl_china"]),
         ("All sites\n(GDP sens.)", ob["gdp_sens"]),
     ]
@@ -505,7 +502,7 @@ def make_efigure_2():
     ax_b.set_xticklabels([x[0] for x in ob_specs], fontsize=6.1)
     ax_b.set_ylim(0, 114)
     ax_b.set_ylabel("Share of HIC–LMIC Log Gap (%)", fontsize=6.9)
-    ax_b.set_title("Oaxaca–Blinder Decomposition (2010–2026)", fontsize=7.4, fontweight="bold", pad=28)
+    ax_b.set_title("Oaxaca–Blinder Decomposition (2010–2025)", fontsize=7.4, fontweight="bold", pad=28)
     ax_b.legend(
         loc="lower center",
         bbox_to_anchor=(0.5, 1.01),
@@ -520,7 +517,7 @@ def make_efigure_2():
 
 
 def audit_vector_pdfs():
-    print("\n=== VECTOR PDF AUDIT (A71 JAMA Network Open v4.1) ===")
+    print("\n=== VECTOR PDF AUDIT (Study JAMA Network Open v4.1) ===")
     for stale in ("Figure_4.pdf", "Figure_5.pdf"):
         sp = SUB_FIG / stale
         if sp.exists():
