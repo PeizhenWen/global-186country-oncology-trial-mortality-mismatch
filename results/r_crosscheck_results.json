@@ -503,8 +503,8 @@
       }
     }
   },
-  "total_checks": 52,
-  "passed": 52,
+  "total_checks": 54,
+  "passed": 54,
   "failed": 0,
   "max_abs_diff": 5.4069e-06,
   "checks": [
@@ -717,6 +717,14 @@
       "status": "PASS"
     },
     {
+      "metric": "trend25_ci_all_se_hac2",
+      "python": 0.0013,
+      "r": 0.0013,
+      "abs_diff": 1.4311e-17,
+      "tol": 1e-05,
+      "status": "PASS"
+    },
+    {
       "metric": "trend25_ci_excl_china_slope",
       "python": -0.0049,
       "r": -0.0049,
@@ -737,6 +745,14 @@
       "python": 0.0007,
       "r": 0.0007,
       "abs_diff": 1.8757e-17,
+      "tol": 1e-05,
+      "status": "PASS"
+    },
+    {
+      "metric": "trend25_ci_excl_china_se_hac2",
+      "python": 0.0008,
+      "r": 0.0008,
+      "abs_diff": 2.5696e-17,
       "tol": 1e-05,
       "status": "PASS"
     },

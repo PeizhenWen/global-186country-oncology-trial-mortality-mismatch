@@ -3,7 +3,7 @@
 Global Oncology Trial Footprint Study — JAMA Network Open Publication-Grade Vector PDF Figure Generator (v4.1)
 Strict 3F+2T main layout (Figure_1..Figure_3) + 2 Supplement 1 eFigures (Figure_S1..Figure_S2).
 170.00 mm width, TrueType vector PDF (Type 3 = 0), zero background gridlines, <2.5 MB, min font >= 6.0 pt.
-Closes R_A71 findings:
+Publication layout and visual QA standards:
 - Figure 1A: 'ClinicalTrials.gov' spelled out in callout box
 - Figure 2A: adds provisional 2026 open cyan triangle for Industry (C = 0.561)
 - Figure 3A: removes 0.18/14.8 hard CI clamps; xlim(0.14, 17.5) shows true Academic UHC (0.164) & CHE (14.493)
@@ -281,7 +281,7 @@ def make_figure_3():
     covs = [
         ("log_che_z", "Health expenditure\n(+1 SD log CHE)"),
         ("log1p_mv_1k_z", "Radiotherapy\n(+1 SD log[1 + MV/1,000])"),
-        ("log1p_phys_z", "Physicians\n(+1 SD log[1 + per 10,000])"),
+        ("log1p_phys_z", "Physicians\n(+1 SD log[1 + physicians\nper 10,000])"),
         ("uhc_index_z", "UHC index\n(+1 SD)"),
     ]
     models = [

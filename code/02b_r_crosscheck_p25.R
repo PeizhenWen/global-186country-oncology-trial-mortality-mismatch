@@ -3,7 +3,7 @@
 # 1. Country-Clustered Poisson PPML (fixest::fepois with 25-tumor FE & log(deaths) offset, cluster=~iso3)
 #    on complete-year 2010-2025 panel + 7 prespecified sensitivity models (with both pr2 & within wpr2!)
 # 2. NCT-Cluster-Bootstrapped Per-Trial Accrual-Share & Patient MAE + Pearson r + Spearman rho Parity
-# 3. Complete-Year 2010-2025 Longitudinal Trend (HC3 exact t(df=14) & Newey-West HAC lag 1) + China LOO Parity
+# 3. Complete-Year 2010-2025 Longitudinal Trend (HC3 exact t(df=14) & Newey-West HAC lags 1-2) + China LOO Parity
 # 4. Complete-Year 2010-2025 Primary Inequality, 25-Tumor Cleaned Spearman, Radiotherapy Hurdle, Oaxaca-Blinder & Multiverse Parity
 
 suppressPackageStartupMessages({
@@ -162,22 +162,26 @@ add_check("ineq25_sw_enroll_ci", py$inequality_2010_2025$sw_enroll_global$ci_mor
 # 2010-2026 sensitivity parity
 add_check("ineq26_sens_all_ci", py$inequality_pooled$all_global$ci_mortality_weighted, calc_ci(df_gdp$sites_per_1k_deaths, df_gdp$gdp_pc, df_gdp$cancer_deaths), 1e-6)
 
-# 4. Complete-Year 2010-2025 Trend Regressions (HC3 exact t(df=14) & Newey-West HAC lag 1) + China LOO
+# 4. Complete-Year 2010-2025 Trend Regressions (HC3 exact t(df=14) & Newey-West HAC lags 1-2) + China LOO
 df_ann25 <- df_ann[df_ann$year <= 2025, ]
 df_ann25$t_yr <- df_ann25$year - 2010
 m25_all <- lm(ci_all ~ t_yr, data = df_ann25)
 ct25_all <- coeftest(m25_all, vcov = vcovHC(m25_all, type = "HC3"))
 ct25_all_hac1 <- coeftest(m25_all, vcov = NeweyWest(m25_all, lag = 1, prewhite = FALSE, adjust = TRUE))
+ct25_all_hac2 <- coeftest(m25_all, vcov = NeweyWest(m25_all, lag = 2, prewhite = FALSE, adjust = TRUE))
 m25_nc <- lm(ci_excl_china ~ t_yr, data = df_ann25)
 ct25_nc <- coeftest(m25_nc, vcov = vcovHC(m25_nc, type = "HC3"))
 ct25_nc_hac1 <- coeftest(m25_nc, vcov = NeweyWest(m25_nc, lag = 1, prewhite = FALSE, adjust = TRUE))
+ct25_nc_hac2 <- coeftest(m25_nc, vcov = NeweyWest(m25_nc, lag = 2, prewhite = FALSE, adjust = TRUE))
 add_check("trend25_ci_all_slope", py$annual_trends_2010_2025$ci_all$slope_per_yr, ct25_all["t_yr", "Estimate"], 1e-6)
 add_check("trend25_ci_all_se_hc3", py$annual_trends_2010_2025$ci_all$slope_se, ct25_all["t_yr", "Std. Error"], 1e-6)
 add_check("trend25_ci_all_p_t14", py$annual_trends_2010_2025$ci_all$slope_p, ct25_all["t_yr", "Pr(>|t|)"], 1e-6)
 add_check("trend25_ci_all_se_hac1", py$annual_trends_2010_2025$ci_all$slope_se_hac1, ct25_all_hac1["t_yr", "Std. Error"], 1e-5)
+add_check("trend25_ci_all_se_hac2", py$annual_trends_2010_2025$ci_all$slope_se_hac2, ct25_all_hac2["t_yr", "Std. Error"], 1e-5)
 add_check("trend25_ci_excl_china_slope", py$annual_trends_2010_2025$ci_excl_china$slope_per_yr, ct25_nc["t_yr", "Estimate"], 1e-6)
 add_check("trend25_ci_excl_china_se_hc3", py$annual_trends_2010_2025$ci_excl_china$slope_se, ct25_nc["t_yr", "Std. Error"], 1e-6)
 add_check("trend25_ci_excl_china_se_hac1", py$annual_trends_2010_2025$ci_excl_china$slope_se_hac1, ct25_nc_hac1["t_yr", "Std. Error"], 1e-5)
+add_check("trend25_ci_excl_china_se_hac2", py$annual_trends_2010_2025$ci_excl_china$slope_se_hac2, ct25_nc_hac2["t_yr", "Std. Error"], 1e-5)
 r_chn_att <- 100 * (1 - abs(ct25_nc["t_yr", "Estimate"]) / abs(ct25_all["t_yr", "Estimate"]))
 add_check("loo25_china_attenuation_pct", py_ext$loo25_china_attenuation_pct_exact, r_chn_att, 1e-4)
 

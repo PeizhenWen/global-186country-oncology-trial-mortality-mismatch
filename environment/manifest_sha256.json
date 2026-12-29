@@ -2,7 +2,7 @@
   "total_files": 22,
   "code_files": 7,
   "results_files": 15,
-  "verification_summary": "52/52 independent Python 3.10 vs R 4.5.3 (fixest 0.14.2) cross-checks PASS (tolerance <= 1e-4; max abs diff 5.41e-06)",
+  "verification_summary": "54/54 independent Python 3.10 vs R 4.5.3 (fixest 0.14.2) cross-checks PASS (tolerance <= 1e-4; max abs diff 5.41e-06)",
   "files": [
     {
       "path": "code/01a_download_ctgov_oncology_2010_2026.py",
@@ -21,13 +21,13 @@
     },
     {
       "path": "code/02_analyze_p25.py",
-      "bytes": 148668,
-      "sha256": "9ef76de72830fbb18eaea0d5a3a64de65be97840eaf338e3f47e506a3c1e27ca"
+      "bytes": 151250,
+      "sha256": "9d3677951b1743743526c043e2124607a817ee1f05ce19e5a18394d2b6977c15"
     },
     {
       "path": "code/02b_r_crosscheck_p25.R",
-      "bytes": 18852,
-      "sha256": "d228566e63c2ae29b6846f08151f1844509601f68061e43c39ec4abf284c7763"
+      "bytes": 19332,
+      "sha256": "012a0dcd0dceebdc1c7e0f220d3d3dc620c8c2dfec33fc0093c4172883913b9b"
     },
     {
       "path": "code/02c_ppml_py_r_crosscheck.py",
@@ -36,8 +36,8 @@
     },
     {
       "path": "code/04_make_figures.py",
-      "bytes": 24125,
-      "sha256": "f2bb67b4316a688d8d51c2f6dfbd9a652b7f4f6cba277be5028d74408301294e"
+      "bytes": 24158,
+      "sha256": "c7a964ae9a7cd21647c29c461d06ab2dd40306b38bb541ef6973eeb5904a2370"
     },
     {
       "path": "results/annual_inequality.csv",
@@ -86,8 +86,8 @@
     },
     {
       "path": "results/master_results.json",
-      "bytes": 192479,
-      "sha256": "06c462fc3e4c39ad8f69ff4ca4cb738aec8a01919315fca638ddc885caca2957"
+      "bytes": 193393,
+      "sha256": "77f691a1c5e1a88f8370749b0bf5815789254752a191b2016eaa3d321da8fc99"
     },
     {
       "path": "results/multiverse_20_specs.csv",
@@ -106,8 +106,8 @@
     },
     {
       "path": "results/r_crosscheck_results.json",
-      "bytes": 23173,
-      "sha256": "62f36111ce1d12fb0bb778fa9ffe1d1e8214ec1d27ffc43186f2fa035f3ce3d4"
+      "bytes": 23522,
+      "sha256": "15918c4dc176e3b6e0780fdab13f0922db59f63465b9de723d6ec0f51108697e"
     },
     {
       "path": "results/tumor_25_matrix.csv",

@@ -1455,6 +1455,7 @@ def main():
     nct_groups = [g for _, g in df_cal.groupby("nct")]
     b_sh_sw, b_sh_eq, b_sh_red, b_pt_sw, b_pt_eq, b_pt_red, b_med_r, b_med_rho, b_pool_red = [], [], [], [], [], [], [], [], []
     b_hic_bias_sh, b_lmic_bias_sh, b_hic_bias_pt, b_lmic_bias_pt = [], [], [], []
+    b_nonglob_bias_sh, b_nonglob_bias_pt, b_hic_all_bias_sh, b_hic_all_bias_pt = [], [], [], []
     arr_sh_sw = df_tm["mae_share_sw_pp"].to_numpy()
     arr_sh_eq = df_tm["mae_share_eq_pp"].to_numpy()
     arr_pt_sw = df_tm["mae_pt_sw"].to_numpy()
@@ -1480,12 +1481,19 @@ def main():
         pm_eq = float(np.mean(np.abs(g_cat["actual_accrual"] - g_cat["pred_equal_frac"])))
         b_pool_red.append(100.0 * (pm_eq - pm_sw) / max(1e-9, pm_eq))
         gh = g_cat[g_cat["is_hic"] == 1]; gl = g_cat[g_cat["is_hic"] == 0]
+        gt = g_cat[g_cat["is_hic"] == -1]; gh_all = g_cat[g_cat["is_hic"].isin([1, -1])]
         if len(gh):
             b_hic_bias_sh.append(float(gh["signed_err_share_pp"].mean()))
             b_hic_bias_pt.append(float(gh["signed_err_pt"].mean()))
         if len(gl):
             b_lmic_bias_sh.append(float(gl["signed_err_share_pp"].mean()))
             b_lmic_bias_pt.append(float(gl["signed_err_pt"].mean()))
+        if len(gt):
+            b_nonglob_bias_sh.append(float(gt["signed_err_share_pp"].mean()))
+            b_nonglob_bias_pt.append(float(gt["signed_err_pt"].mean()))
+        if len(gh_all):
+            b_hic_all_bias_sh.append(float(gh_all["signed_err_share_pp"].mean()))
+            b_hic_all_bias_pt.append(float(gh_all["signed_err_pt"].mean()))
 
     _, wilcox_sh_p = stats.wilcoxon(df_tm["mae_share_eq_pp"], df_tm["mae_share_sw_pp"], alternative="greater")
     _, wilcox_pt_p = stats.wilcoxon(df_tm["mae_pt_eq"], df_tm["mae_pt_sw"], alternative="greater")
@@ -1501,9 +1509,16 @@ def main():
     med_rho_exact = float(df_tm["within_trial_spearman_rho"].median())
     df_cal_hic = df_cal[df_cal["is_hic"] == 1]
     df_cal_lmic = df_cal[df_cal["is_hic"] == 0]
+    df_cal_nonglob = df_cal[df_cal["is_hic"] == -1]
+    df_cal_hic_all = df_cal[df_cal["is_hic"].isin([1, -1])]
     cal_summary = {
         "n_trials": int(n_tr),
         "n_country_trial_pairs": int(len(df_cal)),
+        "n_geographic_units": int(df_cal["iso3"].nunique()),
+        "n_globocan_countries": int(df_cal[df_cal["is_hic"] >= 0]["iso3"].nunique()),
+        "n_globocan_incompatible_territories": int(df_cal_nonglob["iso3"].nunique()),
+        "globocan_incompatible_territory_iso3": sorted(df_cal_nonglob["iso3"].unique().tolist()),
+        "n_globocan_mapped_pairs": int(len(df_cal_hic) + len(df_cal_lmic)),
         "n_zero_coded_pairs": int(n_zero_coded),
         "n_accrual_only_pairs_excluded_primary": int(n_only_in_acc),
         "unclustered_pearson_p_removed": True,
@@ -1539,6 +1554,7 @@ def main():
         "median_within_trial_spearman_rho_ci95": [round(float(np.percentile(b_med_rho, 2.5)), 3), round(float(np.percentile(b_med_rho, 97.5)), 3)],
         "signed_bias_hic": {
             "n_pairs": int(len(df_cal_hic)),
+            "n_countries": int(df_cal_hic["iso3"].nunique()),
             "mean_share_err_pp": round(float(df_cal_hic["signed_err_share_pp"].mean()), 3),
             "ci95_share_err_pp": [round(float(np.percentile(b_hic_bias_sh, 2.5)), 3), round(float(np.percentile(b_hic_bias_sh, 97.5)), 3)],
             "mean_pt_err": round(float(df_cal_hic["signed_err_pt"].mean()), 2),
@@ -1546,10 +1562,28 @@ def main():
         },
         "signed_bias_lmic": {
             "n_pairs": int(len(df_cal_lmic)),
+            "n_countries": int(df_cal_lmic["iso3"].nunique()),
             "mean_share_err_pp": round(float(df_cal_lmic["signed_err_share_pp"].mean()), 3),
             "ci95_share_err_pp": [round(float(np.percentile(b_lmic_bias_sh, 2.5)), 3), round(float(np.percentile(b_lmic_bias_sh, 97.5)), 3)],
             "mean_pt_err": round(float(df_cal_lmic["signed_err_pt"].mean()), 2),
             "ci95_pt_err": [round(float(np.percentile(b_lmic_bias_pt, 2.5)), 2), round(float(np.percentile(b_lmic_bias_pt, 97.5)), 2)],
+        },
+        "signed_bias_non_globocan_territories": {
+            "n_pairs": int(len(df_cal_nonglob)),
+            "n_territories": int(df_cal_nonglob["iso3"].nunique()),
+            "pair_counts_by_iso3": {k: int(v) for k, v in df_cal_nonglob["iso3"].value_counts().sort_index().items()},
+            "mean_share_err_pp": round(float(df_cal_nonglob["signed_err_share_pp"].mean()), 3),
+            "ci95_share_err_pp": [round(float(np.percentile(b_nonglob_bias_sh, 2.5)), 3), round(float(np.percentile(b_nonglob_bias_sh, 97.5)), 3)],
+            "mean_pt_err": round(float(df_cal_nonglob["signed_err_pt"].mean()), 2),
+            "ci95_pt_err": [round(float(np.percentile(b_nonglob_bias_pt, 2.5)), 2), round(float(np.percentile(b_nonglob_bias_pt, 97.5)), 2)],
+        },
+        "signed_bias_hic_incl_twn_hkg": {
+            "n_pairs": int(len(df_cal_hic_all)),
+            "n_units": int(df_cal_hic_all["iso3"].nunique()),
+            "mean_share_err_pp": round(float(df_cal_hic_all["signed_err_share_pp"].mean()), 3),
+            "ci95_share_err_pp": [round(float(np.percentile(b_hic_all_bias_sh, 2.5)), 3), round(float(np.percentile(b_hic_all_bias_sh, 97.5)), 3)],
+            "mean_pt_err": round(float(df_cal_hic_all["signed_err_pt"].mean()), 2),
+            "ci95_pt_err": [round(float(np.percentile(b_hic_all_bias_pt, 2.5)), 2), round(float(np.percentile(b_hic_all_bias_pt, 97.5)), 2)],
         },
         "sensitivity_union_497_pairs": cal_sens_union,
         "sensitivity_positive_accrual_446_pairs": cal_sens_pos_only,
